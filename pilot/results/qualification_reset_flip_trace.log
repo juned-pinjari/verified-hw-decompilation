@@ -1,0 +1,323 @@
+
+-- Running command `read_verilog pilot/counter.v; rename counter gold; read_verilog pilot/results/qualification_reset_flip.v; rename counter gate; proc; opt_clean; miter -equiv -make_outputs -flatten gold gate miter; hierarchy -top miter; opt; sat -seq 8 -set-init-zero -set-at 1 in_reset 1 -prove trigger 0 -show-inputs -show-outputs -dump_json pilot/results/qualification_reset_flip_trace_70e3caef12314c8ca5e2aaf74e55cbe9.json' --
+
+1. Executing Verilog-2005 frontend: pilot/counter.v
+Parsing Verilog input from `pilot/counter.v' to AST representation.
+Generating RTLIL representation for module `\counter'.
+Successfully finished Verilog frontend.
+Renaming module \counter to \gold.
+
+2. Executing Verilog-2005 frontend: pilot/results/qualification_reset_flip.v
+Parsing Verilog input from `pilot/results/qualification_reset_flip.v' to AST representation.
+Generating RTLIL representation for module `\counter'.
+Successfully finished Verilog frontend.
+Renaming module \counter to \gate.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$pilot/results/qualification_reset_flip.v:31$14 in module gate.
+Marked 1 switch rules as full_case in process $proc$pilot/results/qualification_reset_flip.v:28$13 in module gate.
+Marked 1 switch rules as full_case in process $proc$pilot/results/qualification_reset_flip.v:25$12 in module gate.
+Marked 1 switch rules as full_case in process $proc$pilot/results/qualification_reset_flip.v:22$11 in module gate.
+Marked 1 switch rules as full_case in process $proc$pilot/counter.v:8$1 in module gold.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~10 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\gate.$proc$pilot/results/qualification_reset_flip.v:31$14'.
+     1/1: $0\count[3:3]
+Creating decoders for process `\gate.$proc$pilot/results/qualification_reset_flip.v:28$13'.
+     1/1: $0\count[2:2]
+Creating decoders for process `\gate.$proc$pilot/results/qualification_reset_flip.v:25$12'.
+     1/1: $0\count[1:1]
+Creating decoders for process `\gate.$proc$pilot/results/qualification_reset_flip.v:22$11'.
+     1/1: $0\count[0:0]
+Creating decoders for process `\gold.$proc$pilot/counter.v:8$1'.
+     1/1: $0\count[3:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\gate.\count [3]' using process `\gate.$proc$pilot/results/qualification_reset_flip.v:31$14'.
+  created $dff cell `$procdff$40' with positive edge clock.
+Creating register for signal `\gate.\count [2]' using process `\gate.$proc$pilot/results/qualification_reset_flip.v:28$13'.
+  created $dff cell `$procdff$41' with positive edge clock.
+Creating register for signal `\gate.\count [1]' using process `\gate.$proc$pilot/results/qualification_reset_flip.v:25$12'.
+  created $dff cell `$procdff$42' with positive edge clock.
+Creating register for signal `\gate.\count [0]' using process `\gate.$proc$pilot/results/qualification_reset_flip.v:22$11'.
+  created $dff cell `$procdff$43' with positive edge clock.
+Creating register for signal `\gold.\count' using process `\gold.$proc$pilot/counter.v:8$1'.
+  created $dff cell `$procdff$44' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\gate.$proc$pilot/results/qualification_reset_flip.v:31$14'.
+Removing empty process `gate.$proc$pilot/results/qualification_reset_flip.v:31$14'.
+Found and cleaned up 2 empty switches in `\gate.$proc$pilot/results/qualification_reset_flip.v:28$13'.
+Removing empty process `gate.$proc$pilot/results/qualification_reset_flip.v:28$13'.
+Found and cleaned up 2 empty switches in `\gate.$proc$pilot/results/qualification_reset_flip.v:25$12'.
+Removing empty process `gate.$proc$pilot/results/qualification_reset_flip.v:25$12'.
+Found and cleaned up 2 empty switches in `\gate.$proc$pilot/results/qualification_reset_flip.v:22$11'.
+Removing empty process `gate.$proc$pilot/results/qualification_reset_flip.v:22$11'.
+Found and cleaned up 2 empty switches in `\gold.$proc$pilot/counter.v:8$1'.
+Removing empty process `gold.$proc$pilot/counter.v:8$1'.
+Cleaned up 10 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate..
+Finding unused cells or wires in module \gold..
+Removed 0 unused cells and 21 unused wires.
+<suppressed ~2 debug messages>
+
+5. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter" with gold cell "gold" and gate cell "gate".
+
+5.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+5.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \miter
+
+6.2. Analyzing design hierarchy..
+Top module:  \miter
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 28 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 28 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\gold.$procdff$44 ($dff) from module miter (D = $flatten\gold.$procmux$35_Y, Q = \gold.count, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$50 ($sdff) from module miter (D = $flatten\gold.$add$pilot/counter.v:12$2_Y, Q = \gold.count).
+Adding SRST signal on $flatten\gate.$procdff$43 ($dff) from module miter (D = $flatten\gate.$procmux$30_Y, Q = \gate.count [0], rval = 1'1).
+Adding EN signal on $auto$ff.cc:337:slice$52 ($sdff) from module miter (D = \gate._02_ [0], Q = \gate.count [0]).
+Adding SRST signal on $flatten\gate.$procdff$42 ($dff) from module miter (D = $flatten\gate.$procmux$25_Y, Q = \gate.count [1], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$54 ($sdff) from module miter (D = \gate._03_ [1], Q = \gate.count [1]).
+Adding SRST signal on $flatten\gate.$procdff$41 ($dff) from module miter (D = $flatten\gate.$procmux$20_Y, Q = \gate.count [2], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$56 ($sdff) from module miter (D = \gate._03_ [2], Q = \gate.count [2]).
+Adding SRST signal on $flatten\gate.$procdff$40 ($dff) from module miter (D = $flatten\gate.$procmux$15_Y, Q = \gate.count [3], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$58 ($sdff) from module miter (D = \gate._03_ [3], Q = \gate.count [3]).
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 10 unused cells and 10 unused wires.
+<suppressed ~11 debug messages>
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 18 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+7.16. Finished fast OPT passes. (There is nothing left to do.)
+
+8. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint for this timestep: \in_reset = 1'1
+Final constraint equation: \in_reset = 1'1
+Imported 18 cells to SAT database.
+Final init constraint equation: { \gold.count \gate.count [0] \gate.count [1] \gate.count [2] \gate.count [3] } = 8'00000000
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 18 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 18 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 18 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 18 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 18 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 7:
+Final constraint equation: { } = { }
+Imported 18 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 8:
+Final constraint equation: { } = { }
+Imported 18 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+Import show expression: \in_clk
+Import show expression: \in_reset
+Import show expression: \in_enable
+Import show expression: \trigger
+Import show expression: \gate_count
+Import show expression: \gold_count
+
+Solving problem with 1354 variables and 3665 clauses..
+SAT proof finished - model found: FAIL!
+
+   ______                   ___       ___       _ _            _ _ 
+  (_____ \                 / __)     / __)     (_) |          | | |
+   _____) )___ ___   ___ _| |__    _| |__ _____ _| | _____  __| | |
+  |  ____/ ___) _ \ / _ (_   __)  (_   __|____ | | || ___ |/ _  |_|
+  | |   | |  | |_| | |_| || |       | |  / ___ | | || ____( (_| |_ 
+  |_|   |_|   \___/ \___/ |_|       |_|  \_____|_|\_)_____)\____|_|
+
+
+  Time Signal Name                  Dec       Hex           Bin
+  ---- -------------------- ----------- --------- -------------
+  init \gate.count [0]                0         0             0
+  init \gate.count [1]                0         0             0
+  init \gate.count [2]                0         0             0
+  init \gate.count [3]                0         0             0
+  init \gold.count                    0         0          0000
+  ---- -------------------- ----------- --------- -------------
+     1 \gate_count                    0         0          0000
+     1 \gold_count                    0         0          0000
+     1 \in_clk                        0         0             0
+     1 \in_enable                     0         0             0
+     1 \in_reset                      1         1             1
+     1 \trigger                       0         0             0
+  ---- -------------------- ----------- --------- -------------
+     2 \gate_count                    1         1          0001
+     2 \gold_count                    0         0          0000
+     2 \in_clk                        0         0             0
+     2 \in_enable                     1         1             1
+     2 \in_reset                      0         0             0
+     2 \trigger                       1         1             1
+  ---- -------------------- ----------- --------- -------------
+     3 \gate_count                    2         2          0010
+     3 \gold_count                    1         1          0001
+     3 \in_clk                        0         0             0
+     3 \in_enable                     1         1             1
+     3 \in_reset                      0         0             0
+     3 \trigger                       1         1             1
+  ---- -------------------- ----------- --------- -------------
+     4 \gate_count                    3         3          0011
+     4 \gold_count                    2         2          0010
+     4 \in_clk                        0         0             0
+     4 \in_enable                     1         1             1
+     4 \in_reset                      0         0             0
+     4 \trigger                       1         1             1
+  ---- -------------------- ----------- --------- -------------
+     5 \gate_count                    4         4          0100
+     5 \gold_count                    3         3          0011
+     5 \in_clk                        0         0             0
+     5 \in_enable                     1         1             1
+     5 \in_reset                      0         0             0
+     5 \trigger                       1         1             1
+  ---- -------------------- ----------- --------- -------------
+     6 \gate_count                    5         5          0101
+     6 \gold_count                    4         4          0100
+     6 \in_clk                        0         0             0
+     6 \in_enable                     1         1             1
+     6 \in_reset                      0         0             0
+     6 \trigger                       1         1             1
+  ---- -------------------- ----------- --------- -------------
+     7 \gate_count                    6         6          0110
+     7 \gold_count                    5         5          0101
+     7 \in_clk                        0         0             0
+     7 \in_enable                     1         1             1
+     7 \in_reset                      0         0             0
+     7 \trigger                       1         1             1
+  ---- -------------------- ----------- --------- -------------
+     8 \gate_count                    7         7          0111
+     8 \gold_count                    6         6          0110
+     8 \in_clk                        0         0             0
+     8 \in_enable                     0         0             0
+     8 \in_reset                      0         0             0
+     8 \trigger                       1         1             1
+Dumping SAT model to WaveJSON file 'pilot/results/qualification_reset_flip_trace_70e3caef12314c8ca5e2aaf74e55cbe9.json'.
+

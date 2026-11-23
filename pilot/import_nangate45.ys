@@ -1,0 +1,7 @@
+read_liberty -ignore_miss_func -ignore_miss_dir -ignore_miss_data_latch -ignore_buses /home/juned/Desktop/eSim-to-OpenROAD_Design_Flow_Plugin/orfs/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_verilog pilot/results/counter_nangate45.v
+hierarchy -check -top counter
+flatten
+proc
+opt
+write_verilog -noattr pilot/results/counter_nangate45_flat.v

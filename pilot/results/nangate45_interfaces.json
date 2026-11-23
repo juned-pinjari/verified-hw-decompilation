@@ -1,0 +1,1417 @@
+{
+  "creator": "Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/g++-11 11.5.0) [github.com/The-OpenROAD-Project/yosys at HEAD]",
+  "modules": {
+    "gate": {
+      "attributes": {
+        "cells_not_processed": "00000000000000000000000000000001",
+        "src": "pilot/results/counter_nangate45_flat.v:3.1-165.10"
+      },
+      "ports": {
+        "clk": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "reset": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "enable": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "count": {
+          "direction": "output",
+          "bits": [ 5, 6, 7, 8 ]
+        }
+      },
+      "cells": {
+        "$and$pilot/results/counter_nangate45_flat.v:104$21": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:104.17-104.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 8 ],
+            "B": [ 7 ],
+            "Y": [ 9 ]
+          }
+        },
+        "$and$pilot/results/counter_nangate45_flat.v:105$22": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:105.22-105.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 9 ],
+            "B": [ 10 ],
+            "Y": [ 11 ]
+          }
+        },
+        "$and$pilot/results/counter_nangate45_flat.v:106$23": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:106.17-106.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 7 ],
+            "B": [ 10 ],
+            "Y": [ 12 ]
+          }
+        },
+        "$and$pilot/results/counter_nangate45_flat.v:87$4": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:87.22-87.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13 ],
+            "B": [ 6 ],
+            "Y": [ 10 ]
+          }
+        },
+        "$and$pilot/results/counter_nangate45_flat.v:95$12": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:95.17-95.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "B": [ 5 ],
+            "Y": [ 13 ]
+          }
+        },
+        "$and$pilot/results/counter_nangate45_flat.v:99$16": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:99.17-99.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 14 ],
+            "B": [ 15 ],
+            "Y": [ 16 ]
+          }
+        },
+        "$not$pilot/results/counter_nangate45_flat.v:101$18": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:101.21-101.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 16 ],
+            "Y": [ 17 ]
+          }
+        },
+        "$not$pilot/results/counter_nangate45_flat.v:103$20": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:103.21-103.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 18 ],
+            "Y": [ 19 ]
+          }
+        },
+        "$not$pilot/results/counter_nangate45_flat.v:108$25": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:108.22-108.27"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 20 ],
+            "Y": [ 21 ]
+          }
+        },
+        "$not$pilot/results/counter_nangate45_flat.v:111$28": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:111.21-111.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 22 ],
+            "Y": [ 23 ]
+          }
+        },
+        "$not$pilot/results/counter_nangate45_flat.v:86$3": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:86.21-86.27"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 14 ]
+          }
+        },
+        "$not$pilot/results/counter_nangate45_flat.v:89$6": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:89.22-89.27"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 24 ],
+            "Y": [ 25 ]
+          }
+        },
+        "$not$pilot/results/counter_nangate45_flat.v:92$9": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:92.21-92.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 26 ],
+            "Y": [ 27 ]
+          }
+        },
+        "$not$pilot/results/counter_nangate45_flat.v:94$11": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:94.21-94.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 28 ],
+            "Y": [ 29 ]
+          }
+        },
+        "$not$pilot/results/counter_nangate45_flat.v:98$15": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:98.21-98.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 30 ],
+            "Y": [ 31 ]
+          }
+        },
+        "$or$pilot/results/counter_nangate45_flat.v:100$17": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:100.17-100.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 10 ],
+            "B": [ 7 ],
+            "Y": [ 15 ]
+          }
+        },
+        "$or$pilot/results/counter_nangate45_flat.v:102$19": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:102.17-102.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17 ],
+            "B": [ 12 ],
+            "Y": [ 18 ]
+          }
+        },
+        "$or$pilot/results/counter_nangate45_flat.v:107$24": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:107.17-107.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 8 ],
+            "B": [ 12 ],
+            "Y": [ 20 ]
+          }
+        },
+        "$or$pilot/results/counter_nangate45_flat.v:109$26": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:109.17-109.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 11 ],
+            "Y": [ 32 ]
+          }
+        },
+        "$or$pilot/results/counter_nangate45_flat.v:110$27": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:110.17-110.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 32 ],
+            "B": [ 21 ],
+            "Y": [ 22 ]
+          }
+        },
+        "$or$pilot/results/counter_nangate45_flat.v:88$5": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:88.17-88.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6 ],
+            "B": [ 13 ],
+            "Y": [ 24 ]
+          }
+        },
+        "$or$pilot/results/counter_nangate45_flat.v:90$7": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:90.17-90.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 10 ],
+            "Y": [ 33 ]
+          }
+        },
+        "$or$pilot/results/counter_nangate45_flat.v:91$8": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:91.17-91.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 33 ],
+            "B": [ 25 ],
+            "Y": [ 26 ]
+          }
+        },
+        "$or$pilot/results/counter_nangate45_flat.v:93$10": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:93.17-93.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "B": [ 5 ],
+            "Y": [ 28 ]
+          }
+        },
+        "$or$pilot/results/counter_nangate45_flat.v:96$13": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:96.17-96.31"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13 ],
+            "B": [ 29 ],
+            "Y": [ 34 ]
+          }
+        },
+        "$or$pilot/results/counter_nangate45_flat.v:97$14": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:97.17-97.29"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34 ],
+            "B": [ 3 ],
+            "Y": [ 30 ]
+          }
+        },
+        "$procdff$38": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:118.3-119.27"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 23 ],
+            "Q": [ 8 ]
+          }
+        },
+        "$procdff$39": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:116.3-117.27"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 19 ],
+            "Q": [ 7 ]
+          }
+        },
+        "$procdff$40": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:114.3-115.27"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 27 ],
+            "Q": [ 6 ]
+          }
+        },
+        "$procdff$41": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:112.3-113.27"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 31 ],
+            "Q": [ 5 ]
+          }
+        }
+      },
+      "netnames": {
+        "_16_.ZN": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:27.8-27.16"
+          }
+        },
+        "_17_.A": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:28.8-28.15"
+          }
+        },
+        "_17_.ZN": {
+          "hide_name": 0,
+          "bits": [ 14 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:29.8-29.16"
+          }
+        },
+        "_18_.A1": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:30.8-30.16"
+          }
+        },
+        "_18_.A2": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:31.8-31.16"
+          }
+        },
+        "_18_.A3": {
+          "hide_name": 0,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:32.7-32.15"
+          }
+        },
+        "_18_.ZN": {
+          "hide_name": 0,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:33.8-33.16"
+          }
+        },
+        "_19_.A": {
+          "hide_name": 0,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:34.8-34.15"
+          }
+        },
+        "_19_.B1": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:35.8-35.16"
+          }
+        },
+        "_19_.B2": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:36.8-36.16"
+          }
+        },
+        "_19_.ZN": {
+          "hide_name": 0,
+          "bits": [ 25 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:37.8-37.16"
+          }
+        },
+        "_20_.A1": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:38.8-38.16"
+          }
+        },
+        "_20_.A2": {
+          "hide_name": 0,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:39.8-39.16"
+          }
+        },
+        "_20_.A3": {
+          "hide_name": 0,
+          "bits": [ 25 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:40.8-40.16"
+          }
+        },
+        "_20_.ZN": {
+          "hide_name": 0,
+          "bits": [ 27 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:41.8-41.16"
+          }
+        },
+        "_21_.A1": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:42.8-42.16"
+          }
+        },
+        "_21_.A2": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:43.7-43.15"
+          }
+        },
+        "_21_.ZN": {
+          "hide_name": 0,
+          "bits": [ 29 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:44.8-44.16"
+          }
+        },
+        "_22_.A": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:45.8-45.15"
+          }
+        },
+        "_22_.B": {
+          "hide_name": 0,
+          "bits": [ 29 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:46.8-46.15"
+          }
+        },
+        "_22_.C1": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:47.8-47.16"
+          }
+        },
+        "_22_.C2": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:48.8-48.16"
+          }
+        },
+        "_22_.ZN": {
+          "hide_name": 0,
+          "bits": [ 31 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:49.8-49.16"
+          }
+        },
+        "_23_.A": {
+          "hide_name": 0,
+          "bits": [ 14 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:50.8-50.15"
+          }
+        },
+        "_23_.B1": {
+          "hide_name": 0,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:51.8-51.16"
+          }
+        },
+        "_23_.B2": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:52.7-52.15"
+          }
+        },
+        "_23_.ZN": {
+          "hide_name": 0,
+          "bits": [ 17 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:53.8-53.16"
+          }
+        },
+        "_24_.A": {
+          "hide_name": 0,
+          "bits": [ 17 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:54.8-54.15"
+          }
+        },
+        "_24_.B1": {
+          "hide_name": 0,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:55.8-55.16"
+          }
+        },
+        "_24_.B2": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:56.8-56.16"
+          }
+        },
+        "_24_.ZN": {
+          "hide_name": 0,
+          "bits": [ 19 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:57.8-57.16"
+          }
+        },
+        "_25_.A1": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:58.7-58.15"
+          }
+        },
+        "_25_.A2": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:59.8-59.16"
+          }
+        },
+        "_25_.A3": {
+          "hide_name": 0,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:60.8-60.16"
+          }
+        },
+        "_25_.ZN": {
+          "hide_name": 0,
+          "bits": [ 11 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:61.8-61.16"
+          }
+        },
+        "_26_.A": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:62.8-62.15"
+          }
+        },
+        "_26_.B1": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:63.8-63.16"
+          }
+        },
+        "_26_.B2": {
+          "hide_name": 0,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:64.8-64.16"
+          }
+        },
+        "_26_.ZN": {
+          "hide_name": 0,
+          "bits": [ 21 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:65.8-65.16"
+          }
+        },
+        "_27_.A1": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:66.8-66.16"
+          }
+        },
+        "_27_.A2": {
+          "hide_name": 0,
+          "bits": [ 11 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:67.8-67.16"
+          }
+        },
+        "_27_.A3": {
+          "hide_name": 0,
+          "bits": [ 21 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:68.8-68.16"
+          }
+        },
+        "_27_.ZN": {
+          "hide_name": 0,
+          "bits": [ 23 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:69.8-69.16"
+          }
+        },
+        "_28_.CK": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:70.8-70.16"
+          }
+        },
+        "_28_.D": {
+          "hide_name": 0,
+          "bits": [ 31 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:71.8-71.15"
+          }
+        },
+        "_28_.IQ": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:72.8-72.16"
+          }
+        },
+        "_28_.Q": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:73.8-73.15"
+          }
+        },
+        "_29_.CK": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:74.8-74.16"
+          }
+        },
+        "_29_.D": {
+          "hide_name": 0,
+          "bits": [ 27 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:75.8-75.15"
+          }
+        },
+        "_29_.IQ": {
+          "hide_name": 0,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:76.8-76.16"
+          }
+        },
+        "_29_.Q": {
+          "hide_name": 0,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:77.8-77.15"
+          }
+        },
+        "_30_.CK": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:78.8-78.16"
+          }
+        },
+        "_30_.D": {
+          "hide_name": 0,
+          "bits": [ 19 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:79.8-79.15"
+          }
+        },
+        "_30_.IQ": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:80.8-80.16"
+          }
+        },
+        "_30_.Q": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:81.8-81.15"
+          }
+        },
+        "_31_.CK": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:82.8-82.16"
+          }
+        },
+        "_31_.D": {
+          "hide_name": 0,
+          "bits": [ 23 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:83.8-83.15"
+          }
+        },
+        "_31_.IQ": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:84.8-84.16"
+          }
+        },
+        "_31_.Q": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:85.8-85.15"
+          }
+        },
+        "_32_": {
+          "hide_name": 0,
+          "bits": [ 13 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:12.8-12.12"
+          }
+        },
+        "_33_": {
+          "hide_name": 0,
+          "bits": [ 24 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:13.8-13.12"
+          }
+        },
+        "_34_": {
+          "hide_name": 0,
+          "bits": [ 33 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:14.8-14.12"
+          }
+        },
+        "_35_": {
+          "hide_name": 0,
+          "bits": [ 26 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:15.8-15.12"
+          }
+        },
+        "_36_": {
+          "hide_name": 0,
+          "bits": [ 28 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:16.8-16.12"
+          }
+        },
+        "_37_": {
+          "hide_name": 0,
+          "bits": [ 34 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:17.8-17.12"
+          }
+        },
+        "_38_": {
+          "hide_name": 0,
+          "bits": [ 30 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:18.8-18.12"
+          }
+        },
+        "_39_": {
+          "hide_name": 0,
+          "bits": [ 16 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:19.8-19.12"
+          }
+        },
+        "_40_": {
+          "hide_name": 0,
+          "bits": [ 15 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:20.8-20.12"
+          }
+        },
+        "_41_": {
+          "hide_name": 0,
+          "bits": [ 12 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:21.8-21.12"
+          }
+        },
+        "_42_": {
+          "hide_name": 0,
+          "bits": [ 18 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:22.8-22.12"
+          }
+        },
+        "_43_": {
+          "hide_name": 0,
+          "bits": [ 9 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:23.8-23.12"
+          }
+        },
+        "_44_": {
+          "hide_name": 0,
+          "bits": [ 20 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:24.8-24.12"
+          }
+        },
+        "_45_": {
+          "hide_name": 0,
+          "bits": [ 32 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:25.8-25.12"
+          }
+        },
+        "_46_": {
+          "hide_name": 0,
+          "bits": [ 22 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:26.8-26.12"
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:4.9-4.12"
+          }
+        },
+        "count": {
+          "hide_name": 0,
+          "bits": [ 5, 6, 7, 8 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:10.16-10.21"
+          }
+        },
+        "enable": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:8.9-8.15"
+          }
+        },
+        "reset": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "pilot/results/counter_nangate45_flat.v:6.9-6.14"
+          }
+        }
+      }
+    },
+    "gold": {
+      "attributes": {
+        "cells_not_processed": "00000000000000000000000000000001",
+        "src": "pilot/counter.v:2.1-14.10"
+      },
+      "ports": {
+        "clk": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "reset": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "enable": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "count": {
+          "direction": "output",
+          "bits": [ 5, 6, 7, 8 ]
+        }
+      },
+      "cells": {
+        "$add$pilot/counter.v:12$2": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "pilot/counter.v:12.22-12.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5, 6, 7, 8 ],
+            "B": [ "1" ],
+            "Y": [ 9, 10, 11, 12 ]
+          }
+        },
+        "$procdff$42": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "pilot/counter.v:8.5-13.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 13, 14, 15, 16 ],
+            "Q": [ 5, 6, 7, 8 ]
+          }
+        },
+        "$procmux$33": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "pilot/counter.v:11.18-11.24|pilot/counter.v:11.14-12.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5, 6, 7, 8 ],
+            "B": [ 9, 10, 11, 12 ],
+            "S": [ 4 ],
+            "Y": [ 17, 18, 19, 20 ]
+          }
+        },
+        "$procmux$36": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "pilot/counter.v:9.13-9.18|pilot/counter.v:9.9-12.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17, 18, 19, 20 ],
+            "B": [ "0", "0", "0", "0" ],
+            "S": [ 3 ],
+            "Y": [ 13, 14, 15, 16 ]
+          }
+        }
+      },
+      "netnames": {
+        "$0\\count[3:0]": {
+          "hide_name": 1,
+          "bits": [ 13, 14, 15, 16 ],
+          "attributes": {
+            "src": "pilot/counter.v:8.5-13.8"
+          }
+        },
+        "$add$pilot/counter.v:12$2_Y": {
+          "hide_name": 1,
+          "bits": [ 9, 10, 11, 12 ],
+          "attributes": {
+            "src": "pilot/counter.v:12.22-12.34"
+          }
+        },
+        "$procmux$33_Y": {
+          "hide_name": 1,
+          "bits": [ 17, 18, 19, 20 ],
+          "attributes": {
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "pilot/counter.v:3.16-3.19"
+          }
+        },
+        "count": {
+          "hide_name": 0,
+          "bits": [ 5, 6, 7, 8 ],
+          "attributes": {
+            "src": "pilot/counter.v:6.22-6.27"
+          }
+        },
+        "enable": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "pilot/counter.v:5.16-5.22"
+          }
+        },
+        "reset": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "pilot/counter.v:4.16-4.21"
+          }
+        }
+      }
+    }
+  }
+}

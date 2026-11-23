@@ -1,0 +1,833 @@
+{
+  "creator": "Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/g++-11 11.5.0) [github.com/The-OpenROAD-Project/yosys at HEAD]",
+  "modules": {
+    "equiv": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "pilot/results/qualification_enable_inverted.v:3.1-36.10"
+      },
+      "ports": {
+        "clk": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "reset": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "enable": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "count": {
+          "direction": "output",
+          "bits": [ 5, 6, 7, 8 ]
+        }
+      },
+      "cells": {
+        "$add$pilot/counter.v:12$2_gold": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "pilot/counter.v:12.22-12.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5, 6, 7, 8 ],
+            "B": [ "1" ],
+            "Y": [ 9, 10, 11, 12 ]
+          }
+        },
+        "$and$pilot/results/qualification_enable_inverted.v:17$4_gate": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:17.17-17.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5 ],
+            "B": [ 6 ],
+            "Y": [ 13 ]
+          }
+        },
+        "$and$pilot/results/qualification_enable_inverted.v:18$5_gate": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:18.19-18.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 7 ],
+            "B": [ 13 ],
+            "Y": [ 14 ]
+          }
+        },
+        "$auto$equiv_make.cc:258:find_same_wires$46": {
+          "hide_name": 1,
+          "type": "$equiv",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 15 ],
+            "B": [ 16 ],
+            "Y": [ 5 ]
+          }
+        },
+        "$auto$equiv_make.cc:258:find_same_wires$47": {
+          "hide_name": 1,
+          "type": "$equiv",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17 ],
+            "B": [ 18 ],
+            "Y": [ 6 ]
+          }
+        },
+        "$auto$equiv_make.cc:258:find_same_wires$48": {
+          "hide_name": 1,
+          "type": "$equiv",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 19 ],
+            "B": [ 20 ],
+            "Y": [ 7 ]
+          }
+        },
+        "$auto$equiv_make.cc:258:find_same_wires$49": {
+          "hide_name": 1,
+          "type": "$equiv",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "B": [ 22 ],
+            "Y": [ 8 ]
+          }
+        },
+        "$not$pilot/results/qualification_enable_inverted.v:16$3_gate": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:16.20-16.29"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5 ],
+            "Y": [ 23 ]
+          }
+        },
+        "$not$pilot/results/qualification_enable_inverted.v:18$6_gate": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:18.17-18.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 14 ],
+            "Y": [ 24 ]
+          }
+        },
+        "$not$pilot/results/qualification_enable_inverted.v:20$9_gate": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:20.20-20.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 25 ],
+            "Y": [ 26 ]
+          }
+        },
+        "$procdff$41_gate": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:31.3-33.42"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 27 ],
+            "Q": [ 22 ]
+          }
+        },
+        "$procdff$42_gate": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:28.3-30.42"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 28 ],
+            "Q": [ 20 ]
+          }
+        },
+        "$procdff$43_gate": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:25.3-27.42"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 29 ],
+            "Q": [ 18 ]
+          }
+        },
+        "$procdff$44_gate": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:22.3-24.43"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 30 ],
+            "Q": [ 16 ]
+          }
+        },
+        "$procdff$45_gold": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "pilot/counter.v:8.5-13.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 31, 32, 33, 34 ],
+            "Q": [ 15, 17, 19, 21 ]
+          }
+        },
+        "$procmux$16_gate": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:33.14-33.20|pilot/results/qualification_enable_inverted.v:33.10-33.42"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 8 ],
+            "B": [ 26 ],
+            "S": [ 4 ],
+            "Y": [ 35 ]
+          }
+        },
+        "$procmux$19_gate": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "pilot/results/qualification_enable_inverted.v:32.9-32.14|pilot/results/qualification_enable_inverted.v:32.5-33.42"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 35 ],
+            "B": [ "0" ],
+            "S": [ 3 ],
+            "Y": [ 27 ]
+          }
+        },
+        "$procmux$21_gate": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:30.14-30.20|pilot/results/qualification_enable_inverted.v:30.10-30.42"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 7 ],
+            "B": [ 36 ],
+            "S": [ 4 ],
+            "Y": [ 37 ]
+          }
+        },
+        "$procmux$24_gate": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "pilot/results/qualification_enable_inverted.v:29.9-29.14|pilot/results/qualification_enable_inverted.v:29.5-30.42"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 37 ],
+            "B": [ "0" ],
+            "S": [ 3 ],
+            "Y": [ 28 ]
+          }
+        },
+        "$procmux$26_gate": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:27.14-27.20|pilot/results/qualification_enable_inverted.v:27.10-27.42"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6 ],
+            "B": [ 38 ],
+            "S": [ 4 ],
+            "Y": [ 39 ]
+          }
+        },
+        "$procmux$29_gate": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "pilot/results/qualification_enable_inverted.v:26.9-26.14|pilot/results/qualification_enable_inverted.v:26.5-27.42"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 39 ],
+            "B": [ "0" ],
+            "S": [ 3 ],
+            "Y": [ 29 ]
+          }
+        },
+        "$procmux$31_gate": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:24.14-24.21|pilot/results/qualification_enable_inverted.v:24.10-24.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 23 ],
+            "B": [ 5 ],
+            "S": [ 4 ],
+            "Y": [ 40 ]
+          }
+        },
+        "$procmux$34_gate": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "pilot/results/qualification_enable_inverted.v:23.9-23.14|pilot/results/qualification_enable_inverted.v:23.5-24.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40 ],
+            "B": [ "0" ],
+            "S": [ 3 ],
+            "Y": [ 30 ]
+          }
+        },
+        "$procmux$36_gold": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "pilot/counter.v:11.18-11.24|pilot/counter.v:11.14-12.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5, 6, 7, 8 ],
+            "B": [ 9, 10, 11, 12 ],
+            "S": [ 4 ],
+            "Y": [ 41, 42, 43, 44 ]
+          }
+        },
+        "$procmux$39_gold": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "pilot/counter.v:9.13-9.18|pilot/counter.v:9.9-12.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 41, 42, 43, 44 ],
+            "B": [ "0", "0", "0", "0" ],
+            "S": [ 3 ],
+            "Y": [ 31, 32, 33, 34 ]
+          }
+        },
+        "$xor$pilot/results/qualification_enable_inverted.v:19$7_gate": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:19.20-19.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 7 ],
+            "B": [ 13 ],
+            "Y": [ 36 ]
+          }
+        },
+        "$xor$pilot/results/qualification_enable_inverted.v:20$8_gate": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:20.22-20.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 8 ],
+            "B": [ 24 ],
+            "Y": [ 25 ]
+          }
+        },
+        "$xor$pilot/results/qualification_enable_inverted.v:21$10_gate": {
+          "hide_name": 1,
+          "type": "$xor",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:21.20-21.39"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5 ],
+            "B": [ 6 ],
+            "Y": [ 38 ]
+          }
+        }
+      },
+      "netnames": {
+        "$0\\count[0:0]_gate": {
+          "hide_name": 1,
+          "bits": [ 30 ],
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:22.3-24.43"
+          }
+        },
+        "$0\\count[1:1]_gate": {
+          "hide_name": 1,
+          "bits": [ 29 ],
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:25.3-27.42"
+          }
+        },
+        "$0\\count[2:2]_gate": {
+          "hide_name": 1,
+          "bits": [ 28 ],
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:28.3-30.42"
+          }
+        },
+        "$0\\count[3:0]_gold": {
+          "hide_name": 1,
+          "bits": [ 31, 32, 33, 34 ],
+          "attributes": {
+            "src": "pilot/counter.v:8.5-13.8"
+          }
+        },
+        "$0\\count[3:3]_gate": {
+          "hide_name": 1,
+          "bits": [ 27 ],
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:31.3-33.42"
+          }
+        },
+        "$add$pilot/counter.v:12$2_Y_gold": {
+          "hide_name": 1,
+          "bits": [ 9, 10, 11, 12 ],
+          "attributes": {
+            "src": "pilot/counter.v:12.22-12.34"
+          }
+        },
+        "$and$pilot/results/qualification_enable_inverted.v:18$5_Y_gate": {
+          "hide_name": 1,
+          "bits": [ 14 ],
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:18.19-18.34"
+          }
+        },
+        "$procmux$16_Y_gate": {
+          "hide_name": 1,
+          "bits": [ 35 ],
+          "attributes": {
+          }
+        },
+        "$procmux$21_Y_gate": {
+          "hide_name": 1,
+          "bits": [ 37 ],
+          "attributes": {
+          }
+        },
+        "$procmux$26_Y_gate": {
+          "hide_name": 1,
+          "bits": [ 39 ],
+          "attributes": {
+          }
+        },
+        "$procmux$31_Y_gate": {
+          "hide_name": 1,
+          "bits": [ 40 ],
+          "attributes": {
+          }
+        },
+        "$procmux$36_Y_gold": {
+          "hide_name": 1,
+          "bits": [ 41, 42, 43, 44 ],
+          "attributes": {
+          }
+        },
+        "$xor$pilot/results/qualification_enable_inverted.v:20$8_Y_gate": {
+          "hide_name": 1,
+          "bits": [ 25 ],
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:20.22-20.37"
+          }
+        },
+        "_00__gate": {
+          "hide_name": 0,
+          "bits": [ 13 ],
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:12.8-12.12"
+          }
+        },
+        "_01__gate": {
+          "hide_name": 0,
+          "bits": [ 24 ],
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:13.8-13.12"
+          }
+        },
+        "_02__gate": {
+          "hide_name": 0,
+          "bits": [ 23, 18, 20, 22 ],
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:14.14-14.18"
+          }
+        },
+        "_03__gate": {
+          "hide_name": 0,
+          "bits": [ 23, 38, 36, 26 ],
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:15.14-15.18"
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+          }
+        },
+        "clk_gate": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:4.9-4.12"
+          }
+        },
+        "clk_gold": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "pilot/counter.v:3.16-3.19"
+          }
+        },
+        "count": {
+          "hide_name": 0,
+          "bits": [ 5, 6, 7, 8 ],
+          "attributes": {
+          }
+        },
+        "count_gate": {
+          "hide_name": 0,
+          "bits": [ 16, 18, 20, 22 ],
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:10.16-10.21"
+          }
+        },
+        "count_gold": {
+          "hide_name": 0,
+          "bits": [ 15, 17, 19, 21 ],
+          "attributes": {
+            "src": "pilot/counter.v:6.22-6.27"
+          }
+        },
+        "enable": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+          }
+        },
+        "enable_gate": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:8.9-8.15"
+          }
+        },
+        "enable_gold": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "pilot/counter.v:5.16-5.22"
+          }
+        },
+        "reset": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+          }
+        },
+        "reset_gate": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "pilot/results/qualification_enable_inverted.v:6.9-6.14"
+          }
+        },
+        "reset_gold": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "pilot/counter.v:4.16-4.21"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "correct": {
+    "expected": "equivalent",
+    "actual": "equivalent",
+    "exit_code": 0,
+    "reason": "all output equivalence points proved under matching state",
+    "trace": null
+  },
+  "xor_to_or": {
+    "expected": "inequivalent",
+    "actual": "inequivalent",
+    "exit_code": 1,
+    "reason": "counterexample found",
+    "trace": "pilot/results/qualification_xor_to_or_trace_52264dd5c37d47efbbd4aebc40e59d54.json"
+  },
+  "reset_flip": {
+    "expected": "inequivalent",
+    "actual": "inequivalent",
+    "exit_code": 1,
+    "reason": "counterexample found",
+    "trace": "pilot/results/qualification_reset_flip_trace_70e3caef12314c8ca5e2aaf74e55cbe9.json"
+  },
+  "enable_inverted": {
+    "expected": "inequivalent",
+    "actual": "inequivalent",
+    "exit_code": 1,
+    "reason": "counterexample found",
+    "trace": "pilot/results/qualification_enable_inverted_trace_72d3534ffb3a414fb058d7219201358a.json"
+  },
+  "enable_removed": {
+    "expected": "inequivalent",
+    "actual": "inequivalent",
+    "exit_code": 1,
+    "reason": "counterexample found",
+    "trace": "pilot/results/qualification_enable_removed_trace_2d6b47bfee1245de974dbfab4e8bd805.json"
+  },
+  "count_bits_swapped": {
+    "expected": "inequivalent",
+    "actual": "inequivalent",
+    "exit_code": 1,
+    "reason": "counterexample found",
+    "trace": "pilot/results/qualification_count_bits_swapped_trace_3b6fea93832e4a61b04df95d77ab0109.json"
+  },
+  "extra_output": {
+    "expected": "inconclusive",
+    "actual": "inconclusive",
+    "exit_code": 2,
+    "reason": "interface mismatch: names, widths, directions, or indexing",
+    "trace": null
+  }
+}

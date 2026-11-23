@@ -1,0 +1,8 @@
+{
+  "candidate": "pilot/results/counter_nangate45_flat.v",
+  "status": "equivalent",
+  "reason": "all output equivalence points proved under matching state",
+  "model": "counter only; matching output state; reset high at step 1; zero initial state for bounded trace",
+  "trace_steps": 8,
+  "yosys_sha256": "8341f34b6ed67dcda6fc702241eb9f4a81d93f35efff76603a4ba9f29895f90f"
+}

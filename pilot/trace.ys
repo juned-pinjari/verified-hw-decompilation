@@ -1,0 +1,9 @@
+read_verilog pilot/counter.v
+rename counter gold
+read_verilog pilot/results/counter_netlist_incorrect.v
+rename counter gate
+proc
+miter -equiv -flatten gold gate miter
+hierarchy -top miter
+opt
+sat -seq 8 -set-init-zero -set-at 1 in_reset 1 -prove trigger 0 -show-inputs -show-outputs -dump_json pilot/results/negative_trace.json

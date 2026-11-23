@@ -1,0 +1,17 @@
+{ "signal": [
+    { "name": "trigger", "wave": "40......1" },
+    { "name": "in_reset", "wave": "410...10." },
+    { "name": "in_enable", "wave": "401...0.." },
+    { "name": "in_clk", "wave": "40......." },
+    { "name": "gold_count", "wave": "4=.=====.", "data": ["", "0000", "0001", "0010", "0011", "0100", "0000"] },
+    { "name": "gate_count", "wave": "4=.======", "data": ["", "0000", "0001", "0010", "0011", "0100", "0000", "0001"] },
+    { "name": "gold.count", "wave": "=44444444", "data": ["0000", "", "", "", "", "", "", "", ""] },
+    { "name": "gate.count [3]", "wave": "044444444" },
+    { "name": "gate.count [2]", "wave": "044444444" },
+    { "name": "gate.count [1]", "wave": "044444444" },
+    { "name": "gate.count [0]", "wave": "044444444" }
+  ],
+  "config": {
+    "hscale": 1.00
+  }
+}

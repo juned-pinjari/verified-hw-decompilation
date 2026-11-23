@@ -1,0 +1,7 @@
+read_verilog pilot/counter.v
+hierarchy -check -top counter
+synth -top counter -noabc
+dfflibmap -liberty /home/juned/Desktop/eSim-to-OpenROAD_Design_Flow_Plugin/orfs/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+abc -liberty /home/juned/Desktop/eSim-to-OpenROAD_Design_Flow_Plugin/orfs/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+clean
+write_verilog -noattr pilot/results/counter_nangate45.v

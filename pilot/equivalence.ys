@@ -1,0 +1,12 @@
+read_verilog pilot/counter.v
+rename counter gold
+read_verilog pilot/results/counter_netlist.v
+rename counter gate
+proc
+opt_clean
+equiv_make gold gate equiv
+hierarchy -top equiv
+select -assert-count 4 t:$equiv
+equiv_simple
+equiv_induct
+equiv_status -assert
