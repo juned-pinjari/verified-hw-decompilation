@@ -28,7 +28,14 @@
   - `extract_counter` was unusable (it handles only counters with no reset or an async reset).
   - With `extract_fa`, all 14 extractions were proven correct, and the full adders recovered dropped under the area-flow mapping (8-bit: 7 → 5; 16-bit: 12 → 9). This is the first mapping-dependent recovery difference.
   - The cause is mixed: each flow builds a different carry structure, so "missed" and "no longer there" can't yet be separated.
-- [ ] Next: an architecture-independent measure, for example an exact word-level check for adders like v3's for counters, so the same netlists can be scored for "operation recovered" as well as "structure matched". Then consider a second library (Sky130).
+- [x] 2 Dec 2026 exact word-level adder check ([ADDER.md](pilot/counter_pilot/ADDER.md)).
+  - **Exact SAT check:** recognized `a + b` in every adder under both mappings while the `extract_fa` counts varied, and correctly rejected all wrong adders (24/24).
+  - **Sampled check:** wrongly accepted all 6 adders that are wrong on one input only.
+  - **Structure counts don't reveal the function:** a subtractor matches as many full adders as the adder, and a broken adder can match more.
+- [ ] Next options:
+  - (a) Move from *verifying* a given operation to *finding* it: operand discovery inside a larger netlist, for example an adder feeding a register.
+  - (b) A second library (Sky130) to test preprocessing and mapping on new cells.
+  - (c) An LLM-based method under the same checks (needs an API key and has a cost).
 - [ ] Decide what the counter pilot means for the robustness question. Recognition here tests next-state functions exhaustively, so gate structure cannot matter at small widths by construction; the informative limits were scale and preprocessing. Options: rules v2 with netlist-cone dependencies (needs fresh held-out widths), a structure-sensitive recognizer for contrast, adding a reset-based proof model, or harder negatives.
 - [ ] Pilot as a decision point: one accessible method, a few designs, two mapping configurations, identical preprocessing and proof assumptions; measure correctness, recovery quality, runtime and failure causes, and report cell-name versus logic-structure differences after normalization. Expand only if the pilot shows something informative.
 - [ ] Before citing the hardware RE SoK's "4%" figure, read its artifact-evaluation section. The abstract says 7 of 30 released artifacts reproduced key results, i.e. 7 of 187 papers; the criteria are unchecked.

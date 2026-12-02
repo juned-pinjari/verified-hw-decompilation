@@ -13,6 +13,7 @@ Read in this order:
 5. [CONTROLS.md](CONTROLS.md): near-miss tests that showed v2 can be fooled at large widths.
 6. [V3.md](V3.md): the checker fix and v3, the current version.
 7. [STRUCTURAL.md](STRUCTURAL.md): a structure-matching baseline (Yosys `extract_fa`) across the two mappings.
+8. [ADDER.md](ADDER.md): an exact word-level adder check, compared with structure matching.
 
 ## Files
 
@@ -29,6 +30,7 @@ Read in this order:
 | `controls.py` | Near-miss controls with simulation witnesses |
 | `qualify_interface.py`, `qualify_checks.py` | Checker regression tests |
 | `structural_baseline.py` | Yosys `extract_fa` baseline on adders and counters |
+| `adder_check.py` | Exact `a + b` check, sampled check and `extract_fa` on the same adders |
 | `results*/` | Summary JSON files (run outputs are not in Git) |
 
 ---
