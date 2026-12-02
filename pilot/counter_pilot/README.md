@@ -1,4 +1,37 @@
-# Counter recognition feasibility pilot
+# Counter recognition pilot
+
+This pilot asks one question: can a tool find an up-counter (with reset and enable) in a gate-level netlist, without seeing the source RTL, when the netlist is built in two different ways? Every recovered result is proven against its exact netlist.
+
+## Reading guide
+
+Read in this order:
+
+1. **This file:** v1, the first recognizer, and its results (below).
+2. [RULES.md](RULES.md): the exact v1 rules, preprocessing and proof model.
+3. [V2.md](V2.md): v2 fixes the 32-bit limit.
+4. [V2_REVIEW.md](V2_REVIEW.md): an independent check of v2, and its gaps.
+5. [CONTROLS.md](CONTROLS.md): near-miss tests that showed v2 can be fooled at large widths.
+6. [V3.md](V3.md): the checker fix and v3, the current version.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `gen_designs.py` | Writes the v1 test designs into `designs/` |
+| `flows.py` | Synthesis, preprocessing and structure measures (shared) |
+| `recognize.py`, `recognize_v2.py`, `recognize_v3.py` | The three recognizer versions (frozen) |
+| `run_pilot.py`, `run_v2.py`, `run_v3.py` | Run each version; evaluation refuses changed code |
+| `FREEZE*.json` | Recorded code hashes for each version |
+| `checks.py` | Matched-state proof, ports only (used from v3 on) |
+| `reset_proof.py` | Reset-based proof |
+| `validate_dff_model.py` | Checks the flip-flop model in `models/` |
+| `controls.py` | Near-miss controls with simulation witnesses |
+| `qualify_interface.py`, `qualify_checks.py` | Checker regression tests |
+| `results*/` | Summary JSON files (run outputs are not in Git) |
+
+---
+
+## v1 report
 
 **Run:** 29 November 2026, recognizer `counter-v1` (SHA-256 `e9644b75…`, see [FREEZE.json](FREEZE.json)), Yosys 0.68+ `a5af9d690`, Nangate45 typical Liberty (hashes pinned in `flows.py`).
 **Question:** does semantic recognition of an incrementer with enable and synchronous reset survive two different gate structures, without consulting source RTL, with every result proven against its exact netlist?

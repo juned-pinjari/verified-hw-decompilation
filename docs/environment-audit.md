@@ -1,6 +1,6 @@
 # Project-local environment audit
 
-**Update, 24 November 2026:** The user has authorized read-only execution of the existing Yosys binary in the other checkout, with all project inputs and outputs kept here. `yosys -V` reports Yosys 0.68+ (git `a5af9d690`); SHA-256 `8341f34b6ed67dcda6fc702241eb9f4a81d93f35efff76603a4ba9f29895f90f`. A generic-gate synthesis and matched-state equivalence pilot succeeded; see [pilot](pilot/README.md). This revises the earlier restriction and decision below. No software was installed.
+**Update, 24 November 2026:** The user has authorized read-only execution of the existing Yosys binary in the other checkout, with all project inputs and outputs kept here. `yosys -V` reports Yosys 0.68+ (git `a5af9d690`); SHA-256 `8341f34b6ed67dcda6fc702241eb9f4a81d93f35efff76603a4ba9f29895f90f`. A generic-gate synthesis and matched-state equivalence pilot succeeded; see [pilot](../pilot/README.md). This revises the earlier restriction and decision below. No software was installed.
 
 **Checked:** 2 November 2026  
 **Scope:** read-only checks from this project directory. No tools were run from another project checkout; no package installation or download was attempted.

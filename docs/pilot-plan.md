@@ -1,6 +1,6 @@
 # Pilot plan: netlist-to-RTL recovery under mapping shifts
 
-**Priority update, 24 November 2026:** The project now starts with an algorithmic lifter and per-output equivalence checking, rather than waiting for an LLM baseline. The user authorized read-only execution of the existing Yosys binary. A small source-to-generic-netlist proof pilot is recorded in [pilot/README.md](pilot/README.md). The 2×2 matrix below remains a later target, not an available result. Use “robustness evaluation” unless a method has a genuine training/tuning split.
+**Priority update, 24 November 2026:** The project now starts with an algorithmic lifter and per-output equivalence checking, rather than waiting for an LLM baseline. The user authorized read-only execution of the existing Yosys binary. A small source-to-generic-netlist proof pilot is recorded in [pilot/README.md](../pilot/README.md). The 2×2 matrix below remains a later target, not an available result. Use “robustness evaluation” unless a method has a genuine training/tuning split.
 
 **Status:** design proposal only; no synthesis, recovery, or equivalence runs have been performed for this plan.
 
