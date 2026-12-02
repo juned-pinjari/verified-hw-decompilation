@@ -12,6 +12,7 @@ Read in this order:
 4. [V2_REVIEW.md](V2_REVIEW.md): an independent check of v2, and its gaps.
 5. [CONTROLS.md](CONTROLS.md): near-miss tests that showed v2 can be fooled at large widths.
 6. [V3.md](V3.md): the checker fix and v3, the current version.
+7. [STRUCTURAL.md](STRUCTURAL.md): a structure-matching baseline (Yosys `extract_fa`) across the two mappings.
 
 ## Files
 
@@ -27,6 +28,7 @@ Read in this order:
 | `validate_dff_model.py` | Checks the flip-flop model in `models/` |
 | `controls.py` | Near-miss controls with simulation witnesses |
 | `qualify_interface.py`, `qualify_checks.py` | Checker regression tests |
+| `structural_baseline.py` | Yosys `extract_fa` baseline on adders and counters |
 | `results*/` | Summary JSON files (run outputs are not in Git) |
 
 ---

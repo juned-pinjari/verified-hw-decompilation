@@ -1,0 +1,219 @@
+{
+  "pins": {
+    "yosys_sha256": "8341f34b6ed67dcda6fc702241eb9f4a81d93f35efff76603a4ba9f29895f90f",
+    "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "dff_model_sha256": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf"
+  },
+  "rows": [
+    {
+      "design": "sb_add_w4",
+      "kind": "adder",
+      "width": 4,
+      "config": "default",
+      "reference": {
+        "full": 3,
+        "half": 0
+      },
+      "full": 3,
+      "half": 1,
+      "partial": 0,
+      "proof": "equivalent",
+      "seconds": 0.05
+    },
+    {
+      "design": "sb_add_w4",
+      "kind": "adder",
+      "width": 4,
+      "config": "amap",
+      "reference": {
+        "full": 3,
+        "half": 0
+      },
+      "full": 3,
+      "half": 0,
+      "partial": 2,
+      "proof": "equivalent",
+      "seconds": 0.05
+    },
+    {
+      "design": "sb_add_w8",
+      "kind": "adder",
+      "width": 8,
+      "config": "default",
+      "reference": {
+        "full": 7,
+        "half": 0
+      },
+      "full": 7,
+      "half": 1,
+      "partial": 0,
+      "proof": "equivalent",
+      "seconds": 0.06
+    },
+    {
+      "design": "sb_add_w8",
+      "kind": "adder",
+      "width": 8,
+      "config": "amap",
+      "reference": {
+        "full": 7,
+        "half": 0
+      },
+      "full": 5,
+      "half": 0,
+      "partial": 10,
+      "proof": "equivalent",
+      "seconds": 0.08
+    },
+    {
+      "design": "sb_add_w16",
+      "kind": "adder",
+      "width": 16,
+      "config": "default",
+      "reference": {
+        "full": 15,
+        "half": 0
+      },
+      "full": 12,
+      "half": 4,
+      "partial": 2,
+      "proof": "equivalent",
+      "seconds": 0.07
+    },
+    {
+      "design": "sb_add_w16",
+      "kind": "adder",
+      "width": 16,
+      "config": "amap",
+      "reference": {
+        "full": 15,
+        "half": 0
+      },
+      "full": 9,
+      "half": 2,
+      "partial": 22,
+      "proof": "equivalent",
+      "seconds": 0.11
+    },
+    {
+      "design": "sb_add_w32",
+      "kind": "adder",
+      "width": 32,
+      "config": "default",
+      "reference": {
+        "full": 31,
+        "half": 0
+      },
+      "full": 19,
+      "half": 13,
+      "partial": 10,
+      "proof": "equivalent",
+      "seconds": 0.12
+    },
+    {
+      "design": "sb_add_w32",
+      "kind": "adder",
+      "width": 32,
+      "config": "amap",
+      "reference": {
+        "full": 31,
+        "half": 0
+      },
+      "full": 17,
+      "half": 5,
+      "partial": 49,
+      "proof": "equivalent",
+      "seconds": 0.2
+    },
+    {
+      "design": "up_w8",
+      "kind": "counter",
+      "width": 8,
+      "config": "default",
+      "reference": {
+        "full": 0,
+        "half": 7
+      },
+      "full": 0,
+      "half": 0,
+      "partial": 2,
+      "proof": "equivalent",
+      "seconds": 0.06
+    },
+    {
+      "design": "up_w8",
+      "kind": "counter",
+      "width": 8,
+      "config": "amap",
+      "reference": {
+        "full": 0,
+        "half": 7
+      },
+      "full": 0,
+      "half": 0,
+      "partial": 6,
+      "proof": "equivalent",
+      "seconds": 0.06
+    },
+    {
+      "design": "up_w16",
+      "kind": "counter",
+      "width": 16,
+      "config": "default",
+      "reference": {
+        "full": 0,
+        "half": 15
+      },
+      "full": 0,
+      "half": 0,
+      "partial": 2,
+      "proof": "equivalent",
+      "seconds": 0.07
+    },
+    {
+      "design": "up_w16",
+      "kind": "counter",
+      "width": 16,
+      "config": "amap",
+      "reference": {
+        "full": 0,
+        "half": 15
+      },
+      "full": 0,
+      "half": 1,
+      "partial": 10,
+      "proof": "equivalent",
+      "seconds": 0.07
+    },
+    {
+      "design": "up_w32",
+      "kind": "counter",
+      "width": 32,
+      "config": "default",
+      "reference": {
+        "full": 0,
+        "half": 31
+      },
+      "full": 0,
+      "half": 0,
+      "partial": 2,
+      "proof": "equivalent",
+      "seconds": 0.08
+    },
+    {
+      "design": "up_w32",
+      "kind": "counter",
+      "width": 32,
+      "config": "amap",
+      "reference": {
+        "full": 0,
+        "half": 31
+      },
+      "full": 0,
+      "half": 1,
+      "partial": 14,
+      "proof": "equivalent",
+      "seconds": 0.1
+    }
+  ]
+}
