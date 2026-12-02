@@ -1,0 +1,1096 @@
+{
+  "creator": "Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/g++-11 11.5.0) [github.com/The-OpenROAD-Project/yosys at HEAD]",
+  "modules": {
+    "equiv": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "pilot/results/counter_lifted.v:1.1-61.10"
+      },
+      "ports": {
+        "clk": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "reset": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "enable": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "count": {
+          "direction": "output",
+          "bits": [ 5, 6, 7, 8 ]
+        }
+      },
+      "cells": {
+        "$add$pilot/counter.v:12$2_gold": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "pilot/counter.v:12.22-12.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5, 6, 7, 8 ],
+            "B": [ "1" ],
+            "Y": [ 9, 10, 11, 12 ]
+          }
+        },
+        "$and$pilot/results/counter_lifted.v:33$3_gate": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:33.24-33.57"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 8 ],
+            "B": [ 7 ],
+            "Y": [ 13 ]
+          }
+        },
+        "$and$pilot/results/counter_lifted.v:34$4_gate": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:34.25-34.51"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 13 ],
+            "B": [ 14 ],
+            "Y": [ 15 ]
+          }
+        },
+        "$and$pilot/results/counter_lifted.v:35$5_gate": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:35.25-35.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 7 ],
+            "B": [ 14 ],
+            "Y": [ 16 ]
+          }
+        },
+        "$and$pilot/results/counter_lifted.v:36$6_gate": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:36.25-36.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17 ],
+            "B": [ 6 ],
+            "Y": [ 14 ]
+          }
+        },
+        "$and$pilot/results/counter_lifted.v:37$7_gate": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:37.25-37.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "B": [ 5 ],
+            "Y": [ 17 ]
+          }
+        },
+        "$and$pilot/results/counter_lifted.v:38$8_gate": {
+          "hide_name": 1,
+          "type": "$and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:38.25-38.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 18 ],
+            "B": [ 19 ],
+            "Y": [ 20 ]
+          }
+        },
+        "$auto$equiv_make.cc:258:find_same_wires$37": {
+          "hide_name": 1,
+          "type": "$equiv",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 21 ],
+            "B": [ 22 ],
+            "Y": [ 5 ]
+          }
+        },
+        "$auto$equiv_make.cc:258:find_same_wires$38": {
+          "hide_name": 1,
+          "type": "$equiv",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 23 ],
+            "B": [ 24 ],
+            "Y": [ 6 ]
+          }
+        },
+        "$auto$equiv_make.cc:258:find_same_wires$39": {
+          "hide_name": 1,
+          "type": "$equiv",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 25 ],
+            "B": [ 26 ],
+            "Y": [ 7 ]
+          }
+        },
+        "$auto$equiv_make.cc:258:find_same_wires$40": {
+          "hide_name": 1,
+          "type": "$equiv",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 27 ],
+            "B": [ 28 ],
+            "Y": [ 8 ]
+          }
+        },
+        "$not$pilot/results/counter_lifted.v:39$9_gate": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:39.25-39.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 20 ],
+            "Y": [ 29 ]
+          }
+        },
+        "$not$pilot/results/counter_lifted.v:40$10_gate": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:40.25-40.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 30 ],
+            "Y": [ 31 ]
+          }
+        },
+        "$not$pilot/results/counter_lifted.v:41$11_gate": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:41.25-41.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 32 ],
+            "Y": [ 33 ]
+          }
+        },
+        "$not$pilot/results/counter_lifted.v:42$12_gate": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:42.25-42.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 34 ],
+            "Y": [ 35 ]
+          }
+        },
+        "$not$pilot/results/counter_lifted.v:43$13_gate": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:43.25-43.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 18 ]
+          }
+        },
+        "$not$pilot/results/counter_lifted.v:44$14_gate": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:44.25-44.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36 ],
+            "Y": [ 37 ]
+          }
+        },
+        "$not$pilot/results/counter_lifted.v:45$15_gate": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:45.25-45.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 38 ],
+            "Y": [ 39 ]
+          }
+        },
+        "$not$pilot/results/counter_lifted.v:46$16_gate": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:46.25-46.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40 ],
+            "Y": [ 41 ]
+          }
+        },
+        "$not$pilot/results/counter_lifted.v:47$17_gate": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:47.25-47.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 42 ],
+            "Y": [ 43 ]
+          }
+        },
+        "$or$pilot/results/counter_lifted.v:48$18_gate": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:48.25-48.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 14 ],
+            "B": [ 7 ],
+            "Y": [ 19 ]
+          }
+        },
+        "$or$pilot/results/counter_lifted.v:49$19_gate": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:49.25-49.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 29 ],
+            "B": [ 16 ],
+            "Y": [ 30 ]
+          }
+        },
+        "$or$pilot/results/counter_lifted.v:50$20_gate": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:50.25-50.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 8 ],
+            "B": [ 16 ],
+            "Y": [ 32 ]
+          }
+        },
+        "$or$pilot/results/counter_lifted.v:51$21_gate": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:51.25-51.48"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 15 ],
+            "Y": [ 44 ]
+          }
+        },
+        "$or$pilot/results/counter_lifted.v:52$22_gate": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:52.25-52.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 44 ],
+            "B": [ 33 ],
+            "Y": [ 34 ]
+          }
+        },
+        "$or$pilot/results/counter_lifted.v:53$23_gate": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:53.25-53.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6 ],
+            "B": [ 17 ],
+            "Y": [ 36 ]
+          }
+        },
+        "$or$pilot/results/counter_lifted.v:54$24_gate": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:54.25-54.48"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 14 ],
+            "Y": [ 45 ]
+          }
+        },
+        "$or$pilot/results/counter_lifted.v:55$25_gate": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:55.25-55.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 45 ],
+            "B": [ 37 ],
+            "Y": [ 38 ]
+          }
+        },
+        "$or$pilot/results/counter_lifted.v:56$26_gate": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:56.25-56.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "B": [ 5 ],
+            "Y": [ 40 ]
+          }
+        },
+        "$or$pilot/results/counter_lifted.v:57$27_gate": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:57.25-57.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17 ],
+            "B": [ 41 ],
+            "Y": [ 46 ]
+          }
+        },
+        "$or$pilot/results/counter_lifted.v:58$28_gate": {
+          "hide_name": 1,
+          "type": "$or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:58.25-58.48"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 46 ],
+            "B": [ 3 ],
+            "Y": [ 42 ]
+          }
+        },
+        "$procdff$35_gate": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:59.3-59.101"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 43, 39, 31, 35 ],
+            "Q": [ 22, 24, 26, 28 ]
+          }
+        },
+        "$procdff$36_gold": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "pilot/counter.v:8.5-13.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 47, 48, 49, 50 ],
+            "Q": [ 21, 23, 25, 27 ]
+          }
+        },
+        "$procmux$30_gold": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "pilot/counter.v:11.18-11.24|pilot/counter.v:11.14-12.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5, 6, 7, 8 ],
+            "B": [ 9, 10, 11, 12 ],
+            "S": [ 4 ],
+            "Y": [ 51, 52, 53, 54 ]
+          }
+        },
+        "$procmux$33_gold": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "pilot/counter.v:9.13-9.18|pilot/counter.v:9.9-12.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 51, 52, 53, 54 ],
+            "B": [ "0", "0", "0", "0" ],
+            "S": [ 3 ],
+            "Y": [ 47, 48, 49, 50 ]
+          }
+        }
+      },
+      "netnames": {
+        "$0\\count[3:0]_gold": {
+          "hide_name": 1,
+          "bits": [ 47, 48, 49, 50 ],
+          "attributes": {
+            "src": "pilot/counter.v:8.5-13.8"
+          }
+        },
+        "$add$pilot/counter.v:12$2_Y_gold": {
+          "hide_name": 1,
+          "bits": [ 9, 10, 11, 12 ],
+          "attributes": {
+            "src": "pilot/counter.v:12.22-12.34"
+          }
+        },
+        "$procmux$30_Y_gold": {
+          "hide_name": 1,
+          "bits": [ 51, 52, 53, 54 ],
+          "attributes": {
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+          }
+        },
+        "clk_gate": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "single_bit_vector": "00000000000000000000000000000001",
+            "src": "pilot/results/counter_lifted.v:2.20-2.23"
+          }
+        },
+        "clk_gold": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "pilot/counter.v:3.16-3.19"
+          }
+        },
+        "count": {
+          "hide_name": 0,
+          "bits": [ 5, 6, 7, 8 ],
+          "attributes": {
+          }
+        },
+        "count_gate": {
+          "hide_name": 0,
+          "bits": [ 22, 24, 26, 28 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:5.21-5.26"
+          }
+        },
+        "count_gold": {
+          "hide_name": 0,
+          "bits": [ 21, 23, 25, 27 ],
+          "attributes": {
+            "src": "pilot/counter.v:6.22-6.27"
+          }
+        },
+        "enable": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+          }
+        },
+        "enable_gate": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "single_bit_vector": "00000000000000000000000000000001",
+            "src": "pilot/results/counter_lifted.v:4.20-4.26"
+          }
+        },
+        "enable_gold": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "pilot/counter.v:5.16-5.22"
+          }
+        },
+        "lift_state_0_gate": {
+          "hide_name": 0,
+          "bits": [ 22, 24, 26, 28 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:6.13-6.25"
+          }
+        },
+        "lift_wire_10_gate": {
+          "hide_name": 0,
+          "bits": [ 14 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:10.8-10.20"
+          }
+        },
+        "lift_wire_11_gate": {
+          "hide_name": 0,
+          "bits": [ 15 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:8.8-8.20"
+          }
+        },
+        "lift_wire_12_gate": {
+          "hide_name": 0,
+          "bits": [ 16 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:9.8-9.20"
+          }
+        },
+        "lift_wire_13_gate": {
+          "hide_name": 0,
+          "bits": [ 17 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:11.8-11.20"
+          }
+        },
+        "lift_wire_14_gate": {
+          "hide_name": 0,
+          "bits": [ 18 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:17.8-17.20"
+          }
+        },
+        "lift_wire_15_gate": {
+          "hide_name": 0,
+          "bits": [ 19 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:22.8-22.20"
+          }
+        },
+        "lift_wire_16_gate": {
+          "hide_name": 0,
+          "bits": [ 20 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:12.8-12.20"
+          }
+        },
+        "lift_wire_17_gate": {
+          "hide_name": 0,
+          "bits": [ 29 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:13.8-13.20"
+          }
+        },
+        "lift_wire_18_gate": {
+          "hide_name": 0,
+          "bits": [ 30 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:23.8-23.20"
+          }
+        },
+        "lift_wire_19_gate": {
+          "hide_name": 0,
+          "bits": [ 31 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:14.8-14.20"
+          }
+        },
+        "lift_wire_20_gate": {
+          "hide_name": 0,
+          "bits": [ 32 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:24.8-24.20"
+          }
+        },
+        "lift_wire_21_gate": {
+          "hide_name": 0,
+          "bits": [ 33 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:15.8-15.20"
+          }
+        },
+        "lift_wire_22_gate": {
+          "hide_name": 0,
+          "bits": [ 34 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:26.8-26.20"
+          }
+        },
+        "lift_wire_23_gate": {
+          "hide_name": 0,
+          "bits": [ 35 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:16.8-16.20"
+          }
+        },
+        "lift_wire_24_gate": {
+          "hide_name": 0,
+          "bits": [ 36 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:27.8-27.20"
+          }
+        },
+        "lift_wire_25_gate": {
+          "hide_name": 0,
+          "bits": [ 37 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:18.8-18.20"
+          }
+        },
+        "lift_wire_26_gate": {
+          "hide_name": 0,
+          "bits": [ 38 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:29.8-29.20"
+          }
+        },
+        "lift_wire_27_gate": {
+          "hide_name": 0,
+          "bits": [ 39 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:19.8-19.20"
+          }
+        },
+        "lift_wire_28_gate": {
+          "hide_name": 0,
+          "bits": [ 40 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:30.8-30.20"
+          }
+        },
+        "lift_wire_29_gate": {
+          "hide_name": 0,
+          "bits": [ 41 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:20.8-20.20"
+          }
+        },
+        "lift_wire_30_gate": {
+          "hide_name": 0,
+          "bits": [ 42 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:32.8-32.20"
+          }
+        },
+        "lift_wire_31_gate": {
+          "hide_name": 0,
+          "bits": [ 43 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:21.8-21.20"
+          }
+        },
+        "lift_wire_32_gate": {
+          "hide_name": 0,
+          "bits": [ 44 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:25.8-25.20"
+          }
+        },
+        "lift_wire_33_gate": {
+          "hide_name": 0,
+          "bits": [ 45 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:28.8-28.20"
+          }
+        },
+        "lift_wire_34_gate": {
+          "hide_name": 0,
+          "bits": [ 46 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:31.8-31.20"
+          }
+        },
+        "lift_wire_9_gate": {
+          "hide_name": 0,
+          "bits": [ 13 ],
+          "attributes": {
+            "src": "pilot/results/counter_lifted.v:7.8-7.19"
+          }
+        },
+        "reset": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+          }
+        },
+        "reset_gate": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "single_bit_vector": "00000000000000000000000000000001",
+            "src": "pilot/results/counter_lifted.v:3.20-3.25"
+          }
+        },
+        "reset_gold": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "pilot/counter.v:4.16-4.21"
+          }
+        }
+      }
+    }
+  }
+}

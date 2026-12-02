@@ -1,0 +1,1895 @@
+{
+  "pins": {
+    "yosys_sha256": "8341f34b6ed67dcda6fc702241eb9f4a81d93f35efff76603a4ba9f29895f90f",
+    "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "dff_model_sha256": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf"
+  },
+  "recognize_v2_sha256": "65ffa7a8b99c0685eb04faddabc872221da168bff32a5d71046cd34400bd88c6",
+  "recognize_v1_sha256": "e9644b75cfd32bccfb99838df58a68745c4d2ce4347b856e411ced725f44eb6d",
+  "near_miss_designs": [
+    {
+      "design": "nm_msb_sticky_w5",
+      "kind": "msb_sticky",
+      "config": "default",
+      "width": 5,
+      "sticky_bit": 4,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.09,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "0 reset/enable role assignments match the increment template",
+        "recognized": null
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.1,
+          "status": "equivalent"
+        }
+      },
+      "lifted_verdict": "equivalent",
+      "outcome": "rejected by recognizer (0 reset/enable role assignments match the increment template)",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w5.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.1,
+            "trace_seconds": 0.1,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 0.34,
+            "status": "inconclusive",
+            "reason": "induction did not close"
+          }
+        },
+        "witness": {
+          "status": "inequivalent",
+          "evidence": "directed simulation from reset, enable held high",
+          "first_mismatch_cycle_after_reset": 32,
+          "netlist_value": 16,
+          "candidate_value": 0,
+          "seconds": 0.01
+        },
+        "verdict": "inequivalent (simulation witness)"
+      }
+    },
+    {
+      "design": "nm_msb_sticky_w5",
+      "kind": "msb_sticky",
+      "config": "amap",
+      "width": 5,
+      "sticky_bit": 4,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "trace_seconds": 0.1,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "0 reset/enable role assignments match the increment template",
+        "recognized": null
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.09,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "lifted_verdict": "equivalent",
+      "outcome": "rejected by recognizer (0 reset/enable role assignments match the increment template)",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w5.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.08,
+            "trace_seconds": 0.09,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 0.31,
+            "status": "inconclusive",
+            "reason": "induction did not close"
+          }
+        },
+        "witness": {
+          "status": "inequivalent",
+          "evidence": "directed simulation from reset, enable held high",
+          "first_mismatch_cycle_after_reset": 32,
+          "netlist_value": 16,
+          "candidate_value": 0,
+          "seconds": 0.01
+        },
+        "verdict": "inequivalent (simulation witness)"
+      }
+    },
+    {
+      "design": "nm_mid_sticky_w5",
+      "kind": "mid_sticky",
+      "config": "default",
+      "width": 5,
+      "sticky_bit": 2,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.09,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "0 reset/enable role assignments match the increment template",
+        "recognized": null
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "lifted_verdict": "equivalent",
+      "outcome": "rejected by recognizer (0 reset/enable role assignments match the increment template)",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w5.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.1,
+            "trace_seconds": 0.09,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 0.13,
+            "status": "inequivalent",
+            "trace": "pilot/counter_pilot/results_controls/logs/nm_mid_sticky_w5_default_nearmiss_trace_7e7667b28e2243f28f648fbbb0650543.json"
+          }
+        },
+        "witness": null,
+        "verdict": "inequivalent (formal counterexample)"
+      }
+    },
+    {
+      "design": "nm_mid_sticky_w5",
+      "kind": "mid_sticky",
+      "config": "amap",
+      "width": 5,
+      "sticky_bit": 2,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "trace_seconds": 0.09,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "0 reset/enable role assignments match the increment template",
+        "recognized": null
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.09,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "lifted_verdict": "equivalent",
+      "outcome": "rejected by recognizer (0 reset/enable role assignments match the increment template)",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w5.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.09,
+            "trace_seconds": 0.12,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 0.13,
+            "status": "inequivalent",
+            "trace": "pilot/counter_pilot/results_controls/logs/nm_mid_sticky_w5_amap_nearmiss_trace_1f00fc4bc17e4768a35859a884f2f666.json"
+          }
+        },
+        "witness": null,
+        "verdict": "inequivalent (formal counterexample)"
+      }
+    },
+    {
+      "design": "nm_msb_sticky_w9",
+      "kind": "msb_sticky",
+      "config": "default",
+      "width": 9,
+      "sticky_bit": 8,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.1,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.1,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "0 reset/enable role assignments match the increment template",
+        "recognized": null
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.09,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "lifted_verdict": "equivalent",
+      "outcome": "rejected by recognizer (0 reset/enable role assignments match the increment template)",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w9.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.11,
+            "trace_seconds": 0.11,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 0.46,
+            "status": "inconclusive",
+            "reason": "induction did not close"
+          }
+        },
+        "witness": {
+          "status": "inequivalent",
+          "evidence": "directed simulation from reset, enable held high",
+          "first_mismatch_cycle_after_reset": 512,
+          "netlist_value": 256,
+          "candidate_value": 0,
+          "seconds": 0.01
+        },
+        "verdict": "inequivalent (simulation witness)"
+      }
+    },
+    {
+      "design": "nm_msb_sticky_w9",
+      "kind": "msb_sticky",
+      "config": "amap",
+      "width": 9,
+      "sticky_bit": 8,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "trace_seconds": 0.1,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "0 reset/enable role assignments match the increment template",
+        "recognized": null
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.09,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "lifted_verdict": "equivalent",
+      "outcome": "rejected by recognizer (0 reset/enable role assignments match the increment template)",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w9.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.09,
+            "trace_seconds": 0.09,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 0.43,
+            "status": "inconclusive",
+            "reason": "induction did not close"
+          }
+        },
+        "witness": {
+          "status": "inequivalent",
+          "evidence": "directed simulation from reset, enable held high",
+          "first_mismatch_cycle_after_reset": 512,
+          "netlist_value": 256,
+          "candidate_value": 0,
+          "seconds": 0.01
+        },
+        "verdict": "inequivalent (simulation witness)"
+      }
+    },
+    {
+      "design": "nm_mid_sticky_w9",
+      "kind": "mid_sticky",
+      "config": "default",
+      "width": 9,
+      "sticky_bit": 4,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "0 reset/enable role assignments match the increment template",
+        "recognized": null
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.1,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.11,
+          "status": "equivalent"
+        }
+      },
+      "lifted_verdict": "equivalent",
+      "outcome": "rejected by recognizer (0 reset/enable role assignments match the increment template)",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w9.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.09,
+            "trace_seconds": 0.1,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 0.47,
+            "status": "inconclusive",
+            "reason": "induction did not close"
+          }
+        },
+        "witness": {
+          "status": "inequivalent",
+          "evidence": "directed simulation from reset, enable held high",
+          "first_mismatch_cycle_after_reset": 32,
+          "netlist_value": 48,
+          "candidate_value": 32,
+          "seconds": 0.01
+        },
+        "verdict": "inequivalent (simulation witness)"
+      }
+    },
+    {
+      "design": "nm_mid_sticky_w9",
+      "kind": "mid_sticky",
+      "config": "amap",
+      "width": 9,
+      "sticky_bit": 4,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "trace_seconds": 0.1,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "0 reset/enable role assignments match the increment template",
+        "recognized": null
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "lifted_verdict": "equivalent",
+      "outcome": "rejected by recognizer (0 reset/enable role assignments match the increment template)",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w9.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.11,
+            "trace_seconds": 0.1,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 0.45,
+            "status": "inconclusive",
+            "reason": "induction did not close"
+          }
+        },
+        "witness": {
+          "status": "inequivalent",
+          "evidence": "directed simulation from reset, enable held high",
+          "first_mismatch_cycle_after_reset": 32,
+          "netlist_value": 48,
+          "candidate_value": 32,
+          "seconds": 0.01
+        },
+        "verdict": "inequivalent (simulation witness)"
+      }
+    },
+    {
+      "design": "nm_msb_sticky_w24",
+      "kind": "msb_sticky",
+      "config": "default",
+      "width": 24,
+      "sticky_bit": 23,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.12,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.13,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "recognized": "counter",
+        "width": 24,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "trace_seconds": 0.13,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 1.12,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "lifted_witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 16777216,
+        "netlist_value": 8388608,
+        "candidate_value": 0,
+        "seconds": 129.09
+      },
+      "lifted_verdict": "inequivalent (simulation witness)",
+      "outcome": "recognized, not accepted: inequivalent (simulation witness)",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w24.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.13,
+            "trace_seconds": 0.12,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 1.06,
+            "status": "inconclusive",
+            "reason": "induction did not close"
+          }
+        },
+        "witness": {
+          "status": "inequivalent",
+          "evidence": "directed simulation from reset, enable held high",
+          "first_mismatch_cycle_after_reset": 16777216,
+          "netlist_value": 8388608,
+          "candidate_value": 0,
+          "seconds": 128.48
+        },
+        "verdict": "inequivalent (simulation witness)"
+      }
+    },
+    {
+      "design": "nm_msb_sticky_w24",
+      "kind": "msb_sticky",
+      "config": "amap",
+      "width": 24,
+      "sticky_bit": 23,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.09,
+          "trace_seconds": 0.14,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.12,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "recognized": "counter",
+        "width": 24,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.14,
+          "trace_seconds": 0.13,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 1.07,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "lifted_witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 16777216,
+        "netlist_value": 8388608,
+        "candidate_value": 0,
+        "seconds": 136.0
+      },
+      "lifted_verdict": "inequivalent (simulation witness)",
+      "outcome": "recognized, not accepted: inequivalent (simulation witness)",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w24.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.14,
+            "trace_seconds": 0.14,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 1.06,
+            "status": "inconclusive",
+            "reason": "induction did not close"
+          }
+        },
+        "witness": {
+          "status": "inequivalent",
+          "evidence": "directed simulation from reset, enable held high",
+          "first_mismatch_cycle_after_reset": 16777216,
+          "netlist_value": 8388608,
+          "candidate_value": 0,
+          "seconds": 135.7
+        },
+        "verdict": "inequivalent (simulation witness)"
+      }
+    },
+    {
+      "design": "nm_mid_sticky_w24",
+      "kind": "mid_sticky",
+      "config": "default",
+      "width": 24,
+      "sticky_bit": 12,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.1,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.12,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "recognized": "counter",
+        "width": 24,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "trace_seconds": 0.12,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 1.03,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "lifted_witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 8192,
+        "netlist_value": 12288,
+        "candidate_value": 8192,
+        "seconds": 0.08
+      },
+      "lifted_verdict": "inequivalent (simulation witness)",
+      "outcome": "recognized, not accepted: inequivalent (simulation witness)",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w24.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.13,
+            "trace_seconds": 0.13,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 1.15,
+            "status": "inconclusive",
+            "reason": "induction did not close"
+          }
+        },
+        "witness": {
+          "status": "inequivalent",
+          "evidence": "directed simulation from reset, enable held high",
+          "first_mismatch_cycle_after_reset": 8192,
+          "netlist_value": 12288,
+          "candidate_value": 8192,
+          "seconds": 0.08
+        },
+        "verdict": "inequivalent (simulation witness)"
+      }
+    },
+    {
+      "design": "nm_mid_sticky_w24",
+      "kind": "mid_sticky",
+      "config": "amap",
+      "width": 24,
+      "sticky_bit": 12,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.09,
+          "trace_seconds": 0.14,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.13,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "recognized": "counter",
+        "width": 24,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.15,
+          "trace_seconds": 0.15,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 1.13,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "lifted_witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 8192,
+        "netlist_value": 12288,
+        "candidate_value": 8192,
+        "seconds": 0.08
+      },
+      "lifted_verdict": "inequivalent (simulation witness)",
+      "outcome": "recognized, not accepted: inequivalent (simulation witness)",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w24.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.14,
+            "trace_seconds": 0.14,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 1.11,
+            "status": "inconclusive",
+            "reason": "induction did not close"
+          }
+        },
+        "witness": {
+          "status": "inequivalent",
+          "evidence": "directed simulation from reset, enable held high",
+          "first_mismatch_cycle_after_reset": 8192,
+          "netlist_value": 12288,
+          "candidate_value": 8192,
+          "seconds": 0.08
+        },
+        "verdict": "inequivalent (simulation witness)"
+      }
+    },
+    {
+      "design": "nm_msb_sticky_w40",
+      "kind": "msb_sticky",
+      "config": "default",
+      "width": 40,
+      "sticky_bit": 39,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.15,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "recognized": "counter",
+        "width": 40,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.19,
+          "trace_seconds": 0.17,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 2.07,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "lifted_witness": {
+        "status": "not attempted",
+        "reason": "needs about 2^40 cycles"
+      },
+      "lifted_verdict": "inconclusive",
+      "outcome": "recognized, not accepted: proofs inconclusive",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w40.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.17,
+            "trace_seconds": 0.18,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 2.02,
+            "status": "inconclusive",
+            "reason": "induction did not close"
+          }
+        },
+        "witness": {
+          "status": "not attempted",
+          "reason": "needs about 2^40 cycles"
+        },
+        "verdict": "inconclusive"
+      }
+    },
+    {
+      "design": "nm_msb_sticky_w40",
+      "kind": "msb_sticky",
+      "config": "amap",
+      "width": 40,
+      "sticky_bit": 39,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.1,
+          "trace_seconds": 0.19,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.16,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "recognized": "counter",
+        "width": 40,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.2,
+          "trace_seconds": 0.19,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 2.07,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "lifted_witness": {
+        "status": "not attempted",
+        "reason": "needs about 2^40 cycles"
+      },
+      "lifted_verdict": "inconclusive",
+      "outcome": "recognized, not accepted: proofs inconclusive",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w40.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.21,
+            "trace_seconds": 0.19,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 2.1,
+            "status": "inconclusive",
+            "reason": "induction did not close"
+          }
+        },
+        "witness": {
+          "status": "not attempted",
+          "reason": "needs about 2^40 cycles"
+        },
+        "verdict": "inconclusive"
+      }
+    },
+    {
+      "design": "nm_mid_sticky_w40",
+      "kind": "mid_sticky",
+      "config": "default",
+      "width": 40,
+      "sticky_bit": 20,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.15,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "recognized": "counter",
+        "width": 40,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.18,
+          "trace_seconds": 0.18,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 2.01,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "lifted_witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 2097152,
+        "netlist_value": 3145728,
+        "candidate_value": 2097152,
+        "seconds": 23.95
+      },
+      "lifted_verdict": "inequivalent (simulation witness)",
+      "outcome": "recognized, not accepted: inequivalent (simulation witness)",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w40.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.18,
+            "trace_seconds": 0.16,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 1.97,
+            "status": "inconclusive",
+            "reason": "induction did not close"
+          }
+        },
+        "witness": {
+          "status": "inequivalent",
+          "evidence": "directed simulation from reset, enable held high",
+          "first_mismatch_cycle_after_reset": 2097152,
+          "netlist_value": 3145728,
+          "candidate_value": 2097152,
+          "seconds": 16.0
+        },
+        "verdict": "inequivalent (simulation witness)"
+      }
+    },
+    {
+      "design": "nm_mid_sticky_w40",
+      "kind": "mid_sticky",
+      "config": "amap",
+      "width": 40,
+      "sticky_bit": 20,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "trace_seconds": 0.11,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "recognized": "counter",
+        "width": 40,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.11,
+          "trace_seconds": 0.1,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 1.42,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "lifted_witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 2097152,
+        "netlist_value": 3145728,
+        "candidate_value": 2097152,
+        "seconds": 12.95
+      },
+      "lifted_verdict": "inequivalent (simulation witness)",
+      "outcome": "recognized, not accepted: inequivalent (simulation witness)",
+      "nearmiss_control": {
+        "candidate": "pilot/counter_pilot/designs/v2_up_w40.v",
+        "proofs": {
+          "matched_state": {
+            "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+            "proof_seconds": 0.1,
+            "trace_seconds": 0.1,
+            "status": "inconclusive",
+            "reason": "no proof and no counterexample in 8 steps"
+          },
+          "reset_based": {
+            "protocol": {
+              "reset": 1
+            },
+            "checked_from_step": 2,
+            "seconds": 1.29,
+            "status": "inconclusive",
+            "reason": "induction did not close"
+          }
+        },
+        "witness": {
+          "status": "inequivalent",
+          "evidence": "directed simulation from reset, enable held high",
+          "first_mismatch_cycle_after_reset": 2097152,
+          "netlist_value": 3145728,
+          "candidate_value": 2097152,
+          "seconds": 12.56
+        },
+        "verdict": "inequivalent (simulation witness)"
+      }
+    }
+  ],
+  "v2_negative_controls": [
+    {
+      "design": "v2_wrap_w5",
+      "config": "default",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w5.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "trace_seconds": 0.05,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.17,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 30,
+        "netlist_value": 0,
+        "candidate_value": 30,
+        "seconds": 0.0
+      },
+      "verdict": "inequivalent (simulation witness)"
+    },
+    {
+      "design": "v2_wrap_w5",
+      "config": "amap",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w5.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "trace_seconds": 0.05,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.17,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 30,
+        "netlist_value": 0,
+        "candidate_value": 30,
+        "seconds": 0.0
+      },
+      "verdict": "inequivalent (simulation witness)"
+    },
+    {
+      "design": "v2_wrap_w9",
+      "config": "default",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w9.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "trace_seconds": 0.05,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.24,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 510,
+        "netlist_value": 0,
+        "candidate_value": 510,
+        "seconds": 0.01
+      },
+      "verdict": "inequivalent (simulation witness)"
+    },
+    {
+      "design": "v2_wrap_w9",
+      "config": "amap",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w9.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "trace_seconds": 0.05,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.26,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 510,
+        "netlist_value": 0,
+        "candidate_value": 510,
+        "seconds": 0.01
+      },
+      "verdict": "inequivalent (simulation witness)"
+    },
+    {
+      "design": "v2_wrap_w24",
+      "config": "default",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w24.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.1,
+          "trace_seconds": 0.08,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.71,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 16777214,
+        "netlist_value": 0,
+        "candidate_value": 16777214,
+        "seconds": 72.77
+      },
+      "verdict": "inequivalent (simulation witness)"
+    },
+    {
+      "design": "v2_wrap_w24",
+      "config": "amap",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w24.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.09,
+          "trace_seconds": 0.08,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.66,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 16777214,
+        "netlist_value": 0,
+        "candidate_value": 16777214,
+        "seconds": 79.1
+      },
+      "verdict": "inequivalent (simulation witness)"
+    },
+    {
+      "design": "v2_wrap_w40",
+      "config": "default",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w40.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.16,
+          "trace_seconds": 0.12,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 1.45,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "not attempted",
+        "reason": "needs about 2^40 cycles"
+      },
+      "verdict": "inconclusive"
+    },
+    {
+      "design": "v2_wrap_w40",
+      "config": "amap",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w40.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.15,
+          "trace_seconds": 0.11,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 1.53,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "not attempted",
+        "reason": "needs about 2^40 cycles"
+      },
+      "verdict": "inconclusive"
+    },
+    {
+      "design": "v2_terminal_hold_w5",
+      "config": "default",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w5.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "trace_seconds": 0.04,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.18,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 32,
+        "netlist_value": 31,
+        "candidate_value": 0,
+        "seconds": 0.0
+      },
+      "verdict": "inequivalent (simulation witness)"
+    },
+    {
+      "design": "v2_terminal_hold_w5",
+      "config": "amap",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w5.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "trace_seconds": 0.05,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.17,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 32,
+        "netlist_value": 31,
+        "candidate_value": 0,
+        "seconds": 0.0
+      },
+      "verdict": "inequivalent (simulation witness)"
+    },
+    {
+      "design": "v2_terminal_hold_w9",
+      "config": "default",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w9.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "trace_seconds": 0.06,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.3,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 512,
+        "netlist_value": 511,
+        "candidate_value": 0,
+        "seconds": 0.01
+      },
+      "verdict": "inequivalent (simulation witness)"
+    },
+    {
+      "design": "v2_terminal_hold_w9",
+      "config": "amap",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w9.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "trace_seconds": 0.05,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.24,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 512,
+        "netlist_value": 511,
+        "candidate_value": 0,
+        "seconds": 0.01
+      },
+      "verdict": "inequivalent (simulation witness)"
+    },
+    {
+      "design": "v2_terminal_hold_w24",
+      "config": "default",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w24.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.1,
+          "trace_seconds": 0.09,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.71,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 16777216,
+        "netlist_value": 16777215,
+        "candidate_value": 0,
+        "seconds": 87.03
+      },
+      "verdict": "inequivalent (simulation witness)"
+    },
+    {
+      "design": "v2_terminal_hold_w24",
+      "config": "amap",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w24.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.09,
+          "trace_seconds": 0.08,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.7,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "inequivalent",
+        "evidence": "directed simulation from reset, enable held high",
+        "first_mismatch_cycle_after_reset": 16777216,
+        "netlist_value": 16777215,
+        "candidate_value": 0,
+        "seconds": 79.3
+      },
+      "verdict": "inequivalent (simulation witness)"
+    },
+    {
+      "design": "v2_terminal_hold_w40",
+      "config": "default",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w40.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.14,
+          "trace_seconds": 0.1,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 1.29,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "not attempted",
+        "reason": "needs about 2^40 cycles"
+      },
+      "verdict": "inconclusive"
+    },
+    {
+      "design": "v2_terminal_hold_w40",
+      "config": "amap",
+      "candidate": "pilot/counter_pilot/designs/v2_up_w40.v",
+      "proofs": {
+        "matched_state": {
+          "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.15,
+          "trace_seconds": 0.12,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 1.23,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        }
+      },
+      "witness": {
+        "status": "not attempted",
+        "reason": "needs about 2^40 cycles"
+      },
+      "verdict": "inconclusive"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+[
+  {
+    "case": "up_w3_default",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w3_default",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w3_amap",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w3_amap",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w6_default",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w6_default",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w6_amap",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.06,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w6_amap",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w8_default",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w8_default",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w8_amap",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w8_amap",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w12_default",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w12_default",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w12_amap",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w12_amap",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w16_default",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w16_default",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w16_amap",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w16_amap",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w32_default",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.07,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w32_default",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.08,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w32_amap",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.06,
+    "status": "equivalent"
+  },
+  {
+    "case": "up_w32_amap",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.08,
+    "status": "equivalent"
+  },
+  {
+    "case": "down_w4_default",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "down_w4_default",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "down_w4_default",
+    "check": "forced",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "trace_seconds": 0.05,
+    "status": "inequivalent",
+    "trace": "pilot/counter_pilot/results/traces/review_down_w4_default_forced_b7f83524.json"
+  },
+  {
+    "case": "down_w4_amap",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "down_w4_amap",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "down_w4_amap",
+    "check": "forced",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "trace_seconds": 0.05,
+    "status": "inequivalent",
+    "trace": "pilot/counter_pilot/results/traces/review_down_w4_amap_forced_d0b9112f.json"
+  },
+  {
+    "case": "down_w8_default",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "down_w8_default",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "down_w8_default",
+    "check": "forced",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.06,
+    "trace_seconds": 0.06,
+    "status": "inequivalent",
+    "trace": "pilot/counter_pilot/results/traces/review_down_w8_default_forced_ecbb281c.json"
+  },
+  {
+    "case": "down_w8_amap",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "down_w8_amap",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "down_w8_amap",
+    "check": "forced",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "trace_seconds": 0.06,
+    "status": "inequivalent",
+    "trace": "pilot/counter_pilot/results/traces/review_down_w8_amap_forced_14c17a2e.json"
+  },
+  {
+    "case": "enprio_w4_default",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "enprio_w4_default",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "enprio_w4_default",
+    "check": "forced",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "trace_seconds": 0.05,
+    "status": "inequivalent",
+    "trace": "pilot/counter_pilot/results/traces/review_enprio_w4_default_forced_60863ee9.json"
+  },
+  {
+    "case": "enprio_w4_amap",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "enprio_w4_amap",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "enprio_w4_amap",
+    "check": "forced",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "trace_seconds": 0.05,
+    "status": "inequivalent",
+    "trace": "pilot/counter_pilot/results/traces/review_enprio_w4_amap_forced_6ebcbd51.json"
+  },
+  {
+    "case": "enprio_w8_default",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "enprio_w8_default",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "enprio_w8_default",
+    "check": "forced",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "trace_seconds": 0.05,
+    "status": "inequivalent",
+    "trace": "pilot/counter_pilot/results/traces/review_enprio_w8_default_forced_377039a2.json"
+  },
+  {
+    "case": "enprio_w8_amap",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "enprio_w8_amap",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "enprio_w8_amap",
+    "check": "forced",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "trace_seconds": 0.05,
+    "status": "inequivalent",
+    "trace": "pilot/counter_pilot/results/traces/review_enprio_w8_amap_forced_da2f4027.json"
+  },
+  {
+    "case": "rstone_w4_default",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "rstone_w4_default",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "rstone_w4_default",
+    "check": "forced",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "trace_seconds": 0.05,
+    "status": "inequivalent",
+    "trace": "pilot/counter_pilot/results/traces/review_rstone_w4_default_forced_18565d64.json"
+  },
+  {
+    "case": "rstone_w4_amap",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "rstone_w4_amap",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "rstone_w4_amap",
+    "check": "forced",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "trace_seconds": 0.05,
+    "status": "inequivalent",
+    "trace": "pilot/counter_pilot/results/traces/review_rstone_w4_amap_forced_25602fbd.json"
+  },
+  {
+    "case": "rstone_w8_default",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "rstone_w8_default",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "rstone_w8_default",
+    "check": "forced",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "trace_seconds": 0.05,
+    "status": "inequivalent",
+    "trace": "pilot/counter_pilot/results/traces/review_rstone_w8_default_forced_956a6646.json"
+  },
+  {
+    "case": "rstone_w8_amap",
+    "check": "pair",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.04,
+    "status": "equivalent"
+  },
+  {
+    "case": "rstone_w8_amap",
+    "check": "lift",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "status": "equivalent"
+  },
+  {
+    "case": "rstone_w8_amap",
+    "check": "forced",
+    "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+    "proof_seconds": 0.05,
+    "trace_seconds": 0.05,
+    "status": "inequivalent",
+    "trace": "pilot/counter_pilot/results/traces/review_rstone_w8_amap_forced_a6377b0f.json"
+  }
+]

@@ -2,6 +2,33 @@
 
 ## Current priority: verified lifting
 
+- [x] 29 Nov 2026 novelty check: read LOCA, RTLREX and NeurIPS 2025 functional subgraph matching; inspected Gate-Breaker's synthesis script (one Yosys flow, toy `cmos_cells.lib`). LOCA already does formally verified sequential netlist-to-RTL, so formal equivalence is not our distinction. Remaining gap: a controlled library × strategy robustness benchmark with per-cell formal outcomes. See [research audit](research-audit.md).
+- [ ] Decide whether to reposition the project as that benchmark, with LOCA, Gate-Breaker-style prompting and our lifter as methods under test. LOCA has no public code (designs promised on acceptance); decide between reimplementing it and using an accessible method first. Support both proof setups (reset-based and declared state correspondence) and label which one each result uses.
+- [x] 29 Nov 2026 counter recognition feasibility pilot (frozen rules `counter-v1`, two Nangate45 ABC mappings, 24 evaluation rows). Up-counters of width 3–16 were recognized and proven under both mappings, and all negatives were rejected; at 32 bits recognition failed in both mappings because random-vector dependency detection misses carries. Liberty's `QN` import adds spurious state, and normalization raised but did not erase cross-mapping structural overlap. See [pilot/counter_pilot](pilot/counter_pilot/README.md).
+- [x] 29 Nov 2026 verification strengthening (no change to the frozen recognizer):
+  - Codex added full interface validation to the runner, with a regression test.
+  - `validate_dff_model.py` qualifies the `DFF_X1` model against the Liberty definition and Yosys's import of it.
+  - `reset_proof.py` checks every pilot pair from any initial state after a declared reset sequence.
+  
+  All 24 v1 verdicts held. The Liberty import doesn't change proof verdicts, but with it the frozen recognizer recognized 0 of 14 up-counters, against 12 of 14 with the model. See [pilot/counter_pilot](pilot/counter_pilot/README.md).
+- [x] Addressed the 32-bit recognition limit as rule version v2 (Codex, 29 Nov 2026; structural fan-in ordering, fresh widths 5, 9, 24, 40). v1 results kept. See [V2.md](pilot/counter_pilot/V2.md).
+- [x] 30 Nov 2026 review of Codex's v2 ([V2_REVIEW.md](pilot/counter_pilot/V2_REVIEW.md)): hashes, timing and every reported number confirmed. Two qualifications. The 16 forced controls fail from a wrong bit order, not the rare state. A correctly ordered near-miss is caught only as *inconclusive* beyond 5 bits (proven inequivalent at w5 with 40-step search; w9 timed out at 530 steps). Never use `sat -tempinduct-baseonly` with `-set-init-zero` plus `-set-at`: it gave a false base-case success.
+- [x] 2 Dec 2026 near-miss controls ([CONTROLS.md](pilot/counter_pilot/CONTROLS.md)), checker-side only:
+  - **Controls corrected:** the forced controls were replaced by correctly ordered near-miss controls.
+  - **New negatives:** sticky-bit near-misses that pass R5.
+  - **Verdicts reported separately:** proof, simulation witness, inconclusive.
+  
+  v2's random-vector R6 falsely recognized all 8 near-misses at widths 24 and 40. None was accepted: 6 were disproven by simulation witness, 2 (`msb_sticky` w40) are undecided. Proofs alone disproved a near-miss only at 5 bits.
+- [x] 2 Dec 2026 checker fix and recognizer v3 ([V3.md](pilot/counter_pilot/V3.md)):
+  - **Checker:** ports-only equivalence points in `checks.py`; regression 64/64.
+  - **Recognizer:** v3 adds an exact SAT template check after the vector screen.
+  - **Development:** 70/70 correct, including the 8 near-misses v2 wrongly recognized.
+  - **Fresh evaluation:** widths 7, 13, 28 and 48 under both mappings, 32/32 correct. The exact check alone rejected all 12 large-width negatives, and `msb_early` at 13 bits was rejected by different rules under the two mappings.
+- [ ] Decide what the counter pilot now means for the robustness question (one design family so far): extend to a second structure (e.g. mux/adder datapath), or a second library, before any wider claim.
+- [ ] Decide what the counter pilot means for the robustness question. Recognition here tests next-state functions exhaustively, so gate structure cannot matter at small widths by construction; the informative limits were scale and preprocessing. Options: rules v2 with netlist-cone dependencies (needs fresh held-out widths), a structure-sensitive recognizer for contrast, adding a reset-based proof model, or harder negatives.
+- [ ] Pilot as a decision point: one accessible method, a few designs, two mapping configurations, identical preprocessing and proof assumptions; measure correctness, recovery quality, runtime and failure causes, and report cell-name versus logic-structure differences after normalization. Expand only if the pilot shows something informative.
+- [ ] Before citing the hardware RE SoK's "4%" figure, read its artifact-evaluation section. The abstract says 7 of 30 released artifacts reproduced key results, i.e. 7 of 187 papers; the criteria are unchecked.
+- [ ] Obtain the Gate-Breaker full paper (IEEE paywall) to confirm its split, model settings and reported metrics.
 - [x] Add counter-specific interface/state checks and three-way outcomes; find concrete bounded traces for five mutations and reject an extra output. See [pilot](pilot/README.md) and `pilot/results/qualification_summary.json`.
 - [x] Map the counter to Nangate45 cells and prove its imported/flattened behavior under the matched-state model. Pin Yosys and Liberty hashes; resolve conflicting library license notices before sharing derived files. The ABC executable and dependencies are not fully pinned.
 - [x] Use the existing Yosys binary read-only and record its version/hash. Run a small sequential source-to-generic-netlist equivalence pilot. See [pilot](pilot/README.md).
@@ -13,7 +40,7 @@
 ## Earlier audit record
 
 - [x] Inspect Memo's paper and artifact for synthesis-flow provenance and correctness evidence. Result: decompilation evaluation is Yosys-oriented; multiple synthesis tools are compared as memory-inference baselines, not as Memo decompilation inputs. Its memory rewrite rules are Lean-proved; this is distinct from an end-to-end proof of every extracted result.
-- [ ] Inspect Gate-Breaker's dataset/harness submodules and synthesis scripts; obtain/read the full paper. Its fork says dataset files include netlists, prompts, reference RTL, and testbenches, and describes original-testbench pass rate plus AST/CFG similarity. Synthesis provenance, split hygiene, formal equivalence, and exact reproducibility still need inspection. Do not treat secondary benchmark counts as verified.
+- [x] Inspected Gate-Breaker's synthesis script (29 Nov 2026; one Yosys flow, `cmos_cells.lib`). Full paper still to obtain. Its fork says dataset files include netlists, prompts, reference RTL, and testbenches, and describes original-testbench pass rate plus AST/CFG similarity. Synthesis provenance, split hygiene, formal equivalence, and exact reproducibility still need inspection. Do not treat secondary benchmark counts as verified.
 - [x] Begin review of ASIC reverse-engineering methods: RELIC-FUN explicitly tests optimized netlists for functional control/data identification; DANA focuses on register/dataflow recovery; DAGNN-RE and RELIC-GNN are learned functional/state-register recognition methods. Full DAGNN-RE protocol and several adjacent papers remain to inspect.
 - [x] Preliminary feasibility audit of ORFS, TimingPredict, EDA-Schema-V2, DeepCircuitX, and ForgeEDA. ORFS is the cleanest open-flow generation path; existing datasets have source/license/reproducibility caveats. Details in [research audit](research-audit.md).
 - [x] Narrow provisional pilot away from a memory-only target: start with arithmetic/mux/register constructs; keep complete-RTL ASIC recovery and formal checks as the candidate distinction. This is conditional pending Gate-Breaker and direct-baseline audit.

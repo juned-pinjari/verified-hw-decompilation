@@ -1,6 +1,6 @@
 # Trustworthy Hardware Decompilation Under Synthesis-Flow Changes
 
-**Project status:** Research kickoff  
+**Project status:** Counter verification pilot; algorithmic lifter next  
 **Started:** 20 October 2026  
 **Working directory:** this folder  
 **Provisional research question:**
@@ -9,7 +9,11 @@
 
 ## Project boundary
 
-All project files, checkouts, scripts, generated data, and logs belong under this project directory. Do not depend on another project directory for source code or outputs.
+Keep temporary research references and working notes in `local-reference/`, which is ignored by Git. Version project documentation and reproducibility evidence deliberately; review third-party redistribution terms before publishing artifacts.
+
+All project files, checkouts, scripts, generated data, and logs belong under this project directory. The existing Yosys executable and Nangate library in the separate eSim/OpenROAD checkout are authorized for read-only use. Do not modify that checkout or take project circuits from it.
+
+The owner's current research direction, evaluation rules, workspace boundary, and pilot status are recorded in [PROJECT-NORTH-STAR.md](PROJECT-NORTH-STAR.md).
 
 The topic is **gate-level hardware decompilation**: lifting structural netlists into readable, higher-level RTL. The focus is generalization under synthesis-flow changes, with formal equivalence as a correctness requirement.
 
@@ -90,7 +94,7 @@ The TimingPredict dataset may be investigated as a supplementary source, but its
 
 Create a paper matrix covering hardware decompilation, word-level netlist recovery, formal equivalence for recovered RTL, learning/LLM approaches, and robustness/generalization evaluations. Read the closest papers in full. Inspect released code and benchmark artifacts where available. Identify whether flow-shift generalization is already evaluated. This audit is underway; GenEDA and DAGNN-RE materially narrow the initial claim, while Gate-Breaker’s public repository and primary paper still need inspection.
 
-**Exit condition:** a one-paragraph gap statement with citations, explicit competing prior work, and a go/narrow/stop decision.
+Continue this audit alongside prototype work and update the gap statement as evidence arrives.
 
 ### Milestone 1 — Pilot reproduction
 
@@ -100,7 +104,7 @@ Choose a small open benchmark, reproduce at least one existing approach, generat
 
 ### Milestone 2 — Method and full evaluation
 
-Only after passing the first two gates, design the method, lock splits and metrics, run the full experiments, and package artifacts for independent reproduction.
+Build the small algorithmic lifter alongside the audit, then lock splits and metrics before the full evaluation and package artifacts for independent reproduction.
 
 ### Milestone 3 — Paper and recognition
 

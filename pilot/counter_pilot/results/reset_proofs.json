@@ -1,0 +1,1303 @@
+{
+  "model": "reset-based: any initial state in both designs; declared reset protocol at step 1; outputs equal at every step >= 2 (sat -tempinduct, induction up to 20 steps). Netlist cells: Liberty functions, DFF_X1 from models/DFF_X1.v unless noted.",
+  "pins": {
+    "yosys_sha256": "8341f34b6ed67dcda6fc702241eb9f4a81d93f35efff76603a4ba9f29895f90f",
+    "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "dff_model_sha256": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf"
+  },
+  "qualification": {
+    "same_source_vs_itself": {
+      "protocol": {
+        "reset": 1
+      },
+      "checked_from_step": 2,
+      "seconds": 0.01,
+      "status": "equivalent"
+    },
+    "up_vs_down": {
+      "protocol": {
+        "reset": 1
+      },
+      "checked_from_step": 2,
+      "seconds": 0.01,
+      "status": "inequivalent",
+      "trace": "pilot/counter_pilot/results/reset_proofs/qual_updown_trace_9a69fdfcc9124d4ba30df786ab4b5048.json"
+    },
+    "enprio_with_reset_only_protocol": {
+      "protocol": {
+        "reset": 1
+      },
+      "checked_from_step": 2,
+      "seconds": 0.04,
+      "status": "inequivalent",
+      "trace": "pilot/counter_pilot/results/reset_proofs/qual_enprio_wrong_protocol_trace_811b060b16954785aba7a3e0094358de.json"
+    }
+  },
+  "qualification_passed": true,
+  "rows": [
+    {
+      "split": "development",
+      "design": "up_w4",
+      "config": "default",
+      "expected": "positive",
+      "recognized": "counter",
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/up_w4_default_pair_step1_trace_abf7b60d3afa44a4a3dc7adf512a71f8.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "development",
+      "design": "up_w4",
+      "config": "amap",
+      "expected": "positive",
+      "recognized": "counter",
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.04,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/up_w4_amap_pair_step1_trace_c8b70a1e18704dac9bb4e7e3b86d706f.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "development",
+      "design": "plus2_w4",
+      "config": "default",
+      "expected": "negative",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.04,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/plus2_w4_default_pair_step1_trace_6e0918f23c7949b1b7fe61e27568687d.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "development",
+      "design": "plus2_w4",
+      "config": "amap",
+      "expected": "negative",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.04,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/plus2_w4_amap_pair_step1_trace_d3099f3abe2c4b7780f95b9b556a5e41.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "up_w3",
+      "config": "default",
+      "expected": "positive",
+      "recognized": "counter",
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.04,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/up_w3_default_pair_step1_trace_c7fd4c64cb9f41d6a97d1ee70bf67bfc.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "up_w3",
+      "config": "amap",
+      "expected": "positive",
+      "recognized": "counter",
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.04,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/up_w3_amap_pair_step1_trace_c4943032c229445c8343ab6849aaea0f.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "up_w6",
+      "config": "default",
+      "expected": "positive",
+      "recognized": "counter",
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.04,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/up_w6_default_pair_step1_trace_4d9719ba242745f5a8b6cc72f57a6aef.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "up_w6",
+      "config": "amap",
+      "expected": "positive",
+      "recognized": "counter",
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/up_w6_amap_pair_step1_trace_f692d7cdb3954d51a46842352f4bb8df.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "up_w8",
+      "config": "default",
+      "expected": "positive",
+      "recognized": "counter",
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/up_w8_default_pair_step1_trace_7dc06311fc2b4b4fa4d8a6aa40eb316c.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "up_w8",
+      "config": "amap",
+      "expected": "positive",
+      "recognized": "counter",
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.04,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/up_w8_amap_pair_step1_trace_72f2bfbb301242bca39782168ce163dc.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "up_w12",
+      "config": "default",
+      "expected": "positive",
+      "recognized": "counter",
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/up_w12_default_pair_step1_trace_58dbc09a12744a34b5cb558f9f387594.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "up_w12",
+      "config": "amap",
+      "expected": "positive",
+      "recognized": "counter",
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.06,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.06,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.04,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/up_w12_amap_pair_step1_trace_bb17c31812634ff49de15f5bd23e8533.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "up_w16",
+      "config": "default",
+      "expected": "positive",
+      "recognized": "counter",
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.06,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.06,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/up_w16_default_pair_step1_trace_6521f4e5c5f6473e9c1e4672516c991c.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.06,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "up_w16",
+      "config": "amap",
+      "expected": "positive",
+      "recognized": "counter",
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.06,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.07,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/up_w16_amap_pair_step1_trace_127e25c0a3c645cd9e750d01239fd8e9.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.06,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "up_w32",
+      "config": "default",
+      "expected": "positive",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.07,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.09,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.06,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/up_w32_default_pair_step1_trace_c5a5e75563fc4cdb9ba6b58045bd0a2e.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.08,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "up_w32",
+      "config": "amap",
+      "expected": "positive",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.08,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.1,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.07,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/up_w32_amap_pair_step1_trace_67ee99a7c3e94786b895cf26f17c9aeb.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.1,
+        "status": "equivalent"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "down_w4",
+      "config": "default",
+      "expected": "negative",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/down_w4_default_pair_step1_trace_79a413054da44a7282d10ada6bb05e7a.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/down_w4_default_forced_trace_7bfd5236dfaa4478b373536ad4e2ee85.json"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "down_w4",
+      "config": "amap",
+      "expected": "negative",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.04,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/down_w4_amap_pair_step1_trace_e24940254f53431f977741c3978b412a.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/down_w4_amap_forced_trace_df1fde2adba54f66b674155a328b8f04.json"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "down_w8",
+      "config": "default",
+      "expected": "negative",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/down_w8_default_pair_step1_trace_26863a129c2a4d4399fdea4386934e69.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.06,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/down_w8_default_forced_trace_0bfb69897db344b0964ab729e5e957e0.json"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "down_w8",
+      "config": "amap",
+      "expected": "negative",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.06,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/down_w8_amap_pair_step1_trace_2a7e8f63988a4eb78ad6e03dbf2d474a.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.06,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/down_w8_amap_forced_trace_130817dcb59a4df999bfef4a55c0056a.json"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "enprio_w4",
+      "config": "default",
+      "expected": "negative",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.04,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/enprio_w4_default_pair_step1_trace_3121903f592f40c29e878b25812bdd80.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/enprio_w4_default_forced_trace_d29a9bac5d924da69ecc9377ad241885.json"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "enprio_w4",
+      "config": "amap",
+      "expected": "negative",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.04,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/enprio_w4_amap_pair_step1_trace_5f19336f85ae4364848480c6ce9d4225.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/enprio_w4_amap_forced_trace_e4eb8e186b4942fd9ef12adc8dd3e00b.json"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "enprio_w8",
+      "config": "default",
+      "expected": "negative",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/enprio_w8_default_pair_step1_trace_cc1f60256c1447aa80c2ccbe966d6904.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/enprio_w8_default_forced_trace_a29f479024754e5f869a97ca028c1991.json"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "enprio_w8",
+      "config": "amap",
+      "expected": "negative",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.06,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/enprio_w8_amap_pair_step1_trace_4e99b64f3d3a42f8bce3fbddf35ae7cc.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.06,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "protocol": {
+          "reset": 1,
+          "enable": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/enprio_w8_amap_forced_trace_473557e2f3a041b08880d9450c7fbd08.json"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "rstone_w4",
+      "config": "default",
+      "expected": "negative",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.04,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/rstone_w4_default_pair_step1_trace_6eecd8244ab542869ccbb275971ce55f.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/rstone_w4_default_forced_trace_ff918f4a77b445fd958f2216bbdfc757.json"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "rstone_w4",
+      "config": "amap",
+      "expected": "negative",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/rstone_w4_amap_pair_step1_trace_6e276b917a0b4a42957a83e82ad8e5c6.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/rstone_w4_amap_forced_trace_39e707fab252435bb8b8a77e358a659f.json"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "rstone_w8",
+      "config": "default",
+      "expected": "negative",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.04,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/rstone_w8_default_pair_step1_trace_d35d438adea14ea1be067381154948f2.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/rstone_w8_default_forced_trace_c664727ecca043528aae0fe64c6297a3.json"
+      }
+    },
+    {
+      "split": "evaluation",
+      "design": "rstone_w8",
+      "config": "amap",
+      "expected": "negative",
+      "recognized": null,
+      "source_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_liberty_dff": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "source_vs_netlist_including_reset_step": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 1,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/rstone_w8_amap_pair_step1_trace_c412800c1f9340ef8bde1af637093626.json"
+      },
+      "lifted_vs_netlist": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.05,
+        "status": "inequivalent",
+        "trace": "pilot/counter_pilot/results/reset_proofs/rstone_w8_amap_forced_trace_af9c3e6298754614a65d4951b0bb662f.json"
+      }
+    }
+  ]
+}

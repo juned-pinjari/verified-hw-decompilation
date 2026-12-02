@@ -1,0 +1,390 @@
+{
+  "cases": 64,
+  "failures": [],
+  "results": [
+    {
+      "case": "fixed_msb_sticky_w5_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "fixed_msb_sticky_w9_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "fixed_msb_sticky_w24_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "fixed_msb_sticky_w40_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "fixed_mid_sticky_w5_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "fixed_mid_sticky_w9_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "fixed_mid_sticky_w24_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "fixed_mid_sticky_w40_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "extra_output",
+      "expected": "inconclusive",
+      "status": "inconclusive",
+      "reason": "interface mismatch"
+    },
+    {
+      "case": "wrong_plus2",
+      "expected": "inequivalent",
+      "status": "inequivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_up_w4_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_up_w4_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_plus2_w4_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_plus2_w4_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_up_w3_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_up_w3_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_up_w6_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_up_w6_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_up_w8_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_up_w8_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_up_w12_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_up_w12_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_up_w16_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_up_w16_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_up_w32_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_up_w32_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_down_w4_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_down_w4_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_down_w8_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_down_w8_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_enprio_w4_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_enprio_w4_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_enprio_w8_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_enprio_w8_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_rstone_w4_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_rstone_w4_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_rstone_w8_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_rstone_w8_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_up_w32_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_up_w32_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_up_w5_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_up_w5_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_wrap_w5_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_wrap_w5_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_terminal_hold_w5_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_terminal_hold_w5_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_up_w9_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_up_w9_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_wrap_w9_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_wrap_w9_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_terminal_hold_w9_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_terminal_hold_w9_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_up_w24_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_up_w24_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_wrap_w24_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_wrap_w24_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_terminal_hold_w24_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_terminal_hold_w24_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_up_w40_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_up_w40_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_wrap_w40_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_wrap_w40_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_terminal_hold_w40_default",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    },
+    {
+      "case": "agree_results_v2_v2_terminal_hold_w40_amap",
+      "expected": "equivalent",
+      "status": "equivalent",
+      "reason": null
+    }
+  ]
+}

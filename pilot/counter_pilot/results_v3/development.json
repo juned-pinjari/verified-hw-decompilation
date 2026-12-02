@@ -1,0 +1,2995 @@
+{
+  "pins": {
+    "yosys_sha256": "8341f34b6ed67dcda6fc702241eb9f4a81d93f35efff76603a4ba9f29895f90f",
+    "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "dff_model_sha256": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf"
+  },
+  "hashes": {
+    "recognize_v3.py": "c4efa4e2fdf26fb86a7463c0ba7bd5f08a356f28c8d8ebd6bd46c1546fd2818c",
+    "run_v3.py": "155a3442b2036daccce0944201747738873239f9cf6596e0ebee4de78c9d7773",
+    "checks.py": "852d3512c3b5e9d618ed4b40d47b2f1b62a2ee26c6eeb196556f8cbd5a3c2b0d",
+    "flows.py": "c803a4cdd166ef359be97ed27cfd310b76a5f8cad4b27acc38346e6b550ee067",
+    "reset_proof.py": "bef5b003e4ef95e199d7484113208c220633a118918ece19da9add2861391404",
+    "models/DFF_X1.v": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf"
+  },
+  "rows": [
+    {
+      "design": "down_w4",
+      "config": "amap",
+      "width": 4,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "down_w4",
+      "config": "default",
+      "width": 4,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "down_w8",
+      "config": "amap",
+      "width": 8,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "down_w8",
+      "config": "default",
+      "width": 8,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "enprio_w4",
+      "config": "amap",
+      "width": 4,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "inequivalent",
+          "trace": "pilot/counter_pilot/results_v3/logs/enprio_w4_amap_lift_trace_6c88e1be7a05480bb84f27ef49d80a2b.json"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "enprio_w4",
+      "config": "default",
+      "width": 4,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "inequivalent",
+          "trace": "pilot/counter_pilot/results_v3/logs/enprio_w4_default_lift_trace_578bd69cb676455293bad6ca0b623ec9.json"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "enprio_w8",
+      "config": "amap",
+      "width": 8,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "inequivalent",
+          "trace": "pilot/counter_pilot/results_v3/logs/enprio_w8_amap_lift_trace_94e2e63245c34bbc965674232640b618.json"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "enprio_w8",
+      "config": "default",
+      "width": 8,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "inequivalent",
+          "trace": "pilot/counter_pilot/results_v3/logs/enprio_w8_default_lift_trace_d0c513431fe74b27a14a820dde614602.json"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "plus2_w4",
+      "config": "amap",
+      "width": 4,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "reason": "an output bit is not directly a register bit",
+        "recognized": null
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "plus2_w4",
+      "config": "default",
+      "width": 4,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "reason": "an output bit is not directly a register bit",
+        "recognized": null
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "rstone_w4",
+      "config": "amap",
+      "width": 4,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "rstone_w4",
+      "config": "default",
+      "width": 4,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "rstone_w8",
+      "config": "amap",
+      "width": 8,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "rstone_w8",
+      "config": "default",
+      "width": 8,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w12",
+      "config": "amap",
+      "width": 12,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 12,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w12",
+      "config": "default",
+      "width": 12,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 12,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.02,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w16",
+      "config": "amap",
+      "width": 16,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 16,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.02,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w16",
+      "config": "default",
+      "width": 16,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 16,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.02,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w32",
+      "config": "amap",
+      "width": 32,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 32,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w32",
+      "config": "default",
+      "width": 32,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 32,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.02,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w3",
+      "config": "amap",
+      "width": 3,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 3,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w3",
+      "config": "default",
+      "width": 3,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 3,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w4",
+      "config": "amap",
+      "width": 4,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 4,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w4",
+      "config": "default",
+      "width": 4,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 4,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w6",
+      "config": "amap",
+      "width": 6,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 6,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w6",
+      "config": "default",
+      "width": 6,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 6,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w8",
+      "config": "amap",
+      "width": 8,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 8,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w8",
+      "config": "default",
+      "width": 8,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 8,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w32",
+      "config": "amap",
+      "width": 32,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 32,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "up_w32",
+      "config": "default",
+      "width": 32,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 32,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_terminal_hold_w24",
+      "config": "amap",
+      "width": 24,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_terminal_hold_w24",
+      "config": "default",
+      "width": 24,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_terminal_hold_w40",
+      "config": "amap",
+      "width": 40,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.1,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.12,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_terminal_hold_w40",
+      "config": "default",
+      "width": 40,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.09,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.1,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_terminal_hold_w5",
+      "config": "amap",
+      "width": 5,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_terminal_hold_w5",
+      "config": "default",
+      "width": 5,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_terminal_hold_w9",
+      "config": "amap",
+      "width": 9,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_terminal_hold_w9",
+      "config": "default",
+      "width": 9,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_up_w24",
+      "config": "amap",
+      "width": 24,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 24,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_up_w24",
+      "config": "default",
+      "width": 24,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 24,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.02,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_up_w40",
+      "config": "amap",
+      "width": 40,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 40,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.04,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_up_w40",
+      "config": "default",
+      "width": 40,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 40,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_up_w5",
+      "config": "amap",
+      "width": 5,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 5,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_up_w5",
+      "config": "default",
+      "width": 5,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 5,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_up_w9",
+      "config": "amap",
+      "width": 9,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 9,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_up_w9",
+      "config": "default",
+      "width": 9,
+      "expected": "positive",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "holds"
+          }
+        ],
+        "recognized": "counter",
+        "width": 9,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "accepted",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_wrap_w24",
+      "config": "amap",
+      "width": 24,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_wrap_w24",
+      "config": "default",
+      "width": 24,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_wrap_w40",
+      "config": "amap",
+      "width": 40,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.1,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.13,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_wrap_w40",
+      "config": "default",
+      "width": 40,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.11,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.13,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_wrap_w5",
+      "config": "amap",
+      "width": 5,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_wrap_w5",
+      "config": "default",
+      "width": 5,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_wrap_w9",
+      "config": "amap",
+      "width": 9,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "v2_wrap_w9",
+      "config": "default",
+      "width": 9,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "reason": "state dependencies do not form an LSB-first carry chain",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_mid_sticky_w24",
+      "config": "amap",
+      "width": 24,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "fails"
+          }
+        ],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.02,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_mid_sticky_w24",
+      "config": "default",
+      "width": 24,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "fails"
+          }
+        ],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.02,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_mid_sticky_w40",
+      "config": "amap",
+      "width": 40,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "fails"
+          }
+        ],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.09,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.1,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_mid_sticky_w40",
+      "config": "default",
+      "width": 40,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "fails"
+          }
+        ],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_mid_sticky_w5",
+      "config": "amap",
+      "width": 5,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_mid_sticky_w5",
+      "config": "default",
+      "width": 5,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_mid_sticky_w9",
+      "config": "amap",
+      "width": 9,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_mid_sticky_w9",
+      "config": "default",
+      "width": 9,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_msb_sticky_w24",
+      "config": "amap",
+      "width": 24,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "fails"
+          }
+        ],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.02,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_msb_sticky_w24",
+      "config": "default",
+      "width": 24,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "fails"
+          }
+        ],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.02,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_msb_sticky_w40",
+      "config": "amap",
+      "width": 40,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "fails"
+          }
+        ],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.04,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.1,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_msb_sticky_w40",
+      "config": "default",
+      "width": 40,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [
+          {
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "enable",
+              0
+            ],
+            "result": "fails"
+          }
+        ],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_msb_sticky_w5",
+      "config": "amap",
+      "width": 5,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_msb_sticky_w5",
+      "config": "default",
+      "width": 5,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_msb_sticky_w9",
+      "config": "amap",
+      "width": 9,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    },
+    {
+      "design": "nm_msb_sticky_w9",
+      "config": "default",
+      "width": 9,
+      "expected": "negative",
+      "recognition": {
+        "rules": "counter-v3",
+        "vector_mode": "exhaustive",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "template_check": "vector screen, then exact SAT over all states and inputs",
+        "exact_checks": [],
+        "reason": "0 reset/enable role assignments satisfy the increment template exactly",
+        "recognized": null
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "outcome": "rejected by recognizer",
+      "correct_decision": true
+    }
+  ]
+}

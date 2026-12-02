@@ -40,3 +40,7 @@ The qualification run passed: the original was equivalent; XOR-to-OR, flipped re
 `python3 pilot/run_nangate45.py` checks pinned Yosys and Liberty hashes, maps the counter with `dfflibmap` and ABC, loads Liberty functional models, flattens and optimizes the imported cells, then runs the counter checker. The mapped netlist has four `DFF_X1` cells and the checker reported equivalent under the matched-state model. The imported functional models come from the selected Liberty file; a separate Verilog model was not required for this pilot. This is one mapping, not a 2×2 experiment or independent verification of the library model.
 
 The checked Liberty SHA-256 is `8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1`. The platform directory has an Apache 2.0 LICENSE, but the Liberty file header also claims a separate license agreement and proprietary restrictions. The interaction of those notices and rights to redistribute mapped artifacts have not been resolved; keep library-derived files local until reviewed. The Yosys binary hash does not pin its ABC helper or all shared dependencies; retain the ABC version and mapping log and pin those dependencies before claiming full reproducibility.
+
+## Counter recognition pilot
+
+The semantic counter recognizer, its frozen rules, two-mapping evaluation and results are in [counter_pilot/](counter_pilot/README.md).

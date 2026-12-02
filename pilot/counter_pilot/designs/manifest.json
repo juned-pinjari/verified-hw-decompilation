@@ -1,0 +1,100 @@
+[
+  {
+    "name": "up_w3",
+    "kind": "up",
+    "width": 3,
+    "expected": "positive",
+    "split": "evaluation"
+  },
+  {
+    "name": "up_w4",
+    "kind": "up",
+    "width": 4,
+    "expected": "positive",
+    "split": "development"
+  },
+  {
+    "name": "up_w6",
+    "kind": "up",
+    "width": 6,
+    "expected": "positive",
+    "split": "evaluation"
+  },
+  {
+    "name": "up_w8",
+    "kind": "up",
+    "width": 8,
+    "expected": "positive",
+    "split": "evaluation"
+  },
+  {
+    "name": "up_w12",
+    "kind": "up",
+    "width": 12,
+    "expected": "positive",
+    "split": "evaluation"
+  },
+  {
+    "name": "up_w16",
+    "kind": "up",
+    "width": 16,
+    "expected": "positive",
+    "split": "evaluation"
+  },
+  {
+    "name": "up_w32",
+    "kind": "up",
+    "width": 32,
+    "expected": "positive",
+    "split": "evaluation"
+  },
+  {
+    "name": "down_w4",
+    "kind": "down",
+    "width": 4,
+    "expected": "negative",
+    "split": "evaluation"
+  },
+  {
+    "name": "down_w8",
+    "kind": "down",
+    "width": 8,
+    "expected": "negative",
+    "split": "evaluation"
+  },
+  {
+    "name": "enprio_w4",
+    "kind": "enprio",
+    "width": 4,
+    "expected": "negative",
+    "split": "evaluation"
+  },
+  {
+    "name": "enprio_w8",
+    "kind": "enprio",
+    "width": 8,
+    "expected": "negative",
+    "split": "evaluation"
+  },
+  {
+    "name": "rstone_w4",
+    "kind": "rstone",
+    "width": 4,
+    "expected": "negative",
+    "split": "evaluation"
+  },
+  {
+    "name": "rstone_w8",
+    "kind": "rstone",
+    "width": 8,
+    "expected": "negative",
+    "split": "evaluation"
+  },
+  {
+    "name": "plus2_w4",
+    "kind": "plus2",
+    "width": 4,
+    "expected": "negative",
+    "split": "development"
+  }
+]

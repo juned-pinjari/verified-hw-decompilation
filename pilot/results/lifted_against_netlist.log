@@ -1,0 +1,135 @@
+
+-- Executing script file `pilot/prove_lifted.ys' --
+
+1. Executing Verilog-2005 frontend: pilot/results/counter_nangate45_flat.v
+Parsing Verilog input from `pilot/results/counter_nangate45_flat.v' to AST representation.
+Generating RTLIL representation for module `\counter'.
+Successfully finished Verilog frontend.
+Renaming module \counter to \gold.
+
+2. Executing Verilog-2005 frontend: pilot/results/counter_lifted.v
+Parsing Verilog input from `pilot/results/counter_lifted.v' to AST representation.
+Generating RTLIL representation for module `\counter'.
+Successfully finished Verilog frontend.
+Renaming module \counter to \gate.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 5 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\gate.$proc$pilot/results/counter_lifted.v:59$57'.
+Creating decoders for process `\gold.$proc$pilot/results/counter_nangate45_flat.v:118$30'.
+Creating decoders for process `\gold.$proc$pilot/results/counter_nangate45_flat.v:116$29'.
+Creating decoders for process `\gold.$proc$pilot/results/counter_nangate45_flat.v:114$28'.
+Creating decoders for process `\gold.$proc$pilot/results/counter_nangate45_flat.v:112$27'.
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\gate.\lift_state_0' using process `\gate.$proc$pilot/results/counter_lifted.v:59$57'.
+  created $dff cell `$procdff$58' with positive edge clock.
+Creating register for signal `\gold.\_25_.A1' using process `\gold.$proc$pilot/results/counter_nangate45_flat.v:118$30'.
+  created $dff cell `$procdff$59' with positive edge clock.
+Creating register for signal `\gold.\_23_.B2' using process `\gold.$proc$pilot/results/counter_nangate45_flat.v:116$29'.
+  created $dff cell `$procdff$60' with positive edge clock.
+Creating register for signal `\gold.\_18_.A3' using process `\gold.$proc$pilot/results/counter_nangate45_flat.v:114$28'.
+  created $dff cell `$procdff$61' with positive edge clock.
+Creating register for signal `\gold.\_21_.A2' using process `\gold.$proc$pilot/results/counter_nangate45_flat.v:112$27'.
+  created $dff cell `$procdff$62' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `gate.$proc$pilot/results/counter_lifted.v:59$57'.
+Removing empty process `gold.$proc$pilot/results/counter_nangate45_flat.v:118$30'.
+Removing empty process `gold.$proc$pilot/results/counter_nangate45_flat.v:116$29'.
+Removing empty process `gold.$proc$pilot/results/counter_nangate45_flat.v:114$28'.
+Removing empty process `gold.$proc$pilot/results/counter_nangate45_flat.v:112$27'.
+Cleaned up 0 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate.
+Optimizing module gold.
+
+4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate..
+Finding unused cells or wires in module \gold..
+Removed 0 unused cells and 57 unused wires.
+<suppressed ~2 debug messages>
+
+5. Executing EQUIV_MAKE pass (creating equiv checking module).
+Presumably equivalent wires: count_gold ({ \_25_.A1_gold \_23_.B2_gold \_18_.A3_gold \_21_.A2_gold }), count_gate (\lift_state_0_gate) -> count
+Presumably equivalent wires: enable_gold (\enable_gold), enable_gate (\enable_gate) -> enable
+Presumably equivalent wires: reset_gold (\reset_gold), reset_gate (\reset_gate) -> reset
+Presumably equivalent wires: clk_gold (\clk_gold), clk_gate (\clk_gate) -> clk
+Changing input B of cell $or$pilot/results/counter_lifted.v:56$54_gate ($or): \lift_state_0_gate [0] -> \count [0]
+Changing input A of cell $or$pilot/results/counter_lifted.v:53$51_gate ($or): \lift_state_0_gate [1] -> \count [1]
+Changing input A of cell $or$pilot/results/counter_lifted.v:50$48_gate ($or): \lift_state_0_gate [3] -> \count [3]
+Changing input B of cell $or$pilot/results/counter_lifted.v:48$46_gate ($or): \lift_state_0_gate [2] -> \count [2]
+Changing input B of cell $and$pilot/results/counter_lifted.v:37$35_gate ($and): \lift_state_0_gate [0] -> \count [0]
+Changing input B of cell $and$pilot/results/counter_lifted.v:36$34_gate ($and): \lift_state_0_gate [1] -> \count [1]
+Changing input A of cell $and$pilot/results/counter_lifted.v:35$33_gate ($and): \lift_state_0_gate [2] -> \count [2]
+Changing input B of cell $and$pilot/results/counter_lifted.v:33$31_gate ($and): \lift_state_0_gate [2] -> \count [2]
+Changing input A of cell $and$pilot/results/counter_lifted.v:33$31_gate ($and): \lift_state_0_gate [3] -> \count [3]
+Changing input A of cell $or$pilot/results/counter_nangate45_flat.v:107$22_gold ($or): \_25_.A1_gold -> \count [3]
+Changing input A of cell $and$pilot/results/counter_nangate45_flat.v:106$21_gold ($and): \_23_.B2_gold -> \count [2]
+Changing input B of cell $and$pilot/results/counter_nangate45_flat.v:104$19_gold ($and): \_23_.B2_gold -> \count [2]
+Changing input A of cell $and$pilot/results/counter_nangate45_flat.v:104$19_gold ($and): \_25_.A1_gold -> \count [3]
+Changing input B of cell $or$pilot/results/counter_nangate45_flat.v:100$15_gold ($or): \_23_.B2_gold -> \count [2]
+Changing input B of cell $and$pilot/results/counter_nangate45_flat.v:95$10_gold ($and): \_21_.A2_gold -> \count [0]
+Changing input B of cell $or$pilot/results/counter_nangate45_flat.v:93$8_gold ($or): \_21_.A2_gold -> \count [0]
+Changing input A of cell $or$pilot/results/counter_nangate45_flat.v:88$3_gold ($or): \_18_.A3_gold -> \count [1]
+Changing input B of cell $and$pilot/results/counter_nangate45_flat.v:87$2_gold ($and): \_18_.A3_gold -> \count [1]
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \equiv
+
+6.2. Analyzing design hierarchy..
+Top module:  \equiv
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+7. Executing EQUIV_SIMPLE pass.
+Found 4 unproven $equiv cells (1 groups) in equiv:
+ Grouping SAT models for \count:
+  Trying to prove $equiv for \count [0]:ezsat
+ezsat
+ success!
+  Trying to prove $equiv for \count [1]:ezsat
+ezsat
+ success!
+  Trying to prove $equiv for \count [2]:ezsat
+ezsat
+ success!
+  Trying to prove $equiv for \count [3]:ezsat
+ezsat
+ success!
+Proved 4 previously unproven $equiv cells.
+
+8. Executing EQUIV_INDUCT pass.
+No selected unproven $equiv cells found in equiv.
+Proved 0 previously unproven $equiv cells.
+
+9. Executing EQUIV_STATUS pass.
+Found 4 $equiv cells in equiv:
+  Of those cells 4 are proven and 0 are unproven.
+  Equivalence successfully proven!

@@ -1,0 +1,15 @@
+# Local notes and scratch material (never committed).
+/local-reference/
+
+# Secrets and Python caches.
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+
+# Counter pilot run outputs. Scripts regenerate them. Many are derived from the
+# Nangate45 library, whose license notices are not yet reviewed, so they stay local.
+# Only the small summary JSON files at the top of each results folder are kept.
+/pilot/counter_pilot/results*/*
+!/pilot/counter_pilot/results*/*.json

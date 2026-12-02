@@ -1,0 +1,274 @@
+{
+  "split": "development",
+  "pins": {
+    "yosys_sha256": "8341f34b6ed67dcda6fc702241eb9f4a81d93f35efff76603a4ba9f29895f90f",
+    "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "dff_model_sha256": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf"
+  },
+  "recognize_py_sha256": "e9644b75cfd32bccfb99838df58a68745c4d2ce4347b856e411ced725f44eb6d",
+  "rules": "counter-v1",
+  "configs": {
+    "default": "",
+    "amap": "-script +strash;dch,-f;amap"
+  },
+  "rows": [
+    {
+      "design": "up_w4",
+      "config": "default",
+      "split": "development",
+      "expected": "positive",
+      "synthesis_seconds": 0.18,
+      "structure_before": {
+        "cells": {
+          "AND3_X1": 2,
+          "AOI211_X1": 1,
+          "AOI21_X1": 3,
+          "DFF_X1": 4,
+          "INV_X1": 2,
+          "NOR2_X1": 1,
+          "NOR3_X1": 2,
+          "OAI21_X1": 1
+        },
+        "logic_cells": 12,
+        "state_bits": 8,
+        "max_depth_to_ff_input": 3
+      },
+      "structure_after": {
+        "cells": {
+          "$_AND_": 9,
+          "$_NOT_": 9,
+          "$_OR_": 11,
+          "$dff": 4
+        },
+        "logic_cells": 29,
+        "state_bits": 4,
+        "max_depth_to_ff_input": 7
+      },
+      "state_bits_with_liberty_ff_import": 5,
+      "source_vs_netlist": {
+        "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+        "proof_seconds": 0.07,
+        "status": "equivalent"
+      },
+      "recognition": {
+        "rules": "counter-v1",
+        "vector_mode": "exhaustive",
+        "recognized": "counter",
+        "width": 4,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.001,
+      "lifted_vs_netlist": {
+        "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+        "proof_seconds": 0.09,
+        "status": "equivalent"
+      },
+      "total_seconds": 0.59
+    },
+    {
+      "design": "up_w4",
+      "config": "amap",
+      "split": "development",
+      "expected": "positive",
+      "synthesis_seconds": 0.2,
+      "structure_before": {
+        "cells": {
+          "AOI211_X1": 1,
+          "AOI21_X1": 1,
+          "DFF_X1": 4,
+          "INV_X1": 7,
+          "NAND2_X1": 2,
+          "NOR2_X1": 2,
+          "OAI211_X1": 2,
+          "OAI21_X1": 1
+        },
+        "logic_cells": 16,
+        "state_bits": 8,
+        "max_depth_to_ff_input": 8
+      },
+      "structure_after": {
+        "cells": {
+          "$_AND_": 9,
+          "$_NOT_": 10,
+          "$_OR_": 8,
+          "$dff": 4,
+          "$not": 1
+        },
+        "logic_cells": 28,
+        "state_bits": 4,
+        "max_depth_to_ff_input": 9
+      },
+      "state_bits_with_liberty_ff_import": 5,
+      "source_vs_netlist": {
+        "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+        "proof_seconds": 0.1,
+        "status": "equivalent"
+      },
+      "recognition": {
+        "rules": "counter-v1",
+        "vector_mode": "exhaustive",
+        "recognized": "counter",
+        "width": 4,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.002,
+      "lifted_vs_netlist": {
+        "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+        "proof_seconds": 0.09,
+        "status": "equivalent"
+      },
+      "total_seconds": 0.65
+    },
+    {
+      "design": "plus2_w4",
+      "config": "default",
+      "split": "development",
+      "expected": "negative",
+      "synthesis_seconds": 0.19,
+      "structure_before": {
+        "cells": {
+          "AND3_X1": 1,
+          "AOI211_X1": 1,
+          "AOI21_X1": 1,
+          "DFF_X1": 3,
+          "INV_X1": 1,
+          "NOR2_X1": 2,
+          "NOR3_X1": 1,
+          "XNOR2_X1": 1
+        },
+        "logic_cells": 8,
+        "state_bits": 6,
+        "max_depth_to_ff_input": 3
+      },
+      "structure_after": {
+        "cells": {
+          "$_AND_": 4,
+          "$_NOT_": 6,
+          "$_OR_": 7,
+          "$_XOR_": 1,
+          "$dff": 3
+        },
+        "logic_cells": 18,
+        "state_bits": 3,
+        "max_depth_to_ff_input": 6
+      },
+      "state_bits_with_liberty_ff_import": 4,
+      "source_vs_netlist": {
+        "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+        "proof_seconds": 0.09,
+        "status": "equivalent"
+      },
+      "recognition": {
+        "rules": "counter-v1",
+        "vector_mode": "exhaustive",
+        "reason": "an output bit is not directly a register bit",
+        "recognized": null
+      },
+      "recognition_seconds": 0.001,
+      "lifted_vs_netlist": {
+        "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+        "proof_seconds": 0.09,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+        "proof_seconds": 0.09,
+        "status": "equivalent"
+      },
+      "total_seconds": 0.7
+    },
+    {
+      "design": "plus2_w4",
+      "config": "amap",
+      "split": "development",
+      "expected": "negative",
+      "synthesis_seconds": 0.16,
+      "structure_before": {
+        "cells": {
+          "AOI21_X1": 1,
+          "DFF_X1": 3,
+          "INV_X1": 4,
+          "NAND2_X1": 1,
+          "NOR2_X1": 2,
+          "OAI211_X1": 1,
+          "OAI21_X1": 1,
+          "XOR2_X1": 1
+        },
+        "logic_cells": 11,
+        "state_bits": 6,
+        "max_depth_to_ff_input": 5
+      },
+      "structure_after": {
+        "cells": {
+          "$_AND_": 5,
+          "$_NOT_": 8,
+          "$_OR_": 5,
+          "$_XOR_": 1,
+          "$dff": 3,
+          "$not": 1
+        },
+        "logic_cells": 20,
+        "state_bits": 3,
+        "max_depth_to_ff_input": 8
+      },
+      "state_bits_with_liberty_ff_import": 4,
+      "source_vs_netlist": {
+        "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+        "proof_seconds": 0.08,
+        "status": "equivalent"
+      },
+      "recognition": {
+        "rules": "counter-v1",
+        "vector_mode": "exhaustive",
+        "reason": "an output bit is not directly a register bit",
+        "recognized": null
+      },
+      "recognition_seconds": 0.002,
+      "lifted_vs_netlist": {
+        "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+        "proof_seconds": 0.09,
+        "status": "equivalent"
+      },
+      "forced_template_control": {
+        "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+        "proof_seconds": 0.09,
+        "status": "equivalent"
+      },
+      "total_seconds": 0.7
+    }
+  ],
+  "cross_config_structure": [
+    {
+      "design": "up_w4",
+      "jaccard_before_normalization": 0.037,
+      "jaccard_after_normalization": 0.019
+    },
+    {
+      "design": "plus2_w4",
+      "jaccard_before_normalization": 0.0,
+      "jaccard_after_normalization": 0.0
+    }
+  ]
+}

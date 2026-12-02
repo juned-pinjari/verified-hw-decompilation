@@ -1,0 +1,178 @@
+{
+  "hashes": {
+    "recognize_v2.py": "65ffa7a8b99c0685eb04faddabc872221da168bff32a5d71046cd34400bd88c6",
+    "run_v2.py": "de4534099cbbae867fa7e7e4901245c97c480edf5ae005c148ce9e8b9209ab8f",
+    "flows.py": "c803a4cdd166ef359be97ed27cfd310b76a5f8cad4b27acc38346e6b550ee067",
+    "run_pilot.py": "b5b1f19ccf0bba1c0393f625d7aa4c626e492a0098d11f0f8b9c0ace88161a47",
+    "reset_proof.py": "bef5b003e4ef95e199d7484113208c220633a118918ece19da9add2861391404",
+    "models/DFF_X1.v": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf"
+  },
+  "pins": {
+    "yosys_sha256": "8341f34b6ed67dcda6fc702241eb9f4a81d93f35efff76603a4ba9f29895f90f",
+    "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "dff_model_sha256": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf"
+  },
+  "rows": [
+    {
+      "design": "up_w32",
+      "config": "default",
+      "split": "development",
+      "expected": "positive",
+      "synthesis_seconds": 0.11,
+      "structure_before": {
+        "cells": {
+          "AND2_X1": 17,
+          "AND3_X1": 2,
+          "AND4_X1": 10,
+          "AOI211_X1": 1,
+          "AOI21_X1": 5,
+          "DFF_X1": 32,
+          "INV_X1": 2,
+          "NOR2_X1": 27,
+          "NOR3_X1": 3,
+          "OAI21_X1": 28
+        },
+        "logic_cells": 95,
+        "state_bits": 64,
+        "max_depth_to_ff_input": 12
+      },
+      "structure_after": {
+        "cells": {
+          "$_AND_": 85,
+          "$_NOT_": 65,
+          "$_OR_": 68,
+          "$dff": 32
+        },
+        "logic_cells": 218,
+        "state_bits": 32,
+        "max_depth_to_ff_input": 18
+      },
+      "state_bits_with_liberty_ff_import": 33,
+      "source_vs_netlist": {
+        "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+        "proof_seconds": 0.06,
+        "status": "equivalent"
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "recognized": "counter",
+        "width": 32,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.002,
+      "lifted_vs_netlist": {
+        "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+        "proof_seconds": 0.06,
+        "status": "equivalent"
+      },
+      "total_seconds": 0.48,
+      "reset_proof": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.07,
+        "status": "equivalent"
+      },
+      "accepted_recovery": true
+    },
+    {
+      "design": "up_w32",
+      "config": "amap",
+      "split": "development",
+      "expected": "positive",
+      "synthesis_seconds": 0.12,
+      "structure_before": {
+        "cells": {
+          "AND2_X1": 3,
+          "AND3_X1": 4,
+          "AOI211_X1": 12,
+          "AOI21_X1": 3,
+          "AOI221_X1": 1,
+          "AOI22_X1": 1,
+          "DFF_X1": 32,
+          "INV_X1": 24,
+          "NAND2_X1": 12,
+          "NAND3_X1": 1,
+          "NAND4_X1": 6,
+          "NOR2_X1": 27,
+          "NOR3_X1": 8,
+          "NOR4_X1": 5,
+          "OAI211_X1": 3,
+          "OAI21_X1": 8,
+          "OR2_X1": 2,
+          "OR4_X1": 1
+        },
+        "logic_cells": 121,
+        "state_bits": 64,
+        "max_depth_to_ff_input": 13
+      },
+      "structure_after": {
+        "cells": {
+          "$_AND_": 76,
+          "$_NOT_": 99,
+          "$_OR_": 104,
+          "$dff": 32,
+          "$not": 1
+        },
+        "logic_cells": 280,
+        "state_bits": 32,
+        "max_depth_to_ff_input": 18
+      },
+      "state_bits_with_liberty_ff_import": 33,
+      "source_vs_netlist": {
+        "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+        "proof_seconds": 0.06,
+        "status": "equivalent"
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "vector_mode": "random",
+        "ordering_basis": "structural fan-in; may contain functionally cancelled dependencies",
+        "recognized": "counter",
+        "width": 32,
+        "reset": [
+          "reset",
+          0
+        ],
+        "enable": [
+          "enable",
+          0
+        ],
+        "clock": [
+          "clk",
+          0
+        ]
+      },
+      "recognition_seconds": 0.003,
+      "lifted_vs_netlist": {
+        "model": "matched-state: equivalence points on outputs; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+        "proof_seconds": 0.06,
+        "status": "equivalent"
+      },
+      "total_seconds": 0.51,
+      "reset_proof": {
+        "protocol": {
+          "reset": 1
+        },
+        "checked_from_step": 2,
+        "seconds": 0.08,
+        "status": "equivalent"
+      },
+      "accepted_recovery": true
+    }
+  ]
+}
