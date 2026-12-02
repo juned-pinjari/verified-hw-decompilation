@@ -28,6 +28,10 @@ What we learned:
 - Preprocessing matters. One modeling choice for flip-flops changed recognition from 12/14 to 0/14 while proof results stayed the same.
 - Which rule rejects a design can depend on the mapping, even when the final decision is the same.
 
+A first structure-matching baseline (Yosys `extract_fa`, [STRUCTURAL.md](pilot/counter_pilot/STRUCTURAL.md)) gave the first mapping-dependent result. On the same adders it found fewer full adders under the area-flow mapping (for example 5 of 7 instead of 7 of 7 at 8 bits), while every result stayed correct. Part of this is the matcher and part is a real change in carry structure. This run can't yet separate the two.
+
+An exact word-level check ([ADDER.md](pilot/counter_pilot/ADDER.md)) then showed that the adder operation itself (`a + b`) was recovered under both mappings, with all 24 decisions correct. The full-adder count could not tell a correct adder from a wrong one, and a random-sample check accepted adders that are wrong on a single input.
+
 Details: [pilot/counter_pilot/README.md](pilot/counter_pilot/README.md).
 
 ## What we do not claim
