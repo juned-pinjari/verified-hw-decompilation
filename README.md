@@ -78,3 +78,9 @@ Each version refuses to run its evaluation if its frozen code has changed.
 Run outputs (mapped netlists, logs, traces, simulation files) are not committed. The scripts regenerate them. Many are derived from the Nangate45 library, and its license notices have not been reviewed yet. Small summary JSON files are committed.
 
 Local notes go in `local-reference/`, which Git ignores.
+
+## License
+
+The project's own code and documentation are under the [MIT License](LICENSE).
+
+This does not cover third-party material. The Nangate45 cell library is not included. A few early files derived from it (mapped netlists and Yosys logs under `pilot/results/`) remain subject to that library's own terms; see issue #5.
