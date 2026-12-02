@@ -32,6 +32,8 @@ A first structure-matching baseline (Yosys `extract_fa`, [STRUCTURAL.md](pilot/c
 
 An exact word-level check ([ADDER.md](pilot/counter_pilot/ADDER.md)) then showed that the adder operation itself (`a + b`) was recovered under both mappings, with all 24 decisions correct. The full-adder count could not tell a correct adder from a wrong one, and a random-sample check accepted adders that are wrong on a single input.
 
+Operand discovery ([ACCUMULATOR.md](pilot/counter_pilot/ACCUMULATOR.md)): given only a netlist, with port boundaries ignored, the accumulator recognizer found which input bits form the operand and in which order, plus reset and enable. It made 42 of 42 correct decisions under both mappings.
+
 Details: [pilot/counter_pilot/README.md](pilot/counter_pilot/README.md).
 
 ## What we do not claim

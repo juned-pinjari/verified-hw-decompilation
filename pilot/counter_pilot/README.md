@@ -14,6 +14,7 @@ Read in this order:
 6. [V3.md](V3.md): the checker fix and v3, the current version.
 7. [STRUCTURAL.md](STRUCTURAL.md): a structure-matching baseline (Yosys `extract_fa`) across the two mappings.
 8. [ADDER.md](ADDER.md): an exact word-level adder check, compared with structure matching.
+9. [ACCUMULATOR.md](ACCUMULATOR.md): operand discovery in an accumulator, without port information.
 
 ## Files
 
@@ -31,6 +32,7 @@ Read in this order:
 | `qualify_interface.py`, `qualify_checks.py` | Checker regression tests |
 | `structural_baseline.py` | Yosys `extract_fa` baseline on adders and counters |
 | `adder_check.py` | Exact `a + b` check, sampled check and `extract_fa` on the same adders |
+| `recognize_acc.py`, `run_acc.py` | Accumulator recognizer with operand discovery, and its runner |
 | `results*/` | Summary JSON files (run outputs are not in Git) |
 
 ---
