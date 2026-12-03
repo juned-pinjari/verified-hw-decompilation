@@ -38,11 +38,13 @@ Mixed designs ([MULTI.md](pilot/counter_pilot/MULTI.md)): in netlists that combi
 
 Second library ([LIBRARIES.md](pilot/counter_pilot/LIBRARIES.md)): the mixed-design test was repeated on Sky130 HD as well as Nangate45, each with two mappings, at sizes not used before. 72 of 72 scored rows were correct, and every design got the same decision on all four library/mapping combinations, although the Sky130 netlists used more than twice as many cell types.
 
+Real designs ([REAL.md](pilot/counter_pilot/REAL.md)): on 12 real open-source modules (UART, SPI, FIFO, Ethernet MAC, JPEG), the current recognizer recovered 0 of 15 hand-labelled counters and accumulators, as predicted before the run. Every target needs control from internal state, 8 of 12 modules use async reset, and the grouping step merged every synchronous module into one group. No synthesized netlist was shown to differ from its source (40 of 48 proven, 8 inconclusive).
+
 Details: [pilot/counter_pilot/README.md](pilot/counter_pilot/README.md).
 
 ## What we do not claim
 
-- These are small generated designs (counters, accumulators and a few unrelated registers), two libraries and two mapping settings, all through Yosys/ABC. It is not evidence of general recovery.
+- Recovery works only on small generated designs (counters, accumulators and a few unrelated registers), two libraries and two mapping settings, all through Yosys/ABC. On real modules it recovered nothing. It is not evidence of general recovery.
 - No comparison with other recovery tools has been run yet.
 - Novelty, publication and practical value are not established.
 

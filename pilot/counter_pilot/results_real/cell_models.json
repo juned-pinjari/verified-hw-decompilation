@@ -1,0 +1,125 @@
+{
+  "DFF_X1": {
+    "library": "nangate45",
+    "model_sha256": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf",
+    "liberty_ff": {
+      "next_state": "D",
+      "clocked_on": "CK"
+    },
+    "shape": {
+      "pins": true,
+      "ff_state_IQ": true,
+      "ff_attributes": true,
+      "Q_is_IQ": true
+    },
+    "model_vs_liberty_after_first_clock": "proven",
+    "control_from_step_1": "counterexample",
+    "passed": true
+  },
+  "DFFR_X1": {
+    "library": "nangate45",
+    "model_sha256": "c9b3aaa1353e41edd1ddfa1fc14c2eefd4a543014f783bad32acd207fe270226",
+    "liberty_ff": {
+      "next_state": "D",
+      "clocked_on": "CK",
+      "clear": "!RN"
+    },
+    "shape": {
+      "pins": true,
+      "ff_state_IQ": true,
+      "ff_attributes": true,
+      "Q_is_IQ": true
+    },
+    "model_vs_liberty_after_first_clock": "proven",
+    "control_from_step_1": "counterexample",
+    "passed": true
+  },
+  "DFFS_X1": {
+    "library": "nangate45",
+    "model_sha256": "90232d308e78de21d5d2a89b843a6cb150df1f4783408aaa63c554d43b8c473a",
+    "liberty_ff": {
+      "next_state": "D",
+      "clocked_on": "CK",
+      "preset": "!SN"
+    },
+    "shape": {
+      "pins": true,
+      "ff_state_IQ": true,
+      "ff_attributes": true,
+      "Q_is_IQ": true
+    },
+    "model_vs_liberty_after_first_clock": "proven",
+    "control_from_step_1": "counterexample",
+    "passed": true
+  },
+  "sky130_fd_sc_hd__dfxtp_1": {
+    "library": "sky130hd",
+    "model_sha256": "339c620a821b99b6968ac109a8fb4ce3a92c396f6cdcaf001bb0d7b2cad816fb",
+    "liberty_ff": {
+      "clocked_on": "CLK",
+      "next_state": "D"
+    },
+    "shape": {
+      "pins": true,
+      "ff_state_IQ": true,
+      "ff_attributes": true,
+      "Q_is_IQ": true
+    },
+    "model_vs_liberty_after_first_clock": "proven",
+    "control_from_step_1": "counterexample",
+    "passed": true
+  },
+  "sky130_fd_sc_hd__dfrtp_1": {
+    "library": "sky130hd",
+    "model_sha256": "b2ceb96b0f4f418adf112076fa9b0cf859f61cabcc6d61f3ec763cb926ab06fe",
+    "liberty_ff": {
+      "clear": "!RESET_B",
+      "clocked_on": "CLK",
+      "next_state": "D"
+    },
+    "shape": {
+      "pins": true,
+      "ff_state_IQ": true,
+      "ff_attributes": true,
+      "Q_is_IQ": true
+    },
+    "model_vs_liberty_after_first_clock": "proven",
+    "control_from_step_1": "counterexample",
+    "passed": true
+  },
+  "sky130_fd_sc_hd__dfstp_2": {
+    "library": "sky130hd",
+    "model_sha256": "c98bee357bc4eaa0f24dab5a306f96888454010d453012fb93df5f8e38cf139e",
+    "liberty_ff": {
+      "clocked_on": "CLK",
+      "next_state": "D",
+      "preset": "!SET_B"
+    },
+    "shape": {
+      "pins": true,
+      "ff_state_IQ": true,
+      "ff_attributes": true,
+      "Q_is_IQ": true
+    },
+    "model_vs_liberty_after_first_clock": "proven",
+    "control_from_step_1": "counterexample",
+    "passed": true
+  },
+  "sky130_fd_sc_hd__edfxtp_1": {
+    "library": "sky130hd",
+    "model_sha256": "54f0491d598f83b698931478b9e362efeb42753e727b39d5b3fb2638fda8e686",
+    "liberty_ff": {
+      "clocked_on": "CLK",
+      "next_state": "(D&DE) | (IQ&!DE)"
+    },
+    "shape": {
+      "pins": true,
+      "ff_state_IQ": true,
+      "ff_attributes": true,
+      "Q_is_IQ": true
+    },
+    "model_vs_liberty_after_first_clock": "proven",
+    "control_from_step_1": "counterexample",
+    "passed": true
+  }
+}

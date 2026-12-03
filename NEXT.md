@@ -41,9 +41,12 @@
   - **Sky130 HD** added with a validated flip-flop model and the platform's forbidden-cell list.
   - **Expected results checked against each netlist** (flip-flop count, flip-flop type, no forbidden cells).
   - **72/72 correct** on 2 libraries x 2 mappings at fresh sizes; same decision on all four for every design.
+- [x] 3 Dec 2026 real-design coverage survey ([REAL.md](pilot/counter_pilot/REAL.md)):
+  - **0 of 15** real counters/accumulators recovered by the frozen recognizer, as predicted.
+  - **Blockers, in order:** grouping merges every synchronous module into one group (all 15 targets have internal controls); 8 of 12 modules use async reset; then down-counting, loads, wraps.
+  - Seven validated flip-flop models (async reset/set, Sky130 enable cell). No netlist shown to differ from its source.
 - [ ] Next options:
-  - (b) Real designs: counters and accumulators taken from open-source projects, not generated.
-  - (a) Coupled registers: allow control signals that are internal nets, not only primary inputs.
+  - (a) Rules v2: register grouping by carry chain, internal-net controls (issue #9), async reset, down/load variants. Develop on generated designs, evaluate once on the 12 real modules.
   - (c) An LLM-based method under the same checks (needs an API key and has a cost).
 - [ ] Decide what the counter pilot means for the robustness question. Recognition here tests next-state functions exhaustively, so gate structure cannot matter at small widths by construction; the informative limits were scale and preprocessing. Options: rules v2 with netlist-cone dependencies (needs fresh held-out widths), a structure-sensitive recognizer for contrast, adding a reset-based proof model, or harder negatives.
 - [ ] Pilot as a decision point: one accessible method, a few designs, two mapping configurations, identical preprocessing and proof assumptions; measure correctness, recovery quality, runtime and failure causes, and report cell-name versus logic-structure differences after normalization. Expand only if the pilot shows something informative.
