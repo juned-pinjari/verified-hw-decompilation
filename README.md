@@ -14,7 +14,7 @@ Recent work already recovers RTL with formal checks (for example LOCA, November 
 
 ## Results so far
 
-All results come from one design family: an up-counter with synchronous reset and enable, plus "near-miss" variants that look like counters but behave differently in rare states. Each design was synthesized with the Nangate45 library under two ABC mapping settings.
+All results come from one design family: an up-counter with synchronous reset and enable, plus "near-miss" variants that look like counters but behave differently in rare states. Each design was synthesized with the Nangate45 library under two ABC mapping settings; the latest run adds a second library, Sky130.
 
 | Version | What changed | Result on fresh designs |
 |---|---|---|
@@ -36,11 +36,13 @@ Operand discovery ([ACCUMULATOR.md](pilot/counter_pilot/ACCUMULATOR.md)): given 
 
 Mixed designs ([MULTI.md](pilot/counter_pilot/MULTI.md)): in netlists that combine a counter, an accumulator and unrelated logic, the tool split the flip-flops into registers, identified each one and kept the rest as gates. Frozen score: 30 of 36. All 6 misses came from a wrong expected value: synthesis had removed register bits that never reach an output. Designs whose outputs hide the registers needed a stronger proof (ABC PDR). When one register controls another, recovery fails, as predicted.
 
+Second library ([LIBRARIES.md](pilot/counter_pilot/LIBRARIES.md)): the mixed-design test was repeated on Sky130 HD as well as Nangate45, each with two mappings, at sizes not used before. 72 of 72 scored rows were correct, and every design got the same decision on all four library/mapping combinations, although the Sky130 netlists used more than twice as many cell types.
+
 Details: [pilot/counter_pilot/README.md](pilot/counter_pilot/README.md).
 
 ## What we do not claim
 
-- This is one design family, one library and two mapping settings. It is not evidence of general recovery.
+- These are small generated designs (counters, accumulators and a few unrelated registers), two libraries and two mapping settings, all through Yosys/ABC. It is not evidence of general recovery.
 - No comparison with other recovery tools has been run yet.
 - Novelty, publication and practical value are not established.
 
@@ -59,7 +61,7 @@ pilot/counter_pilot/      Counter recognition pilot (v1, v2, v3), checks and res
 
 Requirements:
 
-- Yosys 0.68+ (`a5af9d690`) and the Nangate45 Liberty file. The scripts check both by SHA-256 hash and stop if they differ. The Liberty path is set in `pilot/counter_pilot/flows.py`.
+- Yosys 0.68+ (`a5af9d690`) and the Nangate45 and Sky130 HD Liberty files. The scripts check them by SHA-256 hash and stop if they differ. The Liberty paths are set in `pilot/counter_pilot/flows.py` and `pilot/counter_pilot/library.py`.
 - Icarus Verilog (only for `controls.py`).
 - Python 3.
 

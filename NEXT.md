@@ -37,10 +37,13 @@
   - **Recognizer:** splits flip-flops into registers, picks counter, accumulator or neither for each, and keeps the rest as gates.
   - **New proof:** PDR, for designs whose outputs hide the registers.
   - **Frozen score 30/36.** All 6 misses were a wrong expected value: synthesis removed unobservable accumulator bits, and the recognizer matched the netlist. The coupled stress case fails as predicted.
+- [x] 3 Dec 2026 second library, issue #4 ([LIBRARIES.md](pilot/counter_pilot/LIBRARIES.md)):
+  - **Sky130 HD** added with a validated flip-flop model and the platform's forbidden-cell list.
+  - **Expected results checked against each netlist** (flip-flop count, flip-flop type, no forbidden cells).
+  - **72/72 correct** on 2 libraries x 2 mappings at fresh sizes; same decision on all four for every design.
 - [ ] Next options:
+  - (b) Real designs: counters and accumulators taken from open-source projects, not generated.
   - (a) Coupled registers: allow control signals that are internal nets, not only primary inputs.
-  - (a2) Derive expected results from the netlist, not the source, in future runners.
-  - (b) A second library (Sky130) to test preprocessing and mapping on new cells.
   - (c) An LLM-based method under the same checks (needs an API key and has a cost).
 - [ ] Decide what the counter pilot means for the robustness question. Recognition here tests next-state functions exhaustively, so gate structure cannot matter at small widths by construction; the informative limits were scale and preprocessing. Options: rules v2 with netlist-cone dependencies (needs fresh held-out widths), a structure-sensitive recognizer for contrast, adding a reset-based proof model, or harder negatives.
 - [ ] Pilot as a decision point: one accessible method, a few designs, two mapping configurations, identical preprocessing and proof assumptions; measure correctness, recovery quality, runtime and failure causes, and report cell-name versus logic-structure differences after normalization. Expand only if the pilot shows something informative.

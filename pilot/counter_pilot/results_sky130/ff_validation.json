@@ -1,0 +1,19 @@
+{
+  "ff_model_sha256": "339c620a821b99b6968ac109a8fb4ce3a92c396f6cdcaf001bb0d7b2cad816fb",
+  "liberty_sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+  "liberty_shape": {
+    "signal_pins_are_CLK_D_Q": true,
+    "ff_state_vars_IQ_IQ_N": true,
+    "next_state_D": true,
+    "clocked_on_CLK": true,
+    "no_clear_or_preset": true,
+    "Q_is_IQ": true
+  },
+  "liberty_ff_attributes": {
+    "clocked_on": "CLK",
+    "next_state": "D"
+  },
+  "model_vs_liberty_after_first_clock": "proven",
+  "control_model_vs_liberty_from_step_1": "counterexample",
+  "passed": true
+}

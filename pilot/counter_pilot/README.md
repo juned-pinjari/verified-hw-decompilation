@@ -16,6 +16,7 @@ Read in this order:
 8. [ADDER.md](ADDER.md): an exact word-level adder check, compared with structure matching.
 9. [ACCUMULATOR.md](ACCUMULATOR.md): operand discovery in an accumulator, without port information.
 10. [MULTI.md](MULTI.md): finding counters and accumulators inside mixed designs.
+11. [LIBRARIES.md](LIBRARIES.md): the same test on a second library, Sky130 HD.
 
 ## Files
 
@@ -36,6 +37,8 @@ Read in this order:
 | `recognize_acc.py`, `run_acc.py` | Accumulator recognizer with operand discovery, and its runner |
 | `recognize_multi.py`, `run_multi.py` | Multi-register recognizer for mixed designs, and its runner |
 | `pdr_proof.py` | Unbounded proof with ABC PDR from the all-zero state |
+| `library.py`, `run_libraries.py` | Library-parameterized flow (Nangate45, Sky130 HD) and the two-library runner |
+| `validate_sky130_ff.py`, `models/sky130_fd_sc_hd__dfxtp_1.v` | Sky130 flip-flop model and its check |
 | `results*/` | Summary JSON files (run outputs are not in Git) |
 
 ---
