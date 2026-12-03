@@ -40,11 +40,13 @@ Second library ([LIBRARIES.md](pilot/counter_pilot/LIBRARIES.md)): the mixed-des
 
 Real designs ([REAL.md](pilot/counter_pilot/REAL.md)): on 12 real open-source modules (UART, SPI, FIFO, Ethernet MAC, JPEG), the current recognizer recovered 0 of 15 hand-labelled counters and accumulators, as predicted before the run. Every target needs control from internal state, 8 of 12 modules use async reset, and the grouping step merged every synchronous module into one group. No synthesized netlist was shown to differ from its source (40 of 48 proven, 8 inconclusive).
 
+Counter rules v2 ([COUNTERS.md](pilot/counter_pilot/COUNTERS.md)): a recognizer that groups flip-flops by carry chain and allows internal controls, async reset, down counting and loads. On the same 12 modules it recovered 40 of 56 labelled counters exactly (10 of 14 per setting), with 8 false positives, below the recorded prediction. Every lifted module was proven equivalent or inconclusive (46/2), none inequivalent. Most misses came from how candidate registers are found, not from the counter definition or the cell library; results were identical on both libraries and both mappings.
+
 Details: [pilot/counter_pilot/README.md](pilot/counter_pilot/README.md).
 
 ## What we do not claim
 
-- Recovery works only on small generated designs (counters, accumulators and a few unrelated registers), two libraries and two mapping settings, all through Yosys/ABC. On real modules it recovered nothing. It is not evidence of general recovery.
+- Recovery was shown on small generated designs and on 12 real modules (10 of 14 counters per setting with counter rules v2; nothing with the earlier recognizer), two libraries and two mapping settings, all through Yosys/ABC. It covers counters only and is not evidence of general recovery.
 - No comparison with other recovery tools has been run yet.
 - Novelty, publication and practical value are not established.
 

@@ -13,3 +13,6 @@ __pycache__/
 # Only the small summary JSON files at the top of each results folder are kept.
 /pilot/counter_pilot/results*/*
 !/pilot/counter_pilot/results*/*.json
+
+# Third-party tools checked out for inspection (not part of this repository)
+local-tools/

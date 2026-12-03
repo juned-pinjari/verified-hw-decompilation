@@ -45,8 +45,11 @@
   - **0 of 15** real counters/accumulators recovered by the frozen recognizer, as predicted.
   - **Blockers, in order:** grouping merges every synchronous module into one group (all 15 targets have internal controls); 8 of 12 modules use async reset; then down-counting, loads, wraps.
   - Seven validated flip-flop models (async reset/set, Sky130 enable cell). No netlist shown to differ from its source.
-- [ ] Next options:
-  - (a) Rules v2: register grouping by carry chain, internal-net controls (issue #9), async reset, down/load variants. Develop on generated designs, evaluate once on the 12 real modules.
+- [x] 3 Dec 2026 counter rules v2 ([COUNTERS.md](pilot/counter_pilot/COUNTERS.md)): grouping by carry chain, internal controls, async reset, down/load.
+  - **Development 56/56; frozen real-module evaluation 40/56 counters recovered exactly, 8 false positives, 46/48 lifted modules proven, 0 inequivalent.** Prediction (14/14, no false positives) failed.
+  - **Post-hoc diagnosis:** 12 of 16 misses are grouping (random screen misses a rare count condition; one chain over-extended by a coincidental load); 4 are outside the definition (`DlyCrcCnt` load priority). No library or mapping effect.
+- [ ] Next: candidate generation (solver-backed pair screen; reject load-only R2 witnesses), as a new rules version with fresh designs and a new freeze. GF180/IHP only to test a specific cell-structure hypothesis. DANA parked ([feasibility](docs/dana-feasibility-2026-12.md)).
+- [ ] Other options:
   - (c) An LLM-based method under the same checks (needs an API key and has a cost).
 - [ ] Decide what the counter pilot means for the robustness question. Recognition here tests next-state functions exhaustively, so gate structure cannot matter at small widths by construction; the informative limits were scale and preprocessing. Options: rules v2 with netlist-cone dependencies (needs fresh held-out widths), a structure-sensitive recognizer for contrast, adding a reset-based proof model, or harder negatives.
 - [ ] Pilot as a decision point: one accessible method, a few designs, two mapping configurations, identical preprocessing and proof assumptions; measure correctness, recovery quality, runtime and failure causes, and report cell-name versus logic-structure differences after normalization. Expand only if the pilot shows something informative.

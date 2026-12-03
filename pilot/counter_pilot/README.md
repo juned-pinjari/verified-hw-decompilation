@@ -18,6 +18,7 @@ Read in this order:
 10. [MULTI.md](MULTI.md): finding counters and accumulators inside mixed designs.
 11. [LIBRARIES.md](LIBRARIES.md): the same test on a second library, Sky130 HD.
 12. [REAL.md](REAL.md): coverage survey on 12 real open-source modules.
+13. [COUNTERS.md](COUNTERS.md): counter rules v2, frozen evaluation on the same 12 modules, with post-hoc diagnosis.
 
 ## Files
 
@@ -42,6 +43,8 @@ Read in this order:
 | `validate_sky130_ff.py`, `models/sky130_fd_sc_hd__dfxtp_1.v` | Sky130 flip-flop model and its check |
 | `cell_models.py`, `validate_cell_models.py`, `models/` | All seven flip-flop models and their checks |
 | `run_real.py` | Coverage survey on real modules |
+| `recognize_counters.py`, `counter_designs.py`, `run_counters.py` | Counter rules v2, its development designs and runner (frozen in `FREEZE_COUNTERS.json`) |
+| `analyze_counters.py` | Post-hoc diagnosis of the v2 evaluation (uses register names; not recovery) |
 | `results*/` | Summary JSON files (run outputs are not in Git) |
 
 ---

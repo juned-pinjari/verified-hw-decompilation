@@ -1,0 +1,5429 @@
+{
+  "prediction": null,
+  "pins": [
+    {
+      "library": "nangate45",
+      "yosys_sha256": "8341f34b6ed67dcda6fc702241eb9f4a81d93f35efff76603a4ba9f29895f90f",
+      "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "ff_model_sha256": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf"
+    },
+    {
+      "library": "sky130hd",
+      "yosys_sha256": "8341f34b6ed67dcda6fc702241eb9f4a81d93f35efff76603a4ba9f29895f90f",
+      "liberty_sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+      "ff_model_sha256": "339c620a821b99b6968ac109a8fb4ce3a92c396f6cdcaf001bb0d7b2cad816fb"
+    }
+  ],
+  "hashes": {
+    "recognize_counters.py": "d9b2e8a8bfa0da76c32e16502a7814645041de5e065a557fc9dc3cbfa0280afc",
+    "run_counters.py": "f81cb780170d9e3cb01eba156db188f78514b3d0df557fdf9738b592f58075f4",
+    "counter_designs.py": "21070e201d78aeecd8c3704a65066a6caa7b549a2796026a9a99b40cec6bb617",
+    "recognize_v3.py": "c4efa4e2fdf26fb86a7463c0ba7bd5f08a356f28c8d8ebd6bd46c1546fd2818c",
+    "run_real.py": "55408efdf165a8aee80c202c21eb80d6957ee83f1d23c917652ab04576ded63a",
+    "cell_models.py": "8d1aaedb7c725b184dded0d736cc722008bee332d0e04e2c0f68b09e4c389fc3",
+    "library.py": "29ba3ac88f79233a1b97c46fe7c8a0d492852923c99bd3ef94fcbdf0600097a3",
+    "flows.py": "c803a4cdd166ef359be97ed27cfd310b76a5f8cad4b27acc38346e6b550ee067",
+    "checks.py": "852d3512c3b5e9d618ed4b40d47b2f1b62a2ee26c6eeb196556f8cbd5a3c2b0d",
+    "reset_proof.py": "bef5b003e4ef95e199d7484113208c220633a118918ece19da9add2861391404",
+    "pdr_proof.py": "8879580a48491231a62db63529121800d7f28f28371244123eb517439730b83b",
+    "models/DFF_X1.v": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf",
+    "models/DFFR_X1.v": "c9b3aaa1353e41edd1ddfa1fc14c2eefd4a543014f783bad32acd207fe270226",
+    "models/DFFS_X1.v": "90232d308e78de21d5d2a89b843a6cb150df1f4783408aaa63c554d43b8c473a",
+    "models/sky130_fd_sc_hd__dfxtp_1.v": "339c620a821b99b6968ac109a8fb4ce3a92c396f6cdcaf001bb0d7b2cad816fb",
+    "models/sky130_fd_sc_hd__dfrtp_1.v": "b2ceb96b0f4f418adf112076fa9b0cf859f61cabcc6d61f3ec763cb926ab06fe",
+    "models/sky130_fd_sc_hd__dfstp_2.v": "c98bee357bc4eaa0f24dab5a306f96888454010d453012fb93df5f8e38cf139e",
+    "models/sky130_fd_sc_hd__edfxtp_1.v": "54f0491d598f83b698931478b9e362efeb42753e727b39d5b3fb2638fda8e686"
+  },
+  "cell_models": {
+    "DFF_X1": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf",
+    "DFFR_X1": "c9b3aaa1353e41edd1ddfa1fc14c2eefd4a543014f783bad32acd207fe270226",
+    "DFFS_X1": "90232d308e78de21d5d2a89b843a6cb150df1f4783408aaa63c554d43b8c473a",
+    "sky130_fd_sc_hd__dfxtp_1": "339c620a821b99b6968ac109a8fb4ce3a92c396f6cdcaf001bb0d7b2cad816fb",
+    "sky130_fd_sc_hd__dfrtp_1": "b2ceb96b0f4f418adf112076fa9b0cf859f61cabcc6d61f3ec763cb926ab06fe",
+    "sky130_fd_sc_hd__dfstp_2": "c98bee357bc4eaa0f24dab5a306f96888454010d453012fb93df5f8e38cf139e",
+    "sky130_fd_sc_hd__edfxtp_1": "54f0491d598f83b698931478b9e362efeb42753e727b39d5b3fb2638fda8e686"
+  },
+  "abc_sha256": "b9d1fcc0b5e35cd0ac2925da3196796eb4b568b5d2d59fd12e1fb49ce7e4ec70",
+  "minutes": 1.6,
+  "summary": {
+    "rows": 56,
+    "correct_rows": 56,
+    "targets": 40,
+    "targets_recovered": 40,
+    "false_positives": 0,
+    "lifted_proofs": {
+      "equivalent": 56,
+      "inconclusive": 0,
+      "inequivalent": 0,
+      "none": 0
+    }
+  },
+  "qualification": {
+    "nangate45_neg_xor_load_c": {
+      "r1": "fails",
+      "r2": "holds",
+      "passed": true
+    },
+    "sky130hd_neg_xor_load_c": {
+      "r1": "fails",
+      "r2": "holds",
+      "passed": true
+    },
+    "nangate45_neg_shift_data_dr": {
+      "r1": "holds",
+      "r2": "fails",
+      "passed": true
+    },
+    "sky130hd_neg_shift_data_dr": {
+      "r1": "holds",
+      "r2": "fails",
+      "passed": true
+    }
+  },
+  "rows": [
+    {
+      "library": "nangate45",
+      "design": "wrap_coupled",
+      "config": "default",
+      "sequential_cells": {
+        "DFF_X1": 11
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 11,
+        "edges": 5,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 6,
+            "direction": "up",
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            6,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "cnt": {
+          "recovered": true,
+          "flip_flops": 6
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "wrap_coupled",
+      "config": "amap",
+      "sequential_cells": {
+        "DFF_X1": 11
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 11,
+        "edges": 5,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 6,
+            "direction": "up",
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            6,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "cnt": {
+          "recovered": true,
+          "flip_flops": 6
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "wrap_coupled",
+      "config": "default",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 11
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 11,
+        "edges": 5,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 6,
+            "direction": "up",
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            6,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "cnt": {
+          "recovered": true,
+          "flip_flops": 6
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "wrap_coupled",
+      "config": "amap",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 11
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 11,
+        "edges": 5,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 6,
+            "direction": "up",
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            6,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "cnt": {
+          "recovered": true,
+          "flip_flops": 6
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "down_reload",
+      "config": "default",
+      "sequential_cells": {
+        "DFF_X1": 16
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 16,
+        "edges": 16,
+        "tie_checks": 143,
+        "candidates": [
+          {
+            "width": 8,
+            "direction": "down",
+            "flops": [
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 7,
+        "recognized": [
+          [
+            "counter",
+            8,
+            "down"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29
+            ],
+            "step": -1
+          }
+        ]
+      },
+      "recognition_seconds": 5.1,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "cnt": {
+          "recovered": true,
+          "flip_flops": 8
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "down_reload",
+      "config": "amap",
+      "sequential_cells": {
+        "DFF_X1": 16
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 16,
+        "edges": 16,
+        "tie_checks": 143,
+        "candidates": [
+          {
+            "width": 8,
+            "direction": "down",
+            "flops": [
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 7,
+        "recognized": [
+          [
+            "counter",
+            8,
+            "down"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29
+            ],
+            "step": -1
+          }
+        ]
+      },
+      "recognition_seconds": 4.77,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "cnt": {
+          "recovered": true,
+          "flip_flops": 8
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "down_reload",
+      "config": "default",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 16
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.1,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 16,
+        "edges": 16,
+        "tie_checks": 143,
+        "candidates": [
+          {
+            "width": 8,
+            "direction": "down",
+            "flops": [
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 7,
+        "recognized": [
+          [
+            "counter",
+            8,
+            "down"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29
+            ],
+            "step": -1
+          }
+        ]
+      },
+      "recognition_seconds": 8.45,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.1,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.13,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "cnt": {
+          "recovered": true,
+          "flip_flops": 8
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "down_reload",
+      "config": "amap",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 16
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 16,
+        "edges": 16,
+        "tie_checks": 143,
+        "candidates": [
+          {
+            "width": 8,
+            "direction": "down",
+            "flops": [
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 7,
+        "recognized": [
+          [
+            "counter",
+            8,
+            "down"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29
+            ],
+            "step": -1
+          }
+        ]
+      },
+      "recognition_seconds": 7.39,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.1,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.11,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "cnt": {
+          "recovered": true,
+          "flip_flops": 8
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "async_cascade",
+      "config": "default",
+      "sequential_cells": {
+        "DFFR_X1": 15
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "trace_seconds": 0.05,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.13,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inconclusive: the reset does not set all state that reaches an output"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 15,
+        "edges": 19,
+        "tie_checks": 106,
+        "candidates": [
+          {
+            "width": 10,
+            "direction": "up",
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          },
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              14,
+              13,
+              12,
+              11,
+              10
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ],
+          [
+            "counter",
+            10,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "step": 1
+          },
+          {
+            "flops": [
+              14,
+              13,
+              12,
+              11,
+              10
+            ],
+            "q_bits": [
+              19,
+              20,
+              22,
+              27,
+              63
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 2.94,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.1,
+          "trace_seconds": 0.07,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.11,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inconclusive: the reset does not set all state that reaches an output"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "pre": {
+          "recovered": true,
+          "flip_flops": 5
+        },
+        "count": {
+          "recovered": true,
+          "flip_flops": 10
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "async_cascade",
+      "config": "amap",
+      "sequential_cells": {
+        "DFFR_X1": 15
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "trace_seconds": 0.06,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.15,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inconclusive: the reset does not set all state that reaches an output"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 15,
+        "edges": 19,
+        "tie_checks": 106,
+        "candidates": [
+          {
+            "width": 10,
+            "direction": "up",
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          },
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              14,
+              13,
+              12,
+              11,
+              10
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ],
+          [
+            "counter",
+            10,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "step": 1
+          },
+          {
+            "flops": [
+              14,
+              13,
+              12,
+              11,
+              10
+            ],
+            "q_bits": [
+              19,
+              20,
+              23,
+              61,
+              66
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 3.37,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.09,
+          "trace_seconds": 0.06,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.12,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inconclusive: the reset does not set all state that reaches an output"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "pre": {
+          "recovered": true,
+          "flip_flops": 5
+        },
+        "count": {
+          "recovered": true,
+          "flip_flops": 10
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "async_cascade",
+      "config": "default",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfrtp_1": 15
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.11,
+          "trace_seconds": 0.08,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.09,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inconclusive: the reset does not set all state that reaches an output"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 15,
+        "edges": 19,
+        "tie_checks": 106,
+        "candidates": [
+          {
+            "width": 10,
+            "direction": "up",
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          },
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              14,
+              13,
+              12,
+              11,
+              10
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ],
+          [
+            "counter",
+            10,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "step": 1
+          },
+          {
+            "flops": [
+              14,
+              13,
+              12,
+              11,
+              10
+            ],
+            "q_bits": [
+              22,
+              23,
+              24,
+              26,
+              25
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 3.67,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "trace_seconds": 0.09,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.09,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inconclusive: the reset does not set all state that reaches an output"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "pre": {
+          "recovered": true,
+          "flip_flops": 5
+        },
+        "count": {
+          "recovered": true,
+          "flip_flops": 10
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "async_cascade",
+      "config": "amap",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfrtp_1": 15
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.1,
+          "trace_seconds": 0.08,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.1,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inconclusive: the reset does not set all state that reaches an output"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 15,
+        "edges": 19,
+        "tie_checks": 106,
+        "candidates": [
+          {
+            "width": 10,
+            "direction": "up",
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          },
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              14,
+              13,
+              12,
+              11,
+              10
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ],
+          [
+            "counter",
+            10,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "step": 1
+          },
+          {
+            "flops": [
+              14,
+              13,
+              12,
+              11,
+              10
+            ],
+            "q_bits": [
+              20,
+              21,
+              27,
+              25,
+              22
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 4.06,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "trace_seconds": 0.08,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.19,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inconclusive: the reset does not set all state that reaches an output"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "pre": {
+          "recovered": true,
+          "flip_flops": 5
+        },
+        "count": {
+          "recovered": true,
+          "flip_flops": 10
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "async_preset_down",
+      "config": "default",
+      "sequential_cells": {
+        "DFFR_X1": 6,
+        "DFFS_X1": 5
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 11,
+        "edges": 6,
+        "tie_checks": 2,
+        "candidates": [
+          {
+            "width": 7,
+            "direction": "down",
+            "flops": [
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            7,
+            "down"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "q_bits": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "step": -1
+          }
+        ]
+      },
+      "recognition_seconds": 0.08,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "cnt": {
+          "recovered": true,
+          "flip_flops": 7
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "async_preset_down",
+      "config": "amap",
+      "sequential_cells": {
+        "DFFR_X1": 6,
+        "DFFS_X1": 5
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 11,
+        "edges": 6,
+        "tie_checks": 2,
+        "candidates": [
+          {
+            "width": 7,
+            "direction": "down",
+            "flops": [
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            7,
+            "down"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "q_bits": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "step": -1
+          }
+        ]
+      },
+      "recognition_seconds": 0.08,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "cnt": {
+          "recovered": true,
+          "flip_flops": 7
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "async_preset_down",
+      "config": "default",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfrtp_1": 6,
+        "sky130_fd_sc_hd__dfstp_2": 5
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 11,
+        "edges": 6,
+        "tie_checks": 2,
+        "candidates": [
+          {
+            "width": 7,
+            "direction": "down",
+            "flops": [
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            7,
+            "down"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "q_bits": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "step": -1
+          }
+        ]
+      },
+      "recognition_seconds": 0.09,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "cnt": {
+          "recovered": true,
+          "flip_flops": 7
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "async_preset_down",
+      "config": "amap",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfrtp_1": 6,
+        "sky130_fd_sc_hd__dfstp_2": 5
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 11,
+        "edges": 6,
+        "tie_checks": 2,
+        "candidates": [
+          {
+            "width": 7,
+            "direction": "down",
+            "flops": [
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            7,
+            "down"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4
+            ],
+            "q_bits": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "step": -1
+          }
+        ]
+      },
+      "recognition_seconds": 0.09,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "cnt": {
+          "recovered": true,
+          "flip_flops": 7
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "pointer_full",
+      "config": "default",
+      "sequential_cells": {
+        "DFFR_X1": 10
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 10,
+        "edges": 4,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              1
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              1
+            ],
+            "q_bits": [
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "ptr": {
+          "recovered": true,
+          "flip_flops": 5
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "pointer_full",
+      "config": "amap",
+      "sequential_cells": {
+        "DFFR_X1": 10
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 10,
+        "edges": 4,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              1
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              1
+            ],
+            "q_bits": [
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "ptr": {
+          "recovered": true,
+          "flip_flops": 5
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "pointer_full",
+      "config": "default",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfrtp_1": 10
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 10,
+        "edges": 4,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              1
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              1
+            ],
+            "q_bits": [
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "ptr": {
+          "recovered": true,
+          "flip_flops": 5
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "pointer_full",
+      "config": "amap",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfrtp_1": 10
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 10,
+        "edges": 4,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              1
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              9,
+              8,
+              7,
+              6,
+              1
+            ],
+            "q_bits": [
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst_n": 0
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "ptr": {
+          "recovered": true,
+          "flip_flops": 5
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "saturate_edge",
+      "config": "default",
+      "sequential_cells": {
+        "DFF_X1": 7
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inequivalent: the reset does not set all state that reaches an output"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 7,
+        "edges": 4,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              6,
+              5,
+              4,
+              3,
+              2
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              6,
+              5,
+              4,
+              3,
+              2
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.02,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inequivalent: the reset does not set all state that reaches an output"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "c": {
+          "recovered": true,
+          "flip_flops": 5
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "saturate_edge",
+      "config": "amap",
+      "sequential_cells": {
+        "DFF_X1": 7
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inequivalent: the reset does not set all state that reaches an output"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 7,
+        "edges": 4,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              6,
+              5,
+              4,
+              3,
+              2
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              6,
+              5,
+              4,
+              3,
+              2
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.02,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inequivalent: the reset does not set all state that reaches an output"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "c": {
+          "recovered": true,
+          "flip_flops": 5
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "saturate_edge",
+      "config": "default",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 7
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inequivalent: the reset does not set all state that reaches an output"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 7,
+        "edges": 4,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              6,
+              5,
+              4,
+              3,
+              2
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              6,
+              5,
+              4,
+              3,
+              2
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inequivalent: the reset does not set all state that reaches an output"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "c": {
+          "recovered": true,
+          "flip_flops": 5
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "saturate_edge",
+      "config": "amap",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 7
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inequivalent: the reset does not set all state that reaches an output"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 7,
+        "edges": 4,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              6,
+              5,
+              4,
+              3,
+              2
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              6,
+              5,
+              4,
+              3,
+              2
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.09,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "status": "not applicable",
+          "reason": "source vs itself is inequivalent: the reset does not set all state that reaches an output"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "c": {
+          "recovered": true,
+          "flip_flops": 5
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "two_counters",
+      "config": "default",
+      "sequential_cells": {
+        "DFF_X1": 12
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 12,
+        "edges": 10,
+        "tie_checks": 2,
+        "candidates": [
+          {
+            "width": 6,
+            "direction": "up",
+            "flops": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          },
+          {
+            "width": 6,
+            "direction": "down",
+            "flops": [
+              11,
+              10,
+              9,
+              8,
+              7,
+              6
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            6,
+            "down"
+          ],
+          [
+            "counter",
+            6,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "step": 1
+          },
+          {
+            "flops": [
+              11,
+              10,
+              9,
+              8,
+              7,
+              6
+            ],
+            "q_bits": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "step": -1
+          }
+        ]
+      },
+      "recognition_seconds": 0.14,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.06,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "up": {
+          "recovered": true,
+          "flip_flops": 6
+        },
+        "dn": {
+          "recovered": true,
+          "flip_flops": 6
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "two_counters",
+      "config": "amap",
+      "sequential_cells": {
+        "DFF_X1": 12
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 12,
+        "edges": 10,
+        "tie_checks": 2,
+        "candidates": [
+          {
+            "width": 6,
+            "direction": "up",
+            "flops": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          },
+          {
+            "width": 6,
+            "direction": "down",
+            "flops": [
+              11,
+              10,
+              9,
+              8,
+              7,
+              6
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            6,
+            "down"
+          ],
+          [
+            "counter",
+            6,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "step": 1
+          },
+          {
+            "flops": [
+              11,
+              10,
+              9,
+              8,
+              7,
+              6
+            ],
+            "q_bits": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "step": -1
+          }
+        ]
+      },
+      "recognition_seconds": 0.14,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "up": {
+          "recovered": true,
+          "flip_flops": 6
+        },
+        "dn": {
+          "recovered": true,
+          "flip_flops": 6
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "two_counters",
+      "config": "default",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 12
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 12,
+        "edges": 10,
+        "tie_checks": 2,
+        "candidates": [
+          {
+            "width": 6,
+            "direction": "up",
+            "flops": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          },
+          {
+            "width": 6,
+            "direction": "down",
+            "flops": [
+              11,
+              10,
+              9,
+              8,
+              7,
+              6
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            6,
+            "down"
+          ],
+          [
+            "counter",
+            6,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "step": 1
+          },
+          {
+            "flops": [
+              11,
+              10,
+              9,
+              8,
+              7,
+              6
+            ],
+            "q_bits": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "step": -1
+          }
+        ]
+      },
+      "recognition_seconds": 0.18,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.1,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "up": {
+          "recovered": true,
+          "flip_flops": 6
+        },
+        "dn": {
+          "recovered": true,
+          "flip_flops": 6
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "two_counters",
+      "config": "amap",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 12
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 12,
+        "edges": 10,
+        "tie_checks": 2,
+        "candidates": [
+          {
+            "width": 6,
+            "direction": "up",
+            "flops": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          },
+          {
+            "width": 6,
+            "direction": "down",
+            "flops": [
+              11,
+              10,
+              9,
+              8,
+              7,
+              6
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            6,
+            "down"
+          ],
+          [
+            "counter",
+            6,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "step": 1
+          },
+          {
+            "flops": [
+              11,
+              10,
+              9,
+              8,
+              7,
+              6
+            ],
+            "q_bits": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "step": -1
+          }
+        ]
+      },
+      "recognition_seconds": 0.15,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.1,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "up": {
+          "recovered": true,
+          "flip_flops": 6
+        },
+        "dn": {
+          "recovered": true,
+          "flip_flops": 6
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "rare_jump",
+      "config": "default",
+      "sequential_cells": {
+        "DFF_X1": 5
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 5,
+        "edges": 4,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.02,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "c": {
+          "recovered": true,
+          "flip_flops": 5
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "rare_jump",
+      "config": "amap",
+      "sequential_cells": {
+        "DFF_X1": 5
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 5,
+        "edges": 4,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.02,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "c": {
+          "recovered": true,
+          "flip_flops": 5
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "rare_jump",
+      "config": "default",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 5
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 5,
+        "edges": 4,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "c": {
+          "recovered": true,
+          "flip_flops": 5
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "rare_jump",
+      "config": "amap",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 5
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 5,
+        "edges": 4,
+        "tie_checks": 0,
+        "candidates": [
+          {
+            "width": 5,
+            "direction": "up",
+            "flops": [
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "recognized": "counter"
+          }
+        ],
+        "ambiguous_extensions": 0,
+        "recognized": [
+          [
+            "counter",
+            5,
+            "up"
+          ]
+        ],
+        "registers": [
+          {
+            "flops": [
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "q_bits": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "step": 1
+          }
+        ]
+      },
+      "recognition_seconds": 0.03,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {
+        "c": {
+          "recovered": true,
+          "flip_flops": 5
+        }
+      },
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "neg_updown",
+      "config": "default",
+      "sequential_cells": {
+        "DFF_X1": 6
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 6,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "neg_updown",
+      "config": "amap",
+      "sequential_cells": {
+        "DFF_X1": 6
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 6,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "neg_updown",
+      "config": "default",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 6
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 6,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "neg_updown",
+      "config": "amap",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 6
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 6,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "neg_gray",
+      "config": "default",
+      "sequential_cells": {
+        "DFF_X1": 5
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 5,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "neg_gray",
+      "config": "amap",
+      "sequential_cells": {
+        "DFF_X1": 5
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.04,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 5,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "neg_gray",
+      "config": "default",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 5
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 5,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "neg_gray",
+      "config": "amap",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 5
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 5,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "neg_lfsr_crc",
+      "config": "default",
+      "sequential_cells": {
+        "DFF_X1": 16
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 16,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "neg_lfsr_crc",
+      "config": "amap",
+      "sequential_cells": {
+        "DFF_X1": 16
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 16,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "neg_lfsr_crc",
+      "config": "default",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 16
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 16,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "neg_lfsr_crc",
+      "config": "amap",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 16
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 16,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.09,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "neg_xor_load",
+      "config": "default",
+      "sequential_cells": {
+        "DFF_X1": 6
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 6,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.06,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "neg_xor_load",
+      "config": "amap",
+      "sequential_cells": {
+        "DFF_X1": 6
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 6,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "neg_xor_load",
+      "config": "default",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 6
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 6,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "neg_xor_load",
+      "config": "amap",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 6
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 6,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "neg_accumulator",
+      "config": "default",
+      "sequential_cells": {
+        "DFF_X1": 6
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 6,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "neg_accumulator",
+      "config": "amap",
+      "sequential_cells": {
+        "DFF_X1": 6
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 6,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.05,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.06,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "neg_accumulator",
+      "config": "default",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 6
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 6,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.08,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "neg_accumulator",
+      "config": "amap",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 6
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.08,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 6,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.1,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.09,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "neg_shift_data",
+      "config": "default",
+      "sequential_cells": {
+        "DFF_X1": 12
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 12,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "nangate45",
+      "design": "neg_shift_data",
+      "config": "amap",
+      "sequential_cells": {
+        "DFF_X1": 12
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 12,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.04,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.05,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "neg_shift_data",
+      "config": "default",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 12
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 12,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    },
+    {
+      "library": "sky130hd",
+      "design": "neg_shift_data",
+      "config": "amap",
+      "sequential_cells": {
+        "sky130_fd_sc_hd__dfxtp_1": 12
+      },
+      "unmodeled_cells": {},
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.04,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "counter-v2",
+        "flip_flops": 12,
+        "edges": 0,
+        "tie_checks": 0,
+        "candidates": [],
+        "ambiguous_extensions": 0,
+        "recognized": [],
+        "registers": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.07,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.05,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "rst": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.07,
+          "status": "equivalent"
+        }
+      },
+      "proof": "equivalent",
+      "targets": {},
+      "false_positives": [],
+      "correct": true
+    }
+  ]
+}
