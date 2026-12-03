@@ -15,6 +15,7 @@ Read in this order:
 7. [STRUCTURAL.md](STRUCTURAL.md): a structure-matching baseline (Yosys `extract_fa`) across the two mappings.
 8. [ADDER.md](ADDER.md): an exact word-level adder check, compared with structure matching.
 9. [ACCUMULATOR.md](ACCUMULATOR.md): operand discovery in an accumulator, without port information.
+10. [MULTI.md](MULTI.md): finding counters and accumulators inside mixed designs.
 
 ## Files
 
@@ -33,6 +34,8 @@ Read in this order:
 | `structural_baseline.py` | Yosys `extract_fa` baseline on adders and counters |
 | `adder_check.py` | Exact `a + b` check, sampled check and `extract_fa` on the same adders |
 | `recognize_acc.py`, `run_acc.py` | Accumulator recognizer with operand discovery, and its runner |
+| `recognize_multi.py`, `run_multi.py` | Multi-register recognizer for mixed designs, and its runner |
+| `pdr_proof.py` | Unbounded proof with ABC PDR from the all-zero state |
 | `results*/` | Summary JSON files (run outputs are not in Git) |
 
 ---

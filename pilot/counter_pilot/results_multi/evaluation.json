@@ -1,0 +1,6127 @@
+{
+  "pins": {
+    "yosys_sha256": "8341f34b6ed67dcda6fc702241eb9f4a81d93f35efff76603a4ba9f29895f90f",
+    "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "dff_model_sha256": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf"
+  },
+  "hashes": {
+    "recognize_multi.py": "c6ee40404821e8c6e028f4586d7bbd2bf1216d693c47ecdeb64ceb4f71fd6bba",
+    "run_multi.py": "3e67d387f976a4b393ef6fde0ba5bb62c7661d8937d1afc2c7ee20af7638c2ea",
+    "recognize_v3.py": "c4efa4e2fdf26fb86a7463c0ba7bd5f08a356f28c8d8ebd6bd46c1546fd2818c",
+    "checks.py": "852d3512c3b5e9d618ed4b40d47b2f1b62a2ee26c6eeb196556f8cbd5a3c2b0d",
+    "flows.py": "c803a4cdd166ef359be97ed27cfd310b76a5f8cad4b27acc38346e6b550ee067",
+    "reset_proof.py": "bef5b003e4ef95e199d7484113208c220633a118918ece19da9add2861391404",
+    "pdr_proof.py": "8879580a48491231a62db63529121800d7f28f28371244123eb517439730b83b",
+    "models/DFF_X1.v": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf"
+  },
+  "abc_sha256": "b9d1fcc0b5e35cd0ac2925da3196796eb4b568b5d2d59fd12e1fb49ce7e4ec70",
+  "qualification": null,
+  "rows": [
+    {
+      "design": "mix1_c6_a8",
+      "kind": "mix1",
+      "config": "default",
+      "expected": [
+        [
+          "accumulator",
+          8
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.27,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.17,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 6,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 8,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            8
+          ],
+          [
+            "counter",
+            6
+          ]
+        ]
+      },
+      "recognition_seconds": 0.08,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.21,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.14,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.13,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          8
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix1_c6_a8",
+      "kind": "mix1",
+      "config": "amap",
+      "expected": [
+        [
+          "accumulator",
+          8
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.11,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.15,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.13,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 6,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 8,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            8
+          ],
+          [
+            "counter",
+            6
+          ]
+        ]
+      },
+      "recognition_seconds": 0.06,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.11,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.14,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.13,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          8
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix2_c6_a8",
+      "kind": "mix2",
+      "config": "default",
+      "expected": [
+        [
+          "accumulator",
+          8
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.17,
+          "trace_seconds": 0.32,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 1.65,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.11,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 6,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 6,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            6
+          ],
+          [
+            "counter",
+            6
+          ]
+        ]
+      },
+      "recognition_seconds": 0.07,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.15,
+          "trace_seconds": 0.33,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 1.47,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.11,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          6
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "correct": false
+    },
+    {
+      "design": "mix2_c6_a8",
+      "kind": "mix2",
+      "config": "amap",
+      "expected": [
+        [
+          "accumulator",
+          8
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.18,
+          "trace_seconds": 0.33,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 1.53,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.11,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 6,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 6,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            6
+          ],
+          [
+            "counter",
+            6
+          ]
+        ]
+      },
+      "recognition_seconds": 0.06,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.18,
+          "trace_seconds": 0.34,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 1.73,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.12,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          6
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "correct": false
+    },
+    {
+      "design": "mix3_c6_a8",
+      "kind": "mix3",
+      "config": "default",
+      "expected": [
+        [
+          "accumulator",
+          8
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.11,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.14,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.13,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 6,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 8,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 8,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            8
+          ],
+          [
+            "counter",
+            6
+          ]
+        ]
+      },
+      "recognition_seconds": 0.07,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.12,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.14,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.14,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          8
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix3_c6_a8",
+      "kind": "mix3",
+      "config": "amap",
+      "expected": [
+        [
+          "accumulator",
+          8
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.14,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.14,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 6,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 8,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 8,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            8
+          ],
+          [
+            "counter",
+            6
+          ]
+        ]
+      },
+      "recognition_seconds": 0.07,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.12,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.15,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.12,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          8
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix_shared_c6_a8",
+      "kind": "mix_shared",
+      "config": "default",
+      "expected": [
+        [
+          "accumulator",
+          8
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.12,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.15,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.13,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 6,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 8,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            8
+          ],
+          [
+            "counter",
+            6
+          ]
+        ]
+      },
+      "recognition_seconds": 0.06,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.11,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.13,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.1,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          8
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix_shared_c6_a8",
+      "kind": "mix_shared",
+      "config": "amap",
+      "expected": [
+        [
+          "accumulator",
+          8
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.1,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.13,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.11,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 6,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 8,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            8
+          ],
+          [
+            "counter",
+            6
+          ]
+        ]
+      },
+      "recognition_seconds": 0.06,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.12,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.12,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.11,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          8
+        ],
+        [
+          "counter",
+          6
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix_neg_c6_a8",
+      "kind": "mix_neg",
+      "config": "default",
+      "expected": [],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.12,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.13,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.14,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 6,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 0,
+            "exact": [],
+            "reason": "0 role assignments satisfy the counter template exactly"
+          },
+          {
+            "group": 1,
+            "width": 8,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 0,
+            "exact": [],
+            "reason": "0 role assignments satisfy the accumulator template exactly"
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": []
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.18,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.11,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [],
+      "correct": true
+    },
+    {
+      "design": "mix_neg_c6_a8",
+      "kind": "mix_neg",
+      "config": "amap",
+      "expected": [],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.12,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.15,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.1,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 6,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 0,
+            "exact": [],
+            "reason": "0 role assignments satisfy the counter template exactly"
+          },
+          {
+            "group": 1,
+            "width": 8,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 0,
+            "exact": [],
+            "reason": "0 role assignments satisfy the accumulator template exactly"
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.14,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.15,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.11,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [],
+      "correct": true
+    },
+    {
+      "design": "mix_rare_c6_a8",
+      "kind": "mix_rare",
+      "config": "default",
+      "expected": [
+        [
+          "counter",
+          6
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.12,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.1,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 6,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 8,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "fails"
+            ],
+            "reason": "0 role assignments satisfy the accumulator template exactly"
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "counter",
+            6
+          ]
+        ]
+      },
+      "recognition_seconds": 0.07,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.15,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.12,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "counter",
+          6
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix_rare_c6_a8",
+      "kind": "mix_rare",
+      "config": "amap",
+      "expected": [
+        [
+          "counter",
+          6
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.11,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.13,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.12,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 6,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 8,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "fails"
+            ],
+            "reason": "0 role assignments satisfy the accumulator template exactly"
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "counter",
+            6
+          ]
+        ]
+      },
+      "recognition_seconds": 0.08,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.12,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.17,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.1,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "counter",
+          6
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "coupled_c6_a8",
+      "kind": "coupled",
+      "config": "default",
+      "expected": null,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.1,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.15,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.1,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 14,
+            "vector_mode": "random",
+            "reason": "an input bit does not reach a top range of the register"
+          },
+          {
+            "group": 1,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.15,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.15,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.11,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [],
+      "correct": null
+    },
+    {
+      "design": "coupled_c6_a8",
+      "kind": "coupled",
+      "config": "amap",
+      "expected": null,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.12,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.11,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 14,
+            "vector_mode": "random",
+            "reason": "an input bit does not reach a top range of the register"
+          },
+          {
+            "group": 1,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": []
+      },
+      "recognition_seconds": 0.0,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.15,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.1,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [],
+      "correct": null
+    },
+    {
+      "design": "mix1_c12_a16",
+      "kind": "mix1",
+      "config": "default",
+      "expected": [
+        [
+          "accumulator",
+          16
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.12,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.18,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.16,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 12,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 16,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ],
+              [
+                "x",
+                12
+              ],
+              [
+                "x",
+                13
+              ],
+              [
+                "x",
+                14
+              ],
+              [
+                "x",
+                15
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            16
+          ],
+          [
+            "counter",
+            12
+          ]
+        ]
+      },
+      "recognition_seconds": 0.1,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.21,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.15,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          16
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix1_c12_a16",
+      "kind": "mix1",
+      "config": "amap",
+      "expected": [
+        [
+          "accumulator",
+          16
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.16,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.17,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.16,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 12,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 16,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ],
+              [
+                "x",
+                12
+              ],
+              [
+                "x",
+                13
+              ],
+              [
+                "x",
+                14
+              ],
+              [
+                "x",
+                15
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            16
+          ],
+          [
+            "counter",
+            12
+          ]
+        ]
+      },
+      "recognition_seconds": 0.1,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.15,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.17,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.15,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          16
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix2_c12_a16",
+      "kind": "mix2",
+      "config": "default",
+      "expected": [
+        [
+          "accumulator",
+          16
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.19,
+          "trace_seconds": 0.44,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 2.9,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.17,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 12,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 12,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            12
+          ],
+          [
+            "counter",
+            12
+          ]
+        ]
+      },
+      "recognition_seconds": 0.08,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.21,
+          "trace_seconds": 0.42,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 2.17,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.15,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          12
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "correct": false
+    },
+    {
+      "design": "mix2_c12_a16",
+      "kind": "mix2",
+      "config": "amap",
+      "expected": [
+        [
+          "accumulator",
+          16
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.22,
+          "trace_seconds": 0.5,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 2.6,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.15,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 12,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 12,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            12
+          ],
+          [
+            "counter",
+            12
+          ]
+        ]
+      },
+      "recognition_seconds": 0.09,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.22,
+          "trace_seconds": 0.46,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 2.45,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.15,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          12
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "correct": false
+    },
+    {
+      "design": "mix3_c12_a16",
+      "kind": "mix3",
+      "config": "default",
+      "expected": [
+        [
+          "accumulator",
+          16
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.15,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.17,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.16,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 12,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 16,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ],
+              [
+                "x",
+                12
+              ],
+              [
+                "x",
+                13
+              ],
+              [
+                "x",
+                14
+              ],
+              [
+                "x",
+                15
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 8,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            16
+          ],
+          [
+            "counter",
+            12
+          ]
+        ]
+      },
+      "recognition_seconds": 0.09,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.14,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.17,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.16,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          16
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix3_c12_a16",
+      "kind": "mix3",
+      "config": "amap",
+      "expected": [
+        [
+          "accumulator",
+          16
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.19,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.18,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 12,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 16,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ],
+              [
+                "x",
+                12
+              ],
+              [
+                "x",
+                13
+              ],
+              [
+                "x",
+                14
+              ],
+              [
+                "x",
+                15
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 8,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            16
+          ],
+          [
+            "counter",
+            12
+          ]
+        ]
+      },
+      "recognition_seconds": 0.1,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.19,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.16,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          16
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix_shared_c12_a16",
+      "kind": "mix_shared",
+      "config": "default",
+      "expected": [
+        [
+          "accumulator",
+          16
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.13,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.19,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.2,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 12,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 16,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ],
+              [
+                "x",
+                12
+              ],
+              [
+                "x",
+                13
+              ],
+              [
+                "x",
+                14
+              ],
+              [
+                "x",
+                15
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            16
+          ],
+          [
+            "counter",
+            12
+          ]
+        ]
+      },
+      "recognition_seconds": 0.12,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.17,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.17,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.17,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          16
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix_shared_c12_a16",
+      "kind": "mix_shared",
+      "config": "amap",
+      "expected": [
+        [
+          "accumulator",
+          16
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.17,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.18,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.21,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 12,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 16,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ],
+              [
+                "x",
+                12
+              ],
+              [
+                "x",
+                13
+              ],
+              [
+                "x",
+                14
+              ],
+              [
+                "x",
+                15
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            16
+          ],
+          [
+            "counter",
+            12
+          ]
+        ]
+      },
+      "recognition_seconds": 0.11,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.14,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.19,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.2,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          16
+        ],
+        [
+          "counter",
+          12
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix_neg_c12_a16",
+      "kind": "mix_neg",
+      "config": "default",
+      "expected": [],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.15,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.24,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.17,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          },
+          {
+            "group": 1,
+            "width": 12,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 0,
+            "exact": [],
+            "reason": "0 role assignments satisfy the counter template exactly"
+          },
+          {
+            "group": 2,
+            "width": 16,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 0,
+            "exact": [],
+            "reason": "0 role assignments satisfy the accumulator template exactly"
+          }
+        ],
+        "recognized": []
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.23,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.27,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.12,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [],
+      "correct": true
+    },
+    {
+      "design": "mix_neg_c12_a16",
+      "kind": "mix_neg",
+      "config": "amap",
+      "expected": [],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.19,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.21,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.15,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 16,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 0,
+            "exact": [],
+            "reason": "0 role assignments satisfy the accumulator template exactly"
+          },
+          {
+            "group": 1,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          },
+          {
+            "group": 2,
+            "width": 12,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 0,
+            "exact": [],
+            "reason": "0 role assignments satisfy the counter template exactly"
+          }
+        ],
+        "recognized": []
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.23,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.26,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.13,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [],
+      "correct": true
+    },
+    {
+      "design": "mix_rare_c12_a16",
+      "kind": "mix_rare",
+      "config": "default",
+      "expected": [
+        [
+          "counter",
+          12
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.15,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.2,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.18,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 12,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 16,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "fails"
+            ],
+            "reason": "0 role assignments satisfy the accumulator template exactly"
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "counter",
+            12
+          ]
+        ]
+      },
+      "recognition_seconds": 0.12,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.21,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.4,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.19,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "counter",
+          12
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix_rare_c12_a16",
+      "kind": "mix_rare",
+      "config": "amap",
+      "expected": [
+        [
+          "counter",
+          12
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.28,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.52,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.3,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 12,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 16,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "fails"
+            ],
+            "reason": "0 role assignments satisfy the accumulator template exactly"
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "counter",
+            12
+          ]
+        ]
+      },
+      "recognition_seconds": 0.17,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.28,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.24,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.22,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "counter",
+          12
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "coupled_c12_a16",
+      "kind": "coupled",
+      "config": "default",
+      "expected": null,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.17,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.29,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.21,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 28,
+            "vector_mode": "random",
+            "reason": "an input bit does not reach a top range of the register"
+          },
+          {
+            "group": 1,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": []
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.22,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.24,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.12,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [],
+      "correct": null
+    },
+    {
+      "design": "coupled_c12_a16",
+      "kind": "coupled",
+      "config": "amap",
+      "expected": null,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.15,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.25,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.16,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 28,
+            "vector_mode": "random",
+            "reason": "an input bit does not reach a top range of the register"
+          },
+          {
+            "group": 1,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": []
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.27,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.39,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.23,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [],
+      "correct": null
+    },
+    {
+      "design": "mix1_c20_a24",
+      "kind": "mix1",
+      "config": "default",
+      "expected": [
+        [
+          "accumulator",
+          24
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.22,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.31,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.26,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 20,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 24,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ],
+              [
+                "x",
+                12
+              ],
+              [
+                "x",
+                13
+              ],
+              [
+                "x",
+                14
+              ],
+              [
+                "x",
+                15
+              ],
+              [
+                "x",
+                16
+              ],
+              [
+                "x",
+                17
+              ],
+              [
+                "x",
+                18
+              ],
+              [
+                "x",
+                19
+              ],
+              [
+                "x",
+                20
+              ],
+              [
+                "x",
+                21
+              ],
+              [
+                "x",
+                22
+              ],
+              [
+                "x",
+                23
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            24
+          ],
+          [
+            "counter",
+            20
+          ]
+        ]
+      },
+      "recognition_seconds": 0.14,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.18,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.22,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.27,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          24
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix1_c20_a24",
+      "kind": "mix1",
+      "config": "amap",
+      "expected": [
+        [
+          "accumulator",
+          24
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.16,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.25,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.26,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 20,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 24,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ],
+              [
+                "x",
+                12
+              ],
+              [
+                "x",
+                13
+              ],
+              [
+                "x",
+                14
+              ],
+              [
+                "x",
+                15
+              ],
+              [
+                "x",
+                16
+              ],
+              [
+                "x",
+                17
+              ],
+              [
+                "x",
+                18
+              ],
+              [
+                "x",
+                19
+              ],
+              [
+                "x",
+                20
+              ],
+              [
+                "x",
+                21
+              ],
+              [
+                "x",
+                22
+              ],
+              [
+                "x",
+                23
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            24
+          ],
+          [
+            "counter",
+            20
+          ]
+        ]
+      },
+      "recognition_seconds": 0.14,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.16,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.23,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.26,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          24
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix2_c20_a24",
+      "kind": "mix2",
+      "config": "default",
+      "expected": [
+        [
+          "accumulator",
+          24
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.28,
+          "trace_seconds": 0.68,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 4.64,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.24,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 20,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 20,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ],
+              [
+                "x",
+                12
+              ],
+              [
+                "x",
+                13
+              ],
+              [
+                "x",
+                14
+              ],
+              [
+                "x",
+                15
+              ],
+              [
+                "x",
+                16
+              ],
+              [
+                "x",
+                17
+              ],
+              [
+                "x",
+                18
+              ],
+              [
+                "x",
+                19
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            20
+          ],
+          [
+            "counter",
+            20
+          ]
+        ]
+      },
+      "recognition_seconds": 0.12,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.3,
+          "trace_seconds": 0.67,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 4.21,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.24,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          20
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "correct": false
+    },
+    {
+      "design": "mix2_c20_a24",
+      "kind": "mix2",
+      "config": "amap",
+      "expected": [
+        [
+          "accumulator",
+          24
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.31,
+          "trace_seconds": 0.81,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 4.7,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.27,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 20,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 20,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ],
+              [
+                "x",
+                12
+              ],
+              [
+                "x",
+                13
+              ],
+              [
+                "x",
+                14
+              ],
+              [
+                "x",
+                15
+              ],
+              [
+                "x",
+                16
+              ],
+              [
+                "x",
+                17
+              ],
+              [
+                "x",
+                18
+              ],
+              [
+                "x",
+                19
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            20
+          ],
+          [
+            "counter",
+            20
+          ]
+        ]
+      },
+      "recognition_seconds": 0.14,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.32,
+          "trace_seconds": 0.91,
+          "status": "inconclusive",
+          "reason": "no proof and no counterexample in 8 steps"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 5.11,
+          "status": "inconclusive",
+          "reason": "induction did not close"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.27,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          20
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "correct": false
+    },
+    {
+      "design": "mix3_c20_a24",
+      "kind": "mix3",
+      "config": "default",
+      "expected": [
+        [
+          "accumulator",
+          24
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.16,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.22,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.31,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 20,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 24,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ],
+              [
+                "x",
+                12
+              ],
+              [
+                "x",
+                13
+              ],
+              [
+                "x",
+                14
+              ],
+              [
+                "x",
+                15
+              ],
+              [
+                "x",
+                16
+              ],
+              [
+                "x",
+                17
+              ],
+              [
+                "x",
+                18
+              ],
+              [
+                "x",
+                19
+              ],
+              [
+                "x",
+                20
+              ],
+              [
+                "x",
+                21
+              ],
+              [
+                "x",
+                22
+              ],
+              [
+                "x",
+                23
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 8,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            24
+          ],
+          [
+            "counter",
+            20
+          ]
+        ]
+      },
+      "recognition_seconds": 0.14,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.16,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.23,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.28,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          24
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix3_c20_a24",
+      "kind": "mix3",
+      "config": "amap",
+      "expected": [
+        [
+          "accumulator",
+          24
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.18,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.23,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.29,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 20,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 24,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_a",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ],
+              [
+                "x",
+                12
+              ],
+              [
+                "x",
+                13
+              ],
+              [
+                "x",
+                14
+              ],
+              [
+                "x",
+                15
+              ],
+              [
+                "x",
+                16
+              ],
+              [
+                "x",
+                17
+              ],
+              [
+                "x",
+                18
+              ],
+              [
+                "x",
+                19
+              ],
+              [
+                "x",
+                20
+              ],
+              [
+                "x",
+                21
+              ],
+              [
+                "x",
+                22
+              ],
+              [
+                "x",
+                23
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 8,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            24
+          ],
+          [
+            "counter",
+            20
+          ]
+        ]
+      },
+      "recognition_seconds": 0.16,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.17,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.23,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.28,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          24
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix_shared_c20_a24",
+      "kind": "mix_shared",
+      "config": "default",
+      "expected": [
+        [
+          "accumulator",
+          24
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.18,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.21,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.25,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 20,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 24,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ],
+              [
+                "x",
+                12
+              ],
+              [
+                "x",
+                13
+              ],
+              [
+                "x",
+                14
+              ],
+              [
+                "x",
+                15
+              ],
+              [
+                "x",
+                16
+              ],
+              [
+                "x",
+                17
+              ],
+              [
+                "x",
+                18
+              ],
+              [
+                "x",
+                19
+              ],
+              [
+                "x",
+                20
+              ],
+              [
+                "x",
+                21
+              ],
+              [
+                "x",
+                22
+              ],
+              [
+                "x",
+                23
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            24
+          ],
+          [
+            "counter",
+            20
+          ]
+        ]
+      },
+      "recognition_seconds": 0.14,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.16,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.22,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.29,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          24
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix_shared_c20_a24",
+      "kind": "mix_shared",
+      "config": "amap",
+      "expected": [
+        [
+          "accumulator",
+          24
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.16,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.25,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.26,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 20,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 24,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "accumulator",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": [
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                1
+              ],
+              [
+                "x",
+                2
+              ],
+              [
+                "x",
+                3
+              ],
+              [
+                "x",
+                4
+              ],
+              [
+                "x",
+                5
+              ],
+              [
+                "x",
+                6
+              ],
+              [
+                "x",
+                7
+              ],
+              [
+                "x",
+                8
+              ],
+              [
+                "x",
+                9
+              ],
+              [
+                "x",
+                10
+              ],
+              [
+                "x",
+                11
+              ],
+              [
+                "x",
+                12
+              ],
+              [
+                "x",
+                13
+              ],
+              [
+                "x",
+                14
+              ],
+              [
+                "x",
+                15
+              ],
+              [
+                "x",
+                16
+              ],
+              [
+                "x",
+                17
+              ],
+              [
+                "x",
+                18
+              ],
+              [
+                "x",
+                19
+              ],
+              [
+                "x",
+                20
+              ],
+              [
+                "x",
+                21
+              ],
+              [
+                "x",
+                22
+              ],
+              [
+                "x",
+                23
+              ]
+            ]
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "accumulator",
+            24
+          ],
+          [
+            "counter",
+            20
+          ]
+        ]
+      },
+      "recognition_seconds": 0.14,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.19,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.22,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.26,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "accumulator",
+          24
+        ],
+        [
+          "counter",
+          20
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix_neg_c20_a24",
+      "kind": "mix_neg",
+      "config": "default",
+      "expected": [],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.18,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.28,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.13,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 20,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 0,
+            "exact": [],
+            "reason": "0 role assignments satisfy the counter template exactly"
+          },
+          {
+            "group": 1,
+            "width": 24,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 0,
+            "exact": [],
+            "reason": "0 role assignments satisfy the accumulator template exactly"
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": []
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.29,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.34,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.13,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [],
+      "correct": true
+    },
+    {
+      "design": "mix_neg_c20_a24",
+      "kind": "mix_neg",
+      "config": "amap",
+      "expected": [],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.18,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.26,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.13,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 20,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 0,
+            "exact": [],
+            "reason": "0 role assignments satisfy the counter template exactly"
+          },
+          {
+            "group": 1,
+            "width": 24,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 0,
+            "exact": [],
+            "reason": "0 role assignments satisfy the accumulator template exactly"
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": []
+      },
+      "recognition_seconds": 0.02,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.29,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.35,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.13,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [],
+      "correct": true
+    },
+    {
+      "design": "mix_rare_c20_a24",
+      "kind": "mix_rare",
+      "config": "default",
+      "expected": [
+        [
+          "counter",
+          20
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.16,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.23,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.32,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 20,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 24,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "fails"
+            ],
+            "reason": "0 role assignments satisfy the accumulator template exactly"
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "counter",
+            20
+          ]
+        ]
+      },
+      "recognition_seconds": 0.15,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.22,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.29,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.25,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "counter",
+          20
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "mix_rare_c20_a24",
+      "kind": "mix_rare",
+      "config": "amap",
+      "expected": [
+        [
+          "counter",
+          20
+        ]
+      ],
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.18,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.28,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.29,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 20,
+            "vector_mode": "random",
+            "shape": "counter",
+            "screened": 1,
+            "exact": [
+              "holds"
+            ],
+            "recognized": "counter",
+            "reset": [
+              "reset",
+              0
+            ],
+            "enable": [
+              "en_c",
+              0
+            ],
+            "operand": null
+          },
+          {
+            "group": 1,
+            "width": 24,
+            "vector_mode": "random",
+            "shape": "accumulator",
+            "screened": 1,
+            "exact": [
+              "fails"
+            ],
+            "reason": "0 role assignments satisfy the accumulator template exactly"
+          },
+          {
+            "group": 2,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": [
+          [
+            "counter",
+            20
+          ]
+        ]
+      },
+      "recognition_seconds": 0.17,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.26,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.33,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.32,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [
+        [
+          "counter",
+          20
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "design": "coupled_c20_a24",
+      "kind": "coupled",
+      "config": "default",
+      "expected": null,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.2,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.23,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.17,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 44,
+            "vector_mode": "random",
+            "reason": "an input bit does not reach a top range of the register"
+          },
+          {
+            "group": 1,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": []
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.29,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.3,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.19,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [],
+      "correct": null
+    },
+    {
+      "design": "coupled_c20_a24",
+      "kind": "coupled",
+      "config": "amap",
+      "expected": null,
+      "source_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.16,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.26,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.17,
+          "status": "equivalent"
+        }
+      },
+      "recognition": {
+        "rules": "multi-v1",
+        "groups": [
+          {
+            "group": 0,
+            "width": 44,
+            "vector_mode": "random",
+            "reason": "an input bit does not reach a top range of the register"
+          },
+          {
+            "group": 1,
+            "width": 4,
+            "vector_mode": "random",
+            "reason": "bits do not form an LSB-first chain"
+          }
+        ],
+        "recognized": []
+      },
+      "recognition_seconds": 0.01,
+      "lifted_vs_netlist": {
+        "matched_state": {
+          "model": "matched-state, ports only: equivalence points on output ports; equiv_simple + equiv_induct with state related through the outputs it drives. Counterexample search: 8 steps, zero initial state, reset high at step 1.",
+          "proof_seconds": 0.29,
+          "status": "equivalent"
+        },
+        "reset_based": {
+          "protocol": {
+            "reset": 1
+          },
+          "checked_from_step": 2,
+          "seconds": 0.31,
+          "status": "equivalent"
+        },
+        "pdr_zero": {
+          "model": "pdr-zero: all flip-flops start at 0 in both designs; outputs equal at every step for every input sequence (ABC pdr, unbounded). Reset input is free.",
+          "seconds": 0.17,
+          "status": "equivalent"
+        }
+      },
+      "recovered": [],
+      "correct": null
+    }
+  ]
+}
