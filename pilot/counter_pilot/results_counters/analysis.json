@@ -1,5 +1,5 @@
 {
-  "note": "Post-hoc diagnosis using source register names; not source-free recovery. Frozen scores are in evaluation.json and are unchanged; partial coverage is reported beside them.",
+  "note": "Post-hoc diagnosis using source register names; not source-free recovery. Frozen scores are in evaluation.json and are unchanged; partial coverage is reported beside them. Accepted recovery = exact recovery with the lifted module proven equivalent. Rows whose source-vs-netlist check is inconclusive are not formally validated ground truth. eth_rxcounters was exposed during development.",
   "frozen_summary": {
     "rows": 48,
     "correct_rows": 36,
@@ -14,9 +14,44 @@
     }
   },
   "summary": {
-    "rows": 48,
-    "targets": 56,
-    "exact_recovered": 40,
+    "all_rows": {
+      "rows": 48,
+      "targets": 56,
+      "exact_recovered": 40,
+      "accepted_recovered": 38,
+      "false_positives": 8,
+      "lifted_proofs": {
+        "equivalent": 46,
+        "inconclusive": 2
+      }
+    },
+    "source_proven_rows": {
+      "rows": 40,
+      "targets": 48,
+      "exact_recovered": 36,
+      "accepted_recovered": 36,
+      "false_positives": 8,
+      "lifted_proofs": {
+        "equivalent": 40
+      }
+    },
+    "source_proven_rows_excluding_development_exposed": {
+      "rows": 36,
+      "targets": 36,
+      "exact_recovered": 28,
+      "accepted_recovered": 28,
+      "false_positives": 4,
+      "lifted_proofs": {
+        "equivalent": 36
+      }
+    },
+    "source_not_proven": [
+      "dct_mac (inconclusive)",
+      "uart_rx (inconclusive)"
+    ],
+    "development_exposed": [
+      "eth_rxcounters"
+    ],
     "partial_contiguous_not_exact": 4,
     "bits_covered": "472/508",
     "miss_causes": {
@@ -27,14 +62,55 @@
       "crosses_words": 4,
       "sub_word": 4
     },
-    "proofs": {
-      "equivalent": 46,
-      "inconclusive": 2
+    "per_configuration": {
+      "nangate45/amap": {
+        "lifted_proofs": {
+          "equivalent": 11,
+          "inconclusive": 1
+        },
+        "source_vs_netlist": {
+          "equivalent": 10,
+          "inconclusive": 2
+        },
+        "recognition_seconds": 993,
+        "lifted_proof_seconds": 308
+      },
+      "nangate45/default": {
+        "lifted_proofs": {
+          "equivalent": 12
+        },
+        "source_vs_netlist": {
+          "equivalent": 10,
+          "inconclusive": 2
+        },
+        "recognition_seconds": 727,
+        "lifted_proof_seconds": 10
+      },
+      "sky130hd/amap": {
+        "lifted_proofs": {
+          "equivalent": 12
+        },
+        "source_vs_netlist": {
+          "equivalent": 10,
+          "inconclusive": 2
+        },
+        "recognition_seconds": 1069,
+        "lifted_proof_seconds": 138
+      },
+      "sky130hd/default": {
+        "lifted_proofs": {
+          "equivalent": 11,
+          "inconclusive": 1
+        },
+        "source_vs_netlist": {
+          "equivalent": 10,
+          "inconclusive": 2
+        },
+        "recognition_seconds": 1285,
+        "lifted_proof_seconds": 309
+      }
     },
-    "source_vs_netlist": {
-      "equivalent": 40,
-      "inconclusive": 8
-    },
+    "modules_with_different_recovery_decisions_across_configurations": [],
     "recognition_minutes": 67.9,
     "proof_minutes": 12.7,
     "evaluation_minutes": 122.3

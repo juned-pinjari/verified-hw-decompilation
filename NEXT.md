@@ -47,7 +47,7 @@
   - Seven validated flip-flop models (async reset/set, Sky130 enable cell). No netlist shown to differ from its source.
 - [x] 3 Dec 2026 counter rules v2 ([COUNTERS.md](pilot/counter_pilot/COUNTERS.md)): grouping by carry chain, internal controls, async reset, down/load.
   - **Development 56/56; frozen real-module evaluation 40/56 counters recovered exactly, 8 false positives, 46/48 lifted modules proven, 0 inequivalent.** Prediction (14/14, no false positives) failed.
-  - **Post-hoc diagnosis:** 12 of 16 misses are grouping (random screen misses a rare count condition; one chain over-extended by a coincidental load); 4 are outside the definition (`DlyCrcCnt` load priority). No library or mapping effect.
+  - **Post-hoc diagnosis:** 12 of 16 misses are grouping (random screen misses a rare count condition; one chain over-extended by a coincidental load); 4 are outside the definition (`DlyCrcCnt` load priority). No observed difference in recovery decisions across the 4 tested configurations (proof outcomes and runtime differed). 38/56 accepted (exact + proven lifted module); eth_rxcounters development-exposed.
 - [ ] Next: candidate generation (solver-backed pair screen; reject load-only R2 witnesses), as a new rules version with fresh designs and a new freeze. GF180/IHP only to test a specific cell-structure hypothesis. DANA parked ([feasibility](docs/dana-feasibility-2026-12.md)).
 - [ ] Other options:
   - (c) An LLM-based method under the same checks (needs an API key and has a cost).

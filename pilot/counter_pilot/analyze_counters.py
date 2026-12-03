@@ -147,8 +147,74 @@ def diagnose(row, module, targets):
     return out, fps
 
 
+NOTE = ("Post-hoc diagnosis using source register names; not source-free recovery. Frozen scores are in "
+        "evaluation.json and are unchanged; partial coverage is reported beside them. Accepted recovery = exact "
+        "recovery with the lifted module proven equivalent. Rows whose source-vs-netlist check is inconclusive are "
+        "not formally validated ground truth. eth_rxcounters was exposed during development.")
+
+
+# Modules whose source was read during v2 development (see COUNTERS.md); not independent held-out evidence.
+DEVELOPMENT_EXPOSED = {"eth_rxcounters"}
+
+
+def counts(rows):
+    t = [(r, e) for r in rows for e in r["targets"].values()]
+    return {"rows": len(rows), "targets": len(t),
+            "exact_recovered": sum(e["exact"] for _, e in t),
+            # accepted = exact AND the lifted module proven equivalent (inconclusive is not verified)
+            "accepted_recovered": sum(e["exact"] and r["proof"] == "equivalent" for r, e in t),
+            "false_positives": sum(len(r["false_positives"]) for r in rows),
+            "lifted_proofs": dict(Counter(str(r["proof"]) for r in rows))}
+
+
+def summarize(rows, ev):
+    all_t = [e for r in rows for e in r["targets"].values()]
+    validated = [r for r in rows if r["source_vs_netlist"] == "equivalent"]
+    configs = sorted({(r["library"], r["config"]) for r in rows})
+    decisions = {}
+    for r in rows:
+        key = json.dumps({n: [e["exact"], e["best_overlap_bits"], e["best_extra_bits"]] for n, e in r["targets"].items()}
+                         | {"fp": [(f["width"], f["kind"]) for f in r["false_positives"]]}, sort_keys=True)
+        decisions.setdefault(r["design"], set()).add(key)
+    return {
+        "all_rows": counts(rows),
+        "source_proven_rows": counts(validated),
+        "source_proven_rows_excluding_development_exposed":
+            counts([r for r in validated if r["design"] not in DEVELOPMENT_EXPOSED]),
+        "source_not_proven": sorted({f"{r['design']} ({r['source_vs_netlist']})" for r in rows
+                                     if r["source_vs_netlist"] != "equivalent"}),
+        "development_exposed": sorted(DEVELOPMENT_EXPOSED),
+        "partial_contiguous_not_exact": sum((not e["exact"]) and e["best_overlap_bits"] > 0
+                                            and e["best_is_contiguous_part"] for e in all_t),
+        "bits_covered": f"{sum(e['best_overlap_bits'] for e in all_t)}/{sum(e['width'] for e in all_t)}",
+        "miss_causes": dict(Counter(e["cause"] for e in all_t if not e["exact"])),
+        "false_positive_kinds": dict(Counter(f["kind"] for r in rows for f in r["false_positives"])),
+        "per_configuration": {f"{lib}/{cfg}": {
+            "lifted_proofs": dict(Counter(str(r["proof"]) for r in rows if (r["library"], r["config"]) == (lib, cfg))),
+            "source_vs_netlist": dict(Counter(r["source_vs_netlist"] for r in rows
+                                              if (r["library"], r["config"]) == (lib, cfg))),
+            "recognition_seconds": round(sum(r["recognition_seconds"] for r in rows
+                                             if (r["library"], r["config"]) == (lib, cfg))),
+            "lifted_proof_seconds": round(sum(r["proof_seconds"] for r in rows
+                                              if (r["library"], r["config"]) == (lib, cfg)))}
+            for lib, cfg in configs},
+        "modules_with_different_recovery_decisions_across_configurations":
+            sorted(d for d, k in decisions.items() if len(k) > 1),
+        "recognition_minutes": round(sum(r["recognition_seconds"] for r in rows) / 60, 1),
+        "proof_minutes": round(sum(r["proof_seconds"] for r in rows) / 60, 1),
+        "evaluation_minutes": ev["minutes"]}
+
+
 def main():
     ev = json.loads((OUT / "evaluation.json").read_text())
+    if "--resummarize" in sys.argv:       # reuse the saved per-row diagnosis, recompute the summary only
+        old = json.loads((OUT / "analysis.json").read_text())
+        rows = old["rows"]
+        summary = summarize(rows, ev)
+        old.update(summary=summary, note=NOTE)
+        (OUT / "analysis.json").write_text(json.dumps(old, indent=2) + "\n")
+        print(json.dumps(summary, indent=2))
+        return
     rows = []
     for row in ev["rows"]:
         tag = f"{row['library']}_{row['design']}_{row['config']}"
@@ -168,23 +234,8 @@ def main():
         print(f"{tag:40} proof={row['proof']} " + " ".join(
             f"{n}:{'ok' if e['exact'] else e.get('cause')}({e['best_overlap_bits']}/{e['width']})"
             for n, e in tg.items()) + (f" fp={[f['kind'] for f in fps]}" if fps else ""), flush=True)
-    all_t = [e for r in rows for e in r["targets"].values()]
-    summary = {
-        "rows": len(rows), "targets": len(all_t),
-        "exact_recovered": sum(e["exact"] for e in all_t),
-        "partial_contiguous_not_exact": sum((not e["exact"]) and e["best_overlap_bits"] > 0
-                                            and e["best_is_contiguous_part"] for e in all_t),
-        "bits_covered": f"{sum(e['best_overlap_bits'] for e in all_t)}/{sum(e['width'] for e in all_t)}",
-        "miss_causes": dict(Counter(e["cause"] for e in all_t if not e["exact"])),
-        "false_positive_kinds": dict(Counter(f["kind"] for r in rows for f in r["false_positives"])),
-        "proofs": dict(Counter(str(r["proof"]) for r in rows)),
-        "source_vs_netlist": dict(Counter(r["source_vs_netlist"] for r in rows)),
-        "recognition_minutes": round(sum(r["recognition_seconds"] for r in rows) / 60, 1),
-        "proof_minutes": round(sum(r["proof_seconds"] for r in rows) / 60, 1),
-        "evaluation_minutes": ev["minutes"]}
-    note = ("Post-hoc diagnosis using source register names; not source-free recovery. "
-            "Frozen scores are in evaluation.json and are unchanged; partial coverage is reported beside them.")
-    (OUT / "analysis.json").write_text(json.dumps({"note": note, "frozen_summary": ev["summary"],
+    summary = summarize(rows, ev)
+    (OUT / "analysis.json").write_text(json.dumps({"note": NOTE, "frozen_summary": ev["summary"],
                                                    "summary": summary, "rows": rows}, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
 
