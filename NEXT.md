@@ -33,8 +33,13 @@
   - **Sampled check:** wrongly accepted all 6 adders that are wrong on one input only.
   - **Structure counts don't reveal the function:** a subtractor matches as many full adders as the adder, and a broken adder can match more.
 - [x] 2 Dec 2026 operand discovery ([ACCUMULATOR.md](pilot/counter_pilot/ACCUMULATOR.md)). The accumulator recognizer found the operand bits and their order, plus reset and enable, from the netlist alone, ignoring port boundaries. 42/42 correct decisions; identical under both mappings; the exact check alone rejected the rare-state negatives at 12 and 24 bits.
+- [x] 3 Dec 2026 mixed designs, issue #3 ([MULTI.md](pilot/counter_pilot/MULTI.md)):
+  - **Recognizer:** splits flip-flops into registers, picks counter, accumulator or neither for each, and keeps the rest as gates.
+  - **New proof:** PDR, for designs whose outputs hide the registers.
+  - **Frozen score 30/36.** All 6 misses were a wrong expected value: synthesis removed unobservable accumulator bits, and the recognizer matched the netlist. The coupled stress case fails as predicted.
 - [ ] Next options:
-  - (a) Find a known operation inside a larger design with unrelated logic, or choose between several templates (discover *which* operation).
+  - (a) Coupled registers: allow control signals that are internal nets, not only primary inputs.
+  - (a2) Derive expected results from the netlist, not the source, in future runners.
   - (b) A second library (Sky130) to test preprocessing and mapping on new cells.
   - (c) An LLM-based method under the same checks (needs an API key and has a cost).
 - [ ] Decide what the counter pilot means for the robustness question. Recognition here tests next-state functions exhaustively, so gate structure cannot matter at small widths by construction; the informative limits were scale and preprocessing. Options: rules v2 with netlist-cone dependencies (needs fresh held-out widths), a structure-sensitive recognizer for contrast, adding a reset-based proof model, or harder negatives.

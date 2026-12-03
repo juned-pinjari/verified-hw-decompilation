@@ -34,6 +34,8 @@ An exact word-level check ([ADDER.md](pilot/counter_pilot/ADDER.md)) then showed
 
 Operand discovery ([ACCUMULATOR.md](pilot/counter_pilot/ACCUMULATOR.md)): given only a netlist, with port boundaries ignored, the accumulator recognizer found which input bits form the operand and in which order, plus reset and enable. It made 42 of 42 correct decisions under both mappings.
 
+Mixed designs ([MULTI.md](pilot/counter_pilot/MULTI.md)): in netlists that combine a counter, an accumulator and unrelated logic, the tool split the flip-flops into registers, identified each one and kept the rest as gates. Frozen score: 30 of 36. All 6 misses came from a wrong expected value: synthesis had removed register bits that never reach an output. Designs whose outputs hide the registers needed a stronger proof (ABC PDR). When one register controls another, recovery fails, as predicted.
+
 Details: [pilot/counter_pilot/README.md](pilot/counter_pilot/README.md).
 
 ## What we do not claim
