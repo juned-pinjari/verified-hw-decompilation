@@ -1,0 +1,111 @@
+{
+  "same_text": {
+    "nangate45_rare_prescaled_pre": true,
+    "nangate45_rare_prescaled_slow": true,
+    "nangate45_rare_compare_timer": true,
+    "nangate45_rare_compare_events": true,
+    "nangate45_wide_cascade_low": true,
+    "nangate45_wide_cascade_big": true,
+    "nangate45_wide_load_down_c": true,
+    "nangate45_adjacent_flag_cnt": true,
+    "nangate45_neg_xor_load_c": true,
+    "nangate45_neg_shift_data_dr": true,
+    "sky130hd_rare_prescaled_pre": true,
+    "sky130hd_rare_prescaled_slow": true,
+    "sky130hd_rare_compare_timer": true,
+    "sky130hd_rare_compare_events": true,
+    "sky130hd_wide_cascade_low": true,
+    "sky130hd_wide_cascade_big": true,
+    "sky130hd_wide_load_down_c": true,
+    "sky130hd_adjacent_flag_cnt": true,
+    "sky130hd_neg_xor_load_c": true,
+    "sky130hd_neg_shift_data_dr": true
+  },
+  "same_verdicts": {
+    "nangate45_neg_xor_load_c": {
+      "expected": [
+        "fails",
+        "skipped"
+      ],
+      "got": [
+        "fails",
+        "skipped"
+      ],
+      "passed": true
+    },
+    "nangate45_neg_shift_data_dr": {
+      "expected": [
+        "holds",
+        "fails"
+      ],
+      "got": [
+        "holds",
+        "fails"
+      ],
+      "passed": true
+    },
+    "nangate45_rare_prescaled_slow": {
+      "expected": [
+        "holds",
+        "holds"
+      ],
+      "got": [
+        "holds",
+        "holds"
+      ],
+      "passed": true
+    },
+    "sky130hd_neg_xor_load_c": {
+      "expected": [
+        "fails",
+        "skipped"
+      ],
+      "got": [
+        "fails",
+        "skipped"
+      ],
+      "passed": true
+    },
+    "sky130hd_neg_shift_data_dr": {
+      "expected": [
+        "holds",
+        "fails"
+      ],
+      "got": [
+        "holds",
+        "fails"
+      ],
+      "passed": true
+    },
+    "sky130hd_rare_prescaled_slow": {
+      "expected": [
+        "holds",
+        "holds"
+      ],
+      "got": [
+        "holds",
+        "holds"
+      ],
+      "passed": true
+    }
+  },
+  "unknown_kept": {
+    "result": "unknown",
+    "logged": {
+      "purpose": "qualification (timeout)",
+      "check": "r2",
+      "flops": [
+        20,
+        19,
+        18,
+        17,
+        16
+      ],
+      "direction": "up",
+      "result": "unknown",
+      "seconds": 0.0
+    },
+    "passed": true
+  },
+  "passed": true
+}

@@ -19,6 +19,7 @@ Read in this order:
 11. [LIBRARIES.md](LIBRARIES.md): the same test on a second library, Sky130 HD.
 12. [REAL.md](REAL.md): coverage survey on 12 real open-source modules.
 13. [COUNTERS.md](COUNTERS.md): counter rules v2, frozen evaluation on the same 12 modules, with post-hoc diagnosis.
+14. [COUNTERS_V3.md](COUNTERS_V3.md): counter rules v3 (candidate generation only), development results; not yet frozen.
 
 ## Files
 
@@ -44,6 +45,7 @@ Read in this order:
 | `cell_models.py`, `validate_cell_models.py`, `models/` | All seven flip-flop models and their checks |
 | `run_real.py` | Coverage survey on real modules |
 | `recognize_counters.py`, `counter_designs.py`, `run_counters.py` | Counter rules v2, its development designs and runner (frozen in `FREEZE_COUNTERS.json`) |
+| `recognize_counters_v3.py`, `counter_designs_v3.py`, `counter_fresh_v3.py`, `run_counters_v3.py`, `qualify_v3.py` | Counter rules v3: recognizer, development designs, fresh-case manifest (unrun), runner, qualification |
 | `analyze_counters.py` | Post-hoc diagnosis of the v2 evaluation (uses register names; not recovery) |
 | `results*/` | Summary JSON files (run outputs are not in Git) |
 
