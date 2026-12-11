@@ -19,7 +19,7 @@ Read in this order:
 11. [LIBRARIES.md](LIBRARIES.md): the same test on a second library, Sky130 HD.
 12. [REAL.md](REAL.md): coverage survey on 12 real open-source modules.
 13. [COUNTERS.md](COUNTERS.md): counter rules v2, frozen evaluation on the same 12 modules, with post-hoc diagnosis.
-14. [COUNTERS_V3.md](COUNTERS_V3.md): counter rules v3 (candidate generation only), development results; not yet frozen.
+14. [COUNTERS_V3.md](COUNTERS_V3.md): counter rules v3 (candidate generation only), development and one frozen evaluation on fresh cases.
 
 ## Files
 

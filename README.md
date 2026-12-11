@@ -42,6 +42,8 @@ Real designs ([REAL.md](pilot/counter_pilot/REAL.md)): on 12 real open-source mo
 
 Counter rules v2 ([COUNTERS.md](pilot/counter_pilot/COUNTERS.md)): a recognizer that groups flip-flops by carry chain and allows internal controls, async reset, down counting and loads. On the same 12 modules it recovered 40 of 56 labelled counters exactly (10 of 14 per setting), with 8 false positives, below the recorded prediction. Every lifted module was proven equivalent or inconclusive (46/2), none inequivalent. 38 of the 40 exact recoveries have a proven lifted module (accepted recovery); 8 rows (uart_rx, dct_mac) lack a proven source-to-netlist baseline, and eth_rxcounters was exposed during development. Most misses came from how candidate registers are found. No difference in recovery decisions was observed across the two libraries and two mappings tested, though proof outcomes and runtime differed.
 
+Counter rules v3 ([COUNTERS_V3.md](pilot/counter_pilot/COUNTERS_V3.md)) changed only how candidate registers are found (solver queries instead of random sampling). On fresh cases, 4 unseen real modules and 6 new designs, it recovered 48 of 68 counters exactly, all with proven lifted modules and no unresolved solver queries. Every miss came from deciding where one counter ends and the next begins, not from rare count conditions.
+
 Details: [pilot/counter_pilot/README.md](pilot/counter_pilot/README.md).
 
 ## What we do not claim

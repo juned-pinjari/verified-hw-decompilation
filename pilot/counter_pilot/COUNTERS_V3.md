@@ -1,6 +1,6 @@
 # Counter rules v3: candidate generation (development, 4 December 2026)
 
-Status: **development finished, not yet frozen, fresh cases not run.** v2's frozen results ([COUNTERS.md](COUNTERS.md)) are unchanged.
+Status: **frozen 11 December 2026 (`FREEZE_COUNTERS_V3.json`), fresh evaluation run once** (results at the end). v2's frozen results ([COUNTERS.md](COUNTERS.md)) are unchanged.
 
 ## What changed from v2
 
@@ -46,6 +46,44 @@ The first three cases are an extra bit that changes only at the counter's wrap o
 
 Most designs need tens to hundreds of queries. The expensive cases are wide or tightly coupled: `wide_cascade` 3,900–5,100 queries (85–210 s) per row, `uart_rx` about 6,400 queries (340–420 s), `wide_load_down` about 3,700.
 
+## Fresh evaluation (frozen, run once, 11 December 2026)
+
+Cases (`counter_fresh_v3.py`, written and hashed before the first run): 4 ORFS modules not used before (`eth_fifo`, `eth_transmitcontrol`, `jpeg_rle1`, `eth_miim`) and 6 new generated designs; 2 libraries x 2 mappings = 40 rows. `eth_miim` also contains `eth_clockgen`'s `Counter`, seen in v2; it is reported as exposed, apart from the fresh targets.
+
+Recorded prediction: every fresh target inside the definition recovered on all four configurations; `eth_fifo` `cnt` (up/down), `eth_transmitcontrol` `ByteCnt` (step 2) and the LFSR not recovered; an adjacent bit might extend a counter; no unknown solver results; no inequivalent proof.
+
+| Measure | All 40 rows | 36 rows with source ≡ netlist proven (without `eth_fifo`) |
+|---|---|---|
+| Fresh targets, exact recovery | **48 / 68** | 40 / 60 |
+| Fresh targets, accepted (exact + lifted proof equivalent) | **48 / 68** | 40 / 60 |
+| Exposed target (`clkgen.Counter`) | 4 / 4 | 4 / 4 |
+| False positives | 12 | 12 |
+| Out-of-definition registers recovered as whole words | 0 | 0 |
+| Lifted module vs netlist | 40 equivalent | 36 equivalent |
+| Solver | 17,145 queries, **0 unknown**, 0 unresolved | |
+
+Fresh real modules: 20 / 24 fresh targets (both `eth_fifo` pointers, `eth_transmitcontrol` `DlyCrcCnt`, `jpeg_rle1` `sample_cnt`, `eth_miim` `BitCounter`; missed: `jpeg_rle1` `zero_cnt`). Fresh generated designs: 28 / 44. Recovery decisions were the same on all four configurations for every case; query counts and time differed (for example `fresh_timer_async` 565 to 1,755 queries, 13 to 61 s). Total run time 11 minutes.
+
+**The prediction failed** on recovery (48 of 68, not all) and on false positives. It held on proofs, on unknowns, and on not recovering the out-of-definition registers as whole words.
+
+### Why fresh targets were missed (post-hoc, using register names)
+
+| Case | Rows | What v3 returned | Cause |
+|---|---|---|---|
+| `fresh_baud` `s` (3 bits) and `b` (4 bits) | 4 | one 7-bit counter `{b, s}` | Cascade: `b` steps exactly when `s` carries. Same as development's `wide_cascade` |
+| `fresh_timer_async` `pre` (3) and `t` (28) | 4 | one 31-bit counter `{t, pre}` | Cascade, same pattern |
+| `jpeg_rle1` `zero_cnt` (4 bits) | 4 | nothing | The chain grows into `den`, which is set exactly when `zero_cnt` is all ones (an adjacent bit). `den` has an async reset and `zero_cnt` has none, so the shared-reset rule (inherited from v2) rejects the whole chain instead of dropping the top bit; every leftover round repeats this |
+
+False positives: 8 are the two cascades above; 4 are `ByteCnt[5:1]` in `eth_transmitcontrol`. `ByteCnt` steps by 1 or 2, so as a whole it is outside the definition, but its upper 5 bits do count by exactly 1 and pass R1/R2: a valid sub-counter of an out-of-definition register.
+
+`fresh_adjacent_toggle` (a status bit toggled at reload) was recovered correctly; the predicted over-extension did not happen there.
+
+### What this shows
+
+- **The v3 change works on held-out cases.** Every fresh miss is a word-boundary problem, none is a rare condition missed by sampling. The rare-step counters (`fresh_watchdog` `trips`, `fresh_pwm` `cycles`, `eth_miim` `BitCounter`, which steps only on the clock-divider enable) were recovered, with no solver unknowns.
+- **Word boundaries are now the main limit**, in three forms seen across development and the fresh cases: cascades merge into one wide counter; an adjacent bit that changes at the wrap extends a counter; and an extension can make the reset rule reject the whole chain. The last is a candidate-generation bug that a trimming rule would fix; the first two need a defined criterion for where a word ends, which behaviour alone may not decide for cascades.
+- 10 fresh cases are a small set; the generated ones were written by me, so they test the categories I thought of.
+
 ## Next
 
-Freeze the code and the fresh manifest (`counter_fresh_v3.py`: 4 unseen ORFS modules and 6 new generated designs, with labels and a recorded prediction), then run the fresh evaluation once. Not done yet, pending review.
+A separate, defined word-boundary experiment: (1) trim instead of reject when the top bits break the shared-reset rule; (2) a stated criterion for extra bits that change only at a wrap or reload; (3) for cascades, decide whether to report both splits as equally valid rather than pick one. Develop on the cases above (now all exposed), and evaluate on new fresh cases.
