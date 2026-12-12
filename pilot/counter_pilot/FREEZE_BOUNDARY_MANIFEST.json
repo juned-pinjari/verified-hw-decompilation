@@ -1,0 +1,36 @@
+{
+  "files": {
+    "boundary_manifest.py": "e9460cd8481e1c5e1f7149eed79a3489ad9712991f09356f72d2ed0bb7cf2856",
+    "BOUNDARY.md": "696c24892b3f21056fa0e75ef5de7f6283d070db39c9857726ffeefa0ffd996e",
+    "boundary_check_manifest.py": "f44965fa12617ebc5d3b2b4a19f2f0ba1391a62ba325562aa3e1c907d9c16a96",
+    "FREEZE_BOUNDARY_DEF.json": "b66295145e10f819d4e5284f7be6776d070dec35cf02825c16ea624637028ae3",
+    "orfs:chameleon/IPs/TIMER32.v": "07115a5c3d580e22c8966de5ace90c8e191330d5efb3ffc1464cd2f09c96f9da",
+    "orfs:chameleon/IPs/spi_master.v": "9b7e1c010991ad26f0b3d7c8ef3e3a4b2d3184acba84dd5ca831f84adab8c7ab",
+    "models/DFF_X1.v": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf",
+    "models/DFFR_X1.v": "c9b3aaa1353e41edd1ddfa1fc14c2eefd4a543014f783bad32acd207fe270226",
+    "models/DFFS_X1.v": "90232d308e78de21d5d2a89b843a6cb150df1f4783408aaa63c554d43b8c473a",
+    "models/sky130_fd_sc_hd__dfxtp_1.v": "339c620a821b99b6968ac109a8fb4ce3a92c396f6cdcaf001bb0d7b2cad816fb",
+    "models/sky130_fd_sc_hd__dfrtp_1.v": "b2ceb96b0f4f418adf112076fa9b0cf859f61cabcc6d61f3ec763cb926ab06fe",
+    "models/sky130_fd_sc_hd__dfstp_2.v": "c98bee357bc4eaa0f24dab5a306f96888454010d453012fb93df5f8e38cf139e",
+    "models/sky130_fd_sc_hd__edfxtp_1.v": "54f0491d598f83b698931478b9e362efeb42753e727b39d5b3fb2638fda8e686"
+  },
+  "orfs_commit": "3a964e13f11a4e435aac01ffa14db0a7d2853720",
+  "yosys": "Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/g++-11 11.5.0) [github.com/The-OpenROAD-Project/yosys at HEAD]",
+  "abc_sha256": "b9d1fcc0b5e35cd0ac2925da3196796eb4b568b5d2d59fd12e1fb49ce7e4ec70",
+  "library_pins": [
+    {
+      "library": "nangate45",
+      "yosys_sha256": "8341f34b6ed67dcda6fc702241eb9f4a81d93f35efff76603a4ba9f29895f90f",
+      "liberty_sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "ff_model_sha256": "b8be318d3c6894c24e780e1c0f30f29c2a31a4a9ab7f6b038e26cc09137751cf"
+    },
+    {
+      "library": "sky130hd",
+      "yosys_sha256": "8341f34b6ed67dcda6fc702241eb9f4a81d93f35efff76603a4ba9f29895f90f",
+      "liberty_sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+      "ff_model_sha256": "339c620a821b99b6968ac109a8fb4ce3a92c396f6cdcaf001bb0d7b2cad816fb"
+    }
+  ],
+  "prediction": "Qualification: bnd_cascade both forms proven at the source boundary; bnd_kick merged by frozen v3 on all four configurations, split-only with a reset trace of at most 2 cycles. Held-out generated: bnd_wide, bnd_down_cascade and bnd_toggle_flag both forms at every boundary; bnd_sticky split-only with a reset trace of at most 40 cycles (whether v3 merges it is not predicted); bnd_indep split-only, not merged by v3. Real modules: clkdiv, TMR, clk_count and shift_count each pass class C; the listed chains are split-only with reset traces within the bound. Frozen v3 is predicted NOT to merge any of these real chains, so on real modules the expected outcome is 'both forms' at internal boundaries of genuine counters and 'split-only' (TIMER32) or 'neither' (spi_master) for listed chains, not a rejected v3 merge. Internal cuts of ordinary counters are not carry cascades, and neither real module contains a natural-wrap cascade (none was found in the other untouched chameleon IPs either), so the final criterion's real-module part is PREDICTED TO FAIL; if it fails it is reported as a failure, not redefined. No unresolved queries; verdicts identical on all four configurations.",
+  "frozen_at": "2026-12-12T22:49:45+0530"
+}

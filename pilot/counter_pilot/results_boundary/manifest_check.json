@@ -1,0 +1,350 @@
+{
+  "qualify": [
+    {
+      "design": "bnd_cascade",
+      "library": "nangate45",
+      "config": "default",
+      "v3_words": [
+        {
+          "step": 1,
+          "bits": [
+            "lo_o[0]",
+            "lo_o[1]",
+            "lo_o[2]",
+            "lo_o[3]",
+            "hi_o[0]",
+            "hi_o[1]",
+            "hi_o[2]",
+            "hi_o[3]",
+            "hi_o[4]",
+            "hi_o[5]"
+          ]
+        }
+      ],
+      "source_proof": "equivalent",
+      "lift_proof": "equivalent"
+    },
+    {
+      "design": "bnd_cascade",
+      "library": "nangate45",
+      "config": "amap",
+      "v3_words": [
+        {
+          "step": 1,
+          "bits": [
+            "lo_o[0]",
+            "lo_o[1]",
+            "lo_o[2]",
+            "lo_o[3]",
+            "hi_o[0]",
+            "hi_o[1]",
+            "hi_o[2]",
+            "hi_o[3]",
+            "hi_o[4]",
+            "hi_o[5]"
+          ]
+        }
+      ],
+      "source_proof": "equivalent",
+      "lift_proof": "equivalent"
+    },
+    {
+      "design": "bnd_cascade",
+      "library": "sky130hd",
+      "config": "default",
+      "v3_words": [
+        {
+          "step": 1,
+          "bits": [
+            "lo_o[0]",
+            "lo_o[1]",
+            "lo_o[2]",
+            "lo_o[3]",
+            "hi_o[0]",
+            "hi_o[1]",
+            "hi_o[2]",
+            "hi_o[3]",
+            "hi_o[4]",
+            "hi_o[5]"
+          ]
+        }
+      ],
+      "source_proof": "equivalent",
+      "lift_proof": "equivalent"
+    },
+    {
+      "design": "bnd_cascade",
+      "library": "sky130hd",
+      "config": "amap",
+      "v3_words": [
+        {
+          "step": 1,
+          "bits": [
+            "lo_o[0]",
+            "lo_o[1]",
+            "lo_o[2]",
+            "lo_o[3]",
+            "hi_o[0]",
+            "hi_o[1]",
+            "hi_o[2]",
+            "hi_o[3]",
+            "hi_o[4]",
+            "hi_o[5]"
+          ]
+        }
+      ],
+      "source_proof": "equivalent",
+      "lift_proof": "equivalent"
+    },
+    {
+      "design": "bnd_kick",
+      "library": "nangate45",
+      "config": "default",
+      "v3_words": [
+        {
+          "step": 1,
+          "bits": [
+            "lo_o[0]",
+            "lo_o[1]",
+            "lo_o[2]",
+            "lo_o[3]",
+            "hi_o[0]",
+            "hi_o[1]",
+            "hi_o[2]",
+            "hi_o[3]"
+          ]
+        }
+      ],
+      "source_proof": "equivalent",
+      "lift_proof": "equivalent"
+    },
+    {
+      "design": "bnd_kick",
+      "library": "nangate45",
+      "config": "amap",
+      "v3_words": [
+        {
+          "step": 1,
+          "bits": [
+            "lo_o[0]",
+            "lo_o[1]",
+            "lo_o[2]",
+            "lo_o[3]",
+            "hi_o[0]",
+            "hi_o[1]",
+            "hi_o[2]",
+            "hi_o[3]"
+          ]
+        }
+      ],
+      "source_proof": "equivalent",
+      "lift_proof": "equivalent"
+    },
+    {
+      "design": "bnd_kick",
+      "library": "sky130hd",
+      "config": "default",
+      "v3_words": [
+        {
+          "step": 1,
+          "bits": [
+            "lo_o[0]",
+            "lo_o[1]",
+            "lo_o[2]",
+            "lo_o[3]",
+            "hi_o[0]",
+            "hi_o[1]",
+            "hi_o[2]",
+            "hi_o[3]"
+          ]
+        }
+      ],
+      "source_proof": "equivalent",
+      "lift_proof": "equivalent"
+    },
+    {
+      "design": "bnd_kick",
+      "library": "sky130hd",
+      "config": "amap",
+      "v3_words": [
+        {
+          "step": 1,
+          "bits": [
+            "lo_o[0]",
+            "lo_o[1]",
+            "lo_o[2]",
+            "lo_o[3]",
+            "hi_o[0]",
+            "hi_o[1]",
+            "hi_o[2]",
+            "hi_o[3]"
+          ]
+        }
+      ],
+      "source_proof": "equivalent",
+      "lift_proof": "equivalent"
+    }
+  ],
+  "real": [
+    {
+      "design": "TIMER32",
+      "registers": {
+        "TMR": 32,
+        "TMROV": 1,
+        "clkdiv": 32
+      },
+      "source_proof": "equivalent",
+      "missing_chain_regs": []
+    },
+    {
+      "design": "spi_master",
+      "registers": {
+        "busy": 1,
+        "clk_count": 8,
+        "csb": 1,
+        "datao": 16,
+        "din": 1,
+        "done": 1,
+        "sclk": 1,
+        "shift_count": 6,
+        "sri[0]._067_.A": 1,
+        "sri[0]._068_.A": 1,
+        "sri[0]._069_.A": 1,
+        "sri[0]._070_.A": 1,
+        "sri[0]._071_.A": 1,
+        "sri[0]._072_.A": 1,
+        "sri[0]._073_.A": 1,
+        "sri[0]._074_.A": 1,
+        "sri[0]._075_.A": 1,
+        "sri[0]._076_.A": 1,
+        "sri[0]._077_.A": 1,
+        "sri[0]._078_.A": 1,
+        "sri[0]._079_.A": 1,
+        "sri[0]._080_.A": 1,
+        "sri[0]._083_.A": 1,
+        "sri[0]._084_.B": 1,
+        "sri[0]._085_.B2": 1,
+        "sri[0]._087_.B2": 1,
+        "sri[0]._089_.B2": 1,
+        "sri[0]._091_.B2": 1,
+        "sri[0]._093_.B2": 1,
+        "sri[0]._095_.B2": 1,
+        "sri[0]._097_.B2": 1,
+        "sri[0]._099_.B2": 1,
+        "sri[0]._101_.B2": 1,
+        "sri[0]._103_.B2": 1,
+        "sri[0]._105_.B2": 1,
+        "sri[0]._107_.B2": 1,
+        "sri[0]._109_.B2": 1,
+        "sri[0]._111_.B2": 1,
+        "sri[0]._113_.A1": 1,
+        "sri[0]._116_.IQ": 1,
+        "sri[0]._116_.Q": 1,
+        "sri[0]._117_.IQ": 1,
+        "sri[0]._117_.Q": 1,
+        "sri[0]._118_.IQ": 1,
+        "sri[0]._118_.Q": 1,
+        "sri[0]._119_.IQ": 1,
+        "sri[0]._119_.Q": 1,
+        "sri[0]._120_.IQ": 1,
+        "sri[0]._120_.Q": 1,
+        "sri[0]._121_.IQ": 1,
+        "sri[0]._121_.Q": 1,
+        "sri[0]._122_.IQ": 1,
+        "sri[0]._122_.Q": 1,
+        "sri[0]._123_.IQ": 1,
+        "sri[0]._123_.Q": 1,
+        "sri[0]._124_.IQ": 1,
+        "sri[0]._124_.Q": 1,
+        "sri[0]._125_.IQ": 1,
+        "sri[0]._125_.Q": 1,
+        "sri[0]._126_.IQ": 1,
+        "sri[0]._126_.Q": 1,
+        "sri[0]._127_.IQ": 1,
+        "sri[0]._127_.Q": 1,
+        "sri[0]._128_.IQ": 1,
+        "sri[0]._128_.Q": 1,
+        "sri[0]._129_.IQ": 1,
+        "sri[0]._129_.Q": 1,
+        "sri[0]._130_.IQ": 1,
+        "sri[0]._130_.Q": 1,
+        "sri[0]._131_.IQ": 1,
+        "sri[0]._131_.Q": 1,
+        "sri[0].din": 1,
+        "sri[0].sr_reg": 16,
+        "sro[0]._33_.A": 1,
+        "sro[0]._33_.B": 1,
+        "sro[0]._34_.A": 1,
+        "sro[0]._34_.B": 1,
+        "sro[0]._35_.A": 1,
+        "sro[0]._35_.B": 1,
+        "sro[0]._36_.A": 1,
+        "sro[0]._36_.B": 1,
+        "sro[0]._37_.A": 1,
+        "sro[0]._37_.B": 1,
+        "sro[0]._38_.A": 1,
+        "sro[0]._38_.B": 1,
+        "sro[0]._39_.A": 1,
+        "sro[0]._39_.B": 1,
+        "sro[0]._40_.A": 1,
+        "sro[0]._40_.B": 1,
+        "sro[0]._41_.A": 1,
+        "sro[0]._41_.B": 1,
+        "sro[0]._42_.A": 1,
+        "sro[0]._42_.B": 1,
+        "sro[0]._43_.A": 1,
+        "sro[0]._43_.B": 1,
+        "sro[0]._44_.A": 1,
+        "sro[0]._44_.B": 1,
+        "sro[0]._45_.A": 1,
+        "sro[0]._45_.B": 1,
+        "sro[0]._46_.A": 1,
+        "sro[0]._46_.B": 1,
+        "sro[0]._47_.A": 1,
+        "sro[0]._47_.B": 1,
+        "sro[0]._48_.A": 1,
+        "sro[0]._48_.B": 1,
+        "sro[0]._49_.IQ": 1,
+        "sro[0]._49_.Q": 1,
+        "sro[0]._50_.IQ": 1,
+        "sro[0]._50_.Q": 1,
+        "sro[0]._51_.IQ": 1,
+        "sro[0]._51_.Q": 1,
+        "sro[0]._52_.IQ": 1,
+        "sro[0]._52_.Q": 1,
+        "sro[0]._53_.IQ": 1,
+        "sro[0]._53_.Q": 1,
+        "sro[0]._54_.IQ": 1,
+        "sro[0]._54_.Q": 1,
+        "sro[0]._55_.IQ": 1,
+        "sro[0]._55_.Q": 1,
+        "sro[0]._56_.IQ": 1,
+        "sro[0]._56_.Q": 1,
+        "sro[0]._57_.IQ": 1,
+        "sro[0]._57_.Q": 1,
+        "sro[0]._58_.IQ": 1,
+        "sro[0]._58_.Q": 1,
+        "sro[0]._59_.IQ": 1,
+        "sro[0]._59_.Q": 1,
+        "sro[0]._60_.IQ": 1,
+        "sro[0]._60_.Q": 1,
+        "sro[0]._61_.IQ": 1,
+        "sro[0]._61_.Q": 1,
+        "sro[0]._62_.IQ": 1,
+        "sro[0]._62_.Q": 1,
+        "sro[0]._63_.IQ": 1,
+        "sro[0]._63_.Q": 1,
+        "sro[0]._64_.IQ": 1,
+        "sro[0]._64_.Q": 1,
+        "sro[0]._65_.IQ": 1,
+        "sro[0]._65_.Q": 1,
+        "sro[0].datao": 16,
+        "sro[0].dout_s": 1,
+        "state": 1,
+        "stop_s": 1
+      },
+      "source_proof": "equivalent",
+      "missing_chain_regs": []
+    }
+  ]
+}
