@@ -1,0 +1,13 @@
+1. **Keep the projection claim.** On reset-inactive edges, a merged `+1` increments L modulo its width and increments U exactly when L wraps. Hold and zero-clear project to both slices. The merged carry witness supplies U’s witness, but L needs its own. Replace “always” with “a carry cascade is admissible in both forms when both slices have witnesses.”
+
+2. **Correct the R1/R2 rationale and case verdicts.** R1 requires equal results for all residual loads at fixed context. R2 requires two adjacent counting states under the same context. V3 preserves both, so an adjacent flag is only *sometimes* mergeable.
+
+   - `fresh_timer_async` admits both forms. `fresh_baud` is split-only. At `(b,s)=(9,7)`, a tick clears both, which C permits. **But this case does not refute the merge:** that zero-clear is legal for the whole word too. Record **both forms** for `fresh_baud` as well.
+   - `adjacent_flag` and `uart_tx` fail merged C on ordinary decrements. Their lower slices also decrement and reload, so these are **neither** under C.
+   - `neg_rare_shift` is split-only as drafted. After the first wrap captures `1`, capture `1` again on the next wrap. `{1,fff} → {1,000}` violates merged C. The one-bit slice passes C and has a `0→1` witness.
+   - `jpeg_rle1` is a candidate miss. V3 rejects the mixed-reset `zero_cnt+den` chain before prefix trimming. Score a manifest-listed chain separately from accepted v3 merges.
+
+3. **Keep C for day 5.** Use a fresh cascade and a near-miss with two multi-bit slices. Add a kick that increments U alongside L only at `B=0`. This introduces one residual load per fixed context, preserves R2 with kick disabled, and gives a violation immediately after zero reset. Verify frozen v3 actually merges it. Untouched ORFS feasibility remains unverified. If preregistered designs require widening, allow one manifest-declared constant reload per word, projected to slices, with direction fixed and a carry witness still required. Exclude arbitrary load data.
+
+4. **Freeze evidence semantics.** Label one-bit passes as Boolean transition compatibility. Hold/`+1` already covers every Boolean transition. Define the step as D sampled with the word’s async reset inactive, and check reset polarity and per-bit values separately. Preregister reset pins, polarity, timing, required companion inputs and environment assumptions. Search from protocol-produced states, preserve unreset bits symbolically, and disclose any initial-state dependence in replay. Separate structural rejection, proved absence of a carry witness, arbitrary-state violations and replayed reset traces. Bounded search failure leaves reachability unresolved.
+
