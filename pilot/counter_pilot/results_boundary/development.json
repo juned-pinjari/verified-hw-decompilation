@@ -1,0 +1,1390 @@
+{
+ "rules": "boundary-c1",
+ "max_enum": 20,
+ "disagreements": 0,
+ "cases": [
+  {
+   "case": "nangate45_dev_cascade_2_3_default",
+   "verdicts": [
+    {
+     "bits": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "merge": "yes",
+     "merge_counterexample": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split"
+      ],
+      [
+       2,
+       "merge-and-split"
+      ],
+      [
+       3,
+       "merge-and-split"
+      ],
+      [
+       4,
+       "merge-and-split"
+      ]
+     ]
+    }
+   ],
+   "compared": 9,
+   "agree": 9,
+   "queries": 18,
+   "unknown": 0,
+   "query_seconds": 0.35,
+   "mismatches": []
+  },
+  {
+   "case": "nangate45_dev_cascade_2_3_amap",
+   "verdicts": [
+    {
+     "bits": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "merge": "yes",
+     "merge_counterexample": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split"
+      ],
+      [
+       2,
+       "merge-and-split"
+      ],
+      [
+       3,
+       "merge-and-split"
+      ],
+      [
+       4,
+       "merge-and-split"
+      ]
+     ]
+    }
+   ],
+   "compared": 9,
+   "agree": 9,
+   "queries": 18,
+   "unknown": 0,
+   "query_seconds": 0.35,
+   "mismatches": []
+  },
+  {
+   "case": "sky130hd_dev_cascade_2_3_default",
+   "verdicts": [
+    {
+     "bits": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "merge": "yes",
+     "merge_counterexample": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split"
+      ],
+      [
+       2,
+       "merge-and-split"
+      ],
+      [
+       3,
+       "merge-and-split"
+      ],
+      [
+       4,
+       "merge-and-split"
+      ]
+     ]
+    }
+   ],
+   "compared": 9,
+   "agree": 9,
+   "queries": 18,
+   "unknown": 0,
+   "query_seconds": 0.36,
+   "mismatches": []
+  },
+  {
+   "case": "sky130hd_dev_cascade_2_3_amap",
+   "verdicts": [
+    {
+     "bits": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "merge": "yes",
+     "merge_counterexample": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split"
+      ],
+      [
+       2,
+       "merge-and-split"
+      ],
+      [
+       3,
+       "merge-and-split"
+      ],
+      [
+       4,
+       "merge-and-split"
+      ]
+     ]
+    }
+   ],
+   "compared": 9,
+   "agree": 9,
+   "queries": 18,
+   "unknown": 0,
+   "query_seconds": 0.36,
+   "mismatches": []
+  },
+  {
+   "case": "nangate45_dev_kick_3_3_default",
+   "verdicts": [
+    {
+     "bits": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "merge": "no",
+     "merge_counterexample": {
+      "inputs": {
+       "rst[0]": 0,
+       "en[0]": 1,
+       "k[0]": 1
+      },
+      "state": {},
+      "q": 42,
+      "n": 51
+     },
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "split-only"
+      ],
+      [
+       4,
+       "neither"
+      ],
+      [
+       5,
+       "neither"
+      ]
+     ]
+    }
+   ],
+   "compared": 11,
+   "agree": 11,
+   "queries": 17,
+   "unknown": 0,
+   "query_seconds": 0.34,
+   "mismatches": []
+  },
+  {
+   "case": "nangate45_dev_kick_3_3_amap",
+   "verdicts": [
+    {
+     "bits": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "merge": "no",
+     "merge_counterexample": {
+      "inputs": {
+       "rst[0]": 0,
+       "en[0]": 1,
+       "k[0]": 1
+      },
+      "state": {},
+      "q": 2,
+      "n": 11
+     },
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "split-only"
+      ],
+      [
+       4,
+       "neither"
+      ],
+      [
+       5,
+       "neither"
+      ]
+     ]
+    }
+   ],
+   "compared": 11,
+   "agree": 11,
+   "queries": 17,
+   "unknown": 0,
+   "query_seconds": 0.35,
+   "mismatches": []
+  },
+  {
+   "case": "sky130hd_dev_kick_3_3_default",
+   "verdicts": [
+    {
+     "bits": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "merge": "no",
+     "merge_counterexample": {
+      "inputs": {
+       "rst[0]": 0,
+       "en[0]": 1,
+       "k[0]": 1
+      },
+      "state": {},
+      "q": 2,
+      "n": 11
+     },
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "split-only"
+      ],
+      [
+       4,
+       "neither"
+      ],
+      [
+       5,
+       "neither"
+      ]
+     ]
+    }
+   ],
+   "compared": 11,
+   "agree": 11,
+   "queries": 17,
+   "unknown": 0,
+   "query_seconds": 0.34,
+   "mismatches": []
+  },
+  {
+   "case": "sky130hd_dev_kick_3_3_amap",
+   "verdicts": [
+    {
+     "bits": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "merge": "no",
+     "merge_counterexample": {
+      "inputs": {
+       "rst[0]": 0,
+       "en[0]": 1,
+       "k[0]": 1
+      },
+      "state": {},
+      "q": 10,
+      "n": 19
+     },
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "split-only"
+      ],
+      [
+       4,
+       "neither"
+      ],
+      [
+       5,
+       "neither"
+      ]
+     ]
+    }
+   ],
+   "compared": 11,
+   "agree": 11,
+   "queries": 17,
+   "unknown": 0,
+   "query_seconds": 0.34,
+   "mismatches": []
+  },
+  {
+   "case": "nangate45_dev_down_reload_default",
+   "verdicts": [
+    {
+     "bits": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "merge": "no",
+     "merge_counterexample": {
+      "inputs": {
+       "rst[0]": 0,
+       "en[0]": 1
+      },
+      "state": {},
+      "q": 8,
+      "n": 5
+     },
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "neither"
+      ],
+      [
+       4,
+       "neither"
+      ]
+     ]
+    }
+   ],
+   "compared": 9,
+   "agree": 9,
+   "queries": 13,
+   "unknown": 0,
+   "query_seconds": 0.26,
+   "mismatches": []
+  },
+  {
+   "case": "nangate45_dev_down_reload_amap",
+   "verdicts": [
+    {
+     "bits": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "merge": "no",
+     "merge_counterexample": {
+      "inputs": {
+       "rst[0]": 0,
+       "en[0]": 1
+      },
+      "state": {},
+      "q": 0,
+      "n": 29
+     },
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "neither"
+      ],
+      [
+       4,
+       "neither"
+      ]
+     ]
+    }
+   ],
+   "compared": 9,
+   "agree": 9,
+   "queries": 13,
+   "unknown": 0,
+   "query_seconds": 0.27,
+   "mismatches": []
+  },
+  {
+   "case": "sky130hd_dev_down_reload_default",
+   "verdicts": [
+    {
+     "bits": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "merge": "no",
+     "merge_counterexample": {
+      "inputs": {
+       "rst[0]": 0,
+       "en[0]": 1
+      },
+      "state": {},
+      "q": 8,
+      "n": 5
+     },
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "neither"
+      ],
+      [
+       4,
+       "neither"
+      ]
+     ]
+    }
+   ],
+   "compared": 9,
+   "agree": 9,
+   "queries": 13,
+   "unknown": 0,
+   "query_seconds": 0.26,
+   "mismatches": []
+  },
+  {
+   "case": "sky130hd_dev_down_reload_amap",
+   "verdicts": [
+    {
+     "bits": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "merge": "no",
+     "merge_counterexample": {
+      "inputs": {
+       "rst[0]": 0,
+       "en[0]": 1
+      },
+      "state": {},
+      "q": 16,
+      "n": 13
+     },
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "neither"
+      ],
+      [
+       4,
+       "neither"
+      ]
+     ]
+    }
+   ],
+   "compared": 9,
+   "agree": 9,
+   "queries": 13,
+   "unknown": 0,
+   "query_seconds": 0.26,
+   "mismatches": []
+  },
+  {
+   "case": "nangate45_dev_clear_flag_default",
+   "verdicts": [
+    {
+     "bits": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "merge": "no",
+     "merge_counterexample": {
+      "inputs": {
+       "rst[0]": 0,
+       "en[0]": 0,
+       "ack[0]": 1
+      },
+      "state": {},
+      "q": 9,
+      "n": 1
+     },
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "split-only"
+      ]
+     ]
+    }
+   ],
+   "compared": 7,
+   "agree": 7,
+   "queries": 11,
+   "unknown": 0,
+   "query_seconds": 0.17,
+   "mismatches": []
+  },
+  {
+   "case": "nangate45_dev_clear_flag_amap",
+   "verdicts": [
+    {
+     "bits": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "merge": "no",
+     "merge_counterexample": {
+      "inputs": {
+       "rst[0]": 0,
+       "en[0]": 0,
+       "ack[0]": 1
+      },
+      "state": {},
+      "q": 10,
+      "n": 2
+     },
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "split-only"
+      ]
+     ]
+    }
+   ],
+   "compared": 7,
+   "agree": 7,
+   "queries": 11,
+   "unknown": 0,
+   "query_seconds": 0.17,
+   "mismatches": []
+  },
+  {
+   "case": "sky130hd_dev_clear_flag_default",
+   "verdicts": [
+    {
+     "bits": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "merge": "no",
+     "merge_counterexample": {
+      "inputs": {
+       "rst[0]": 0,
+       "en[0]": 0,
+       "ack[0]": 1
+      },
+      "state": {},
+      "q": 10,
+      "n": 2
+     },
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "split-only"
+      ]
+     ]
+    }
+   ],
+   "compared": 7,
+   "agree": 7,
+   "queries": 11,
+   "unknown": 0,
+   "query_seconds": 0.22,
+   "mismatches": []
+  },
+  {
+   "case": "sky130hd_dev_clear_flag_amap",
+   "verdicts": [
+    {
+     "bits": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "merge": "no",
+     "merge_counterexample": {
+      "inputs": {
+       "rst[0]": 0,
+       "en[0]": 1,
+       "ack[0]": 1
+      },
+      "state": {},
+      "q": 8,
+      "n": 1
+     },
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "split-only"
+      ]
+     ]
+    }
+   ],
+   "compared": 7,
+   "agree": 7,
+   "queries": 11,
+   "unknown": 0,
+   "query_seconds": 0.18,
+   "mismatches": []
+  },
+  {
+   "case": "nangate45_dev_stuck_top_default",
+   "verdicts": [
+    {
+     "bits": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "merge": "yes",
+     "merge_counterexample": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split"
+      ],
+      [
+       2,
+       "merge-and-split"
+      ],
+      [
+       3,
+       "merge-and-split"
+      ]
+     ]
+    }
+   ],
+   "compared": 7,
+   "agree": 7,
+   "queries": 14,
+   "unknown": 0,
+   "query_seconds": 0.27,
+   "mismatches": []
+  },
+  {
+   "case": "nangate45_dev_stuck_top_amap",
+   "verdicts": [
+    {
+     "bits": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "merge": "yes",
+     "merge_counterexample": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split"
+      ],
+      [
+       2,
+       "merge-and-split"
+      ],
+      [
+       3,
+       "merge-and-split"
+      ]
+     ]
+    }
+   ],
+   "compared": 7,
+   "agree": 7,
+   "queries": 14,
+   "unknown": 0,
+   "query_seconds": 0.23,
+   "mismatches": []
+  },
+  {
+   "case": "sky130hd_dev_stuck_top_default",
+   "verdicts": [
+    {
+     "bits": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "merge": "yes",
+     "merge_counterexample": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split"
+      ],
+      [
+       2,
+       "merge-and-split"
+      ],
+      [
+       3,
+       "merge-and-split"
+      ]
+     ]
+    }
+   ],
+   "compared": 7,
+   "agree": 7,
+   "queries": 14,
+   "unknown": 0,
+   "query_seconds": 0.27,
+   "mismatches": []
+  },
+  {
+   "case": "sky130hd_dev_stuck_top_amap",
+   "verdicts": [
+    {
+     "bits": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "merge": "yes",
+     "merge_counterexample": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split"
+      ],
+      [
+       2,
+       "merge-and-split"
+      ],
+      [
+       3,
+       "merge-and-split"
+      ]
+     ]
+    }
+   ],
+   "compared": 7,
+   "agree": 7,
+   "queries": 14,
+   "unknown": 0,
+   "query_seconds": 0.28,
+   "mismatches": []
+  },
+  {
+   "case": "nangate45_dev_async_default",
+   "verdicts": [
+    {
+     "bits": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "merge": "no",
+     "merge_counterexample": null,
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "split-only"
+      ],
+      [
+       4,
+       "neither"
+      ],
+      [
+       5,
+       "neither"
+      ]
+     ]
+    }
+   ],
+   "compared": 6,
+   "agree": 6,
+   "queries": 12,
+   "unknown": 0,
+   "query_seconds": 0.23,
+   "mismatches": []
+  },
+  {
+   "case": "nangate45_dev_async_amap",
+   "verdicts": [
+    {
+     "bits": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "merge": "no",
+     "merge_counterexample": null,
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "split-only"
+      ],
+      [
+       4,
+       "neither"
+      ],
+      [
+       5,
+       "neither"
+      ]
+     ]
+    }
+   ],
+   "compared": 6,
+   "agree": 6,
+   "queries": 12,
+   "unknown": 0,
+   "query_seconds": 0.24,
+   "mismatches": []
+  },
+  {
+   "case": "sky130hd_dev_async_default",
+   "verdicts": [
+    {
+     "bits": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "merge": "no",
+     "merge_counterexample": null,
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "split-only"
+      ],
+      [
+       4,
+       "neither"
+      ],
+      [
+       5,
+       "neither"
+      ]
+     ]
+    }
+   ],
+   "compared": 6,
+   "agree": 6,
+   "queries": 12,
+   "unknown": 0,
+   "query_seconds": 0.24,
+   "mismatches": []
+  },
+  {
+   "case": "sky130hd_dev_async_amap",
+   "verdicts": [
+    {
+     "bits": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "merge": "no",
+     "merge_counterexample": null,
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "split-only"
+      ],
+      [
+       4,
+       "neither"
+      ],
+      [
+       5,
+       "neither"
+      ]
+     ]
+    }
+   ],
+   "compared": 6,
+   "agree": 6,
+   "queries": 12,
+   "unknown": 0,
+   "query_seconds": 0.24,
+   "mismatches": []
+  },
+  {
+   "case": "nangate45_neg_rare_shift_default",
+   "verdicts": [
+    {
+     "bits": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      5
+     ],
+     "merge": "no",
+     "merge_counterexample": {
+      "inputs": {
+       "rst[0]": 0,
+       "s[0]": 1
+      },
+      "state": {
+       "0": 1,
+       "1": 0,
+       "17": 0,
+       "2": 0,
+       "3": 1
+      },
+      "q": 8191,
+      "n": 4096
+     },
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "neither"
+      ],
+      [
+       4,
+       "neither"
+      ],
+      [
+       5,
+       "neither"
+      ],
+      [
+       6,
+       "neither"
+      ],
+      [
+       7,
+       "neither"
+      ],
+      [
+       8,
+       "neither"
+      ],
+      [
+       9,
+       "neither"
+      ],
+      [
+       10,
+       "neither"
+      ],
+      [
+       11,
+       "neither"
+      ],
+      [
+       12,
+       "split-only"
+      ]
+     ]
+    }
+   ],
+   "compared": 25,
+   "agree": 25,
+   "queries": 38,
+   "unknown": 0,
+   "query_seconds": 1.15,
+   "mismatches": []
+  },
+  {
+   "case": "nangate45_adjacent_flag_default",
+   "verdicts": [
+    {
+     "bits": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+     ],
+     "merge": "no",
+     "merge_counterexample": {
+      "inputs": {
+       "rst[0]": 0,
+       "start[0]": 1,
+       "period[8]": 0,
+       "period[9]": 0,
+       "period[10]": 0,
+       "period[11]": 0,
+       "d[0]": 0,
+       "period[0]": 0,
+       "period[1]": 0,
+       "period[2]": 0,
+       "period[3]": 0,
+       "period[4]": 0,
+       "period[5]": 0,
+       "period[6]": 0,
+       "period[7]": 0
+      },
+      "state": {},
+      "q": 0,
+      "n": 32767
+     },
+     "cuts": [
+      [
+       1,
+       "neither"
+      ],
+      [
+       2,
+       "neither"
+      ],
+      [
+       3,
+       "neither"
+      ],
+      [
+       4,
+       "neither"
+      ],
+      [
+       5,
+       "neither"
+      ],
+      [
+       6,
+       "neither"
+      ],
+      [
+       7,
+       "neither"
+      ],
+      [
+       8,
+       "neither"
+      ],
+      [
+       9,
+       "neither"
+      ],
+      [
+       10,
+       "neither"
+      ],
+      [
+       11,
+       "neither"
+      ],
+      [
+       12,
+       "neither"
+      ],
+      [
+       13,
+       "neither"
+      ],
+      [
+       14,
+       "neither"
+      ],
+      [
+       15,
+       "neither"
+      ]
+     ]
+    }
+   ],
+   "compared": 7,
+   "agree": 7,
+   "queries": 35,
+   "unknown": 0,
+   "query_seconds": 1.31,
+   "mismatches": []
+  },
+  {
+   "case": "nangate45_rare_compare_default",
+   "verdicts": [
+    {
+     "bits": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+     ],
+     "merge": "yes",
+     "merge_counterexample": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split"
+      ],
+      [
+       2,
+       "merge-and-split"
+      ],
+      [
+       3,
+       "merge-and-split"
+      ],
+      [
+       4,
+       "merge-and-split"
+      ],
+      [
+       5,
+       "merge-and-split"
+      ],
+      [
+       6,
+       "merge-and-split"
+      ],
+      [
+       7,
+       "merge-and-split"
+      ],
+      [
+       8,
+       "merge-and-split"
+      ],
+      [
+       9,
+       "merge-and-split"
+      ],
+      [
+       10,
+       "merge-and-split"
+      ],
+      [
+       11,
+       "merge-and-split"
+      ]
+     ]
+    },
+    {
+     "bits": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "merge": "yes",
+     "merge_counterexample": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split"
+      ],
+      [
+       2,
+       "merge-and-split"
+      ],
+      [
+       3,
+       "merge-and-split"
+      ],
+      [
+       4,
+       "merge-and-split"
+      ],
+      [
+       5,
+       "merge-and-split"
+      ]
+     ]
+    }
+   ],
+   "compared": 23,
+   "agree": 23,
+   "queries": 68,
+   "unknown": 0,
+   "query_seconds": 2.01,
+   "mismatches": []
+  }
+ ]
+}
