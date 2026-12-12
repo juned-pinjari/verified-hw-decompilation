@@ -54,3 +54,18 @@ These match the expectations written before running (Codex's definition review a
 A driver smoke test on a development design also confirmed that a missing register gives "bit map incomplete" rather than a guess.
 
 **Next (day 5):** run `run_boundary.py --qualify` on the two qualification designs and apply the continue-or-stop criterion.
+
+## Day 5 (12 December 2026): continue-or-stop check — CONTINUE
+
+Frozen checker, `run_boundary.py --qualify`, the two qualification designs x 4 configurations, 1.5 minutes (`results_boundary/qualification.json`).
+
+Pre-registered rule: continue only if, within budget, a fresh cascade proves both forms, and a fresh near-miss that frozen v3 merges gets a proven split and a replayable trace violating the merge.
+
+| Design | Frozen v3 | Merge | Split | Evidence |
+|---|---|---|---|---|
+| `bnd_cascade` | one 10-bit word, all 4 configs | admissible, proven equivalent | admissible at all 9 cuts, all proven equivalent | 38 queries per config, 0 unknown |
+| `bnd_kick` | one 8-bit word (merged), all 4 configs | **refuted**: step violation | **split-only at k = 4**, proven equivalent; neither at the other cuts | reset trace 0x00 -> 0x11 on edge 1 (edge 2 on Sky130 amap, where the solver kept reset on one more step), replayed with identical results for all three initial-value variants; 23 queries per config, 0 unknown |
+
+All parts of the rule hold on all four configurations, so the experiment **continues**. Both outcomes match the recorded prediction (kick: "split-only with a reset trace of at most 2 cycles"). These two designs are excluded from the final scores, as pre-registered.
+
+Caveat: both qualification designs were written by us and are small; passing here shows the pipeline works as designed, not that it generalizes. The held-out designs and the two untouched real modules test that.

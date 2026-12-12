@@ -1,0 +1,8963 @@
+{
+ "hashes": {
+  "boundary_check.py": "ea588eee30ed6acebd992c974de2a226079843a3b44779276f548d6b12f78326",
+  "boundary_trace.py": "cc74ab0b22421729ee8a85a8cae8105314ea256624385d27aab6d341c0ea7c94",
+  "run_boundary.py": "ad784adcfe3582b14dcda9aeba4cf516e67ad2ea952d9e789a5a277f6a766011",
+  "BOUNDARY.md": "696c24892b3f21056fa0e75ef5de7f6283d070db39c9857726ffeefa0ffd996e",
+  "boundary_manifest.py": "e9460cd8481e1c5e1f7149eed79a3489ad9712991f09356f72d2ed0bb7cf2856",
+  "recognize_counters.py": "d9b2e8a8bfa0da76c32e16502a7814645041de5e065a557fc9dc3cbfa0280afc",
+  "recognize_counters_v3.py": "ccc16ba07fd763ee7a8fed57627cc26fd68af0c0d4de65cf5b1c149d6d6e8577",
+  "recognize_v3.py": "c4efa4e2fdf26fb86a7463c0ba7bd5f08a356f28c8d8ebd6bd46c1546fd2818c",
+  "run_counters_v3.py": "ca1d2be747717d34d764702fcf1770b393a02a5004b48537e49e7e16d918d26f",
+  "run_counters.py": "f81cb780170d9e3cb01eba156db188f78514b3d0df557fdf9738b592f58075f4",
+  "run_real.py": "55408efdf165a8aee80c202c21eb80d6957ee83f1d23c917652ab04576ded63a",
+  "flows.py": "c803a4cdd166ef359be97ed27cfd310b76a5f8cad4b27acc38346e6b550ee067",
+  "checks.py": "852d3512c3b5e9d618ed4b40d47b2f1b62a2ee26c6eeb196556f8cbd5a3c2b0d",
+  "reset_proof.py": "bef5b003e4ef95e199d7484113208c220633a118918ece19da9add2861391404",
+  "pdr_proof.py": "8879580a48491231a62db63529121800d7f28f28371244123eb517439730b83b",
+  "cell_models.py": "8d1aaedb7c725b184dded0d736cc722008bee332d0e04e2c0f68b09e4c389fc3",
+  "library.py": "29ba3ac88f79233a1b97c46fe7c8a0d492852923c99bd3ef94fcbdf0600097a3"
+ },
+ "settings": {
+  "libraries_and_mappings": "Nangate45 and Sky130 HD x Yosys default and amap (flows.CONFIGS), as in v3",
+  "count_each_design_once": "a design's verdict is its Nangate45-default verdict; the other three configurations are reported only as agreement / disagreement",
+  "query_timeout_s": 60,
+  "process_timeout_s": 180,
+  "query_timeout_scope": "per SAT query (yosys sat -timeout 60); process_timeout_s bounds one yosys process; either expiring gives 'unresolved', never a rejection",
+  "reachability_bound_cycles": 40,
+  "reachability_bound_counts": "rising clock edges after the reset edge (reset asserted for exactly one edge)",
+  "reset_cycles": 1,
+  "other_inputs_during_reset": "0",
+  "inputs_after_reset": "free (chosen by the search), no other constraints",
+  "carry_witnesses": "arbitrary-state queries, not limited by the reachability bound",
+  "flip_flops_without_reset": "symbolic initial value; any dependence of a replayed trace on it is disclosed",
+  "proof_acceptance": "a form's lifted module is accepted only with run_real.verdict == 'equivalent' against the mapped netlist",
+  "bit_maps": "a candidate whose register bits are missing, duplicated or aliased in the netlist is reported as 'bit map incomplete' and not checked",
+  "disagreements": "verdicts that differ between configurations, and unresolved cases, are listed, not resolved",
+  "scoring": "QUALIFY designs are used only for the day-5 check and never in final scores; the rejection criterion counts only merges frozen v3 actually makes on held-out netlists"
+ },
+ "prediction": "Qualification: bnd_cascade both forms proven at the source boundary; bnd_kick merged by frozen v3 on all four configurations, split-only with a reset trace of at most 2 cycles. Held-out generated: bnd_wide, bnd_down_cascade and bnd_toggle_flag both forms at every boundary; bnd_sticky split-only with a reset trace of at most 40 cycles (whether v3 merges it is not predicted); bnd_indep split-only, not merged by v3. Real modules: clkdiv, TMR, clk_count and shift_count each pass class C; the listed chains are split-only with reset traces within the bound. Frozen v3 is predicted NOT to merge any of these real chains, so on real modules the expected outcome is 'both forms' at internal boundaries of genuine counters and 'split-only' (TIMER32) or 'neither' (spi_master) for listed chains, not a rejected v3 merge. Internal cuts of ordinary counters are not carry cascades, and neither real module contains a natural-wrap cascade (none was found in the other untouched chameleon IPs either), so the final criterion's real-module part is PREDICTED TO FAIL; if it fails it is reported as a failure, not redefined. No unresolved queries; verdicts identical on all four configurations.",
+ "minutes": 1.5,
+ "rows": [
+  {
+   "design": "bnd_cascade",
+   "library": "nangate45",
+   "config": "default",
+   "source_proof": "equivalent",
+   "v3": {
+    "words": [
+     [
+      "lo_o[0]",
+      "lo_o[1]",
+      "lo_o[2]",
+      "lo_o[3]",
+      "hi_o[0]",
+      "hi_o[1]",
+      "hi_o[2]",
+      "hi_o[3]",
+      "hi_o[4]",
+      "hi_o[5]"
+     ]
+    ],
+    "unsupported": null,
+    "seconds": 0.1
+   },
+   "chains": [
+    {
+     "registers": [
+      "lo",
+      "hi"
+     ],
+     "direction": "up",
+     "label": "both",
+     "bit_map": "complete"
+    }
+   ],
+   "v3_words": {
+    "results": [
+     {
+      "merge": {
+       "step": "holds",
+       "witness": "holds",
+       "admissible": "yes",
+       "boolean": false,
+       "witness_model": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1,
+         "clr[0]": 0
+        },
+        "state": {}
+       },
+       "failure": null,
+       "proof": {
+        "verdict": "equivalent",
+        "methods": {
+         "matched_state": "equivalent",
+         "pdr_zero": "equivalent",
+         "reset_based": "equivalent"
+        },
+        "seconds": 0.7
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "2": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.7
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 8,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 9,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       9,
+       8,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 7.4,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]",
+       "hi_o[4]",
+       "hi_o[5]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 38,
+     "unknown": 0,
+     "seconds": 0.78
+    }
+   },
+   "manifest_chains": {
+    "results": [
+     {
+      "merge": {
+       "step": "holds",
+       "witness": "holds",
+       "admissible": "yes",
+       "boolean": false,
+       "witness_model": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1,
+         "clr[0]": 0
+        },
+        "state": {}
+       },
+       "failure": null,
+       "proof": {
+        "verdict": "equivalent",
+        "methods": {
+         "matched_state": "equivalent",
+         "pdr_zero": "equivalent",
+         "reset_based": "equivalent"
+        },
+        "seconds": 0.6
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "2": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.7
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.7
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 8,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 9,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.8
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       9,
+       8,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 7.3,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]",
+       "hi_o[4]",
+       "hi_o[5]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 38,
+     "unknown": 0,
+     "seconds": 0.76
+    }
+   }
+  },
+  {
+   "design": "bnd_cascade",
+   "library": "nangate45",
+   "config": "amap",
+   "source_proof": "equivalent",
+   "v3": {
+    "words": [
+     [
+      "lo_o[0]",
+      "lo_o[1]",
+      "lo_o[2]",
+      "lo_o[3]",
+      "hi_o[0]",
+      "hi_o[1]",
+      "hi_o[2]",
+      "hi_o[3]",
+      "hi_o[4]",
+      "hi_o[5]"
+     ]
+    ],
+    "unsupported": null,
+    "seconds": 0.1
+   },
+   "chains": [
+    {
+     "registers": [
+      "lo",
+      "hi"
+     ],
+     "direction": "up",
+     "label": "both",
+     "bit_map": "complete"
+    }
+   ],
+   "v3_words": {
+    "results": [
+     {
+      "merge": {
+       "step": "holds",
+       "witness": "holds",
+       "admissible": "yes",
+       "boolean": false,
+       "witness_model": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1,
+         "clr[0]": 0
+        },
+        "state": {}
+       },
+       "failure": null,
+       "proof": {
+        "verdict": "equivalent",
+        "methods": {
+         "matched_state": "equivalent",
+         "pdr_zero": "equivalent",
+         "reset_based": "equivalent"
+        },
+        "seconds": 0.6
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "2": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.7
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.7
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.7
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.7
+        }
+       },
+       {
+        "k": 8,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 9,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       9,
+       8,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 7.4,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]",
+       "hi_o[4]",
+       "hi_o[5]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 38,
+     "unknown": 0,
+     "seconds": 0.9
+    }
+   },
+   "manifest_chains": {
+    "results": [
+     {
+      "merge": {
+       "step": "holds",
+       "witness": "holds",
+       "admissible": "yes",
+       "boolean": false,
+       "witness_model": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1,
+         "clr[0]": 0
+        },
+        "state": {}
+       },
+       "failure": null,
+       "proof": {
+        "verdict": "equivalent",
+        "methods": {
+         "matched_state": "equivalent",
+         "pdr_zero": "equivalent",
+         "reset_based": "equivalent"
+        },
+        "seconds": 0.6
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "2": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.7
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.7
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 8,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.7
+        }
+       },
+       {
+        "k": 9,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.7
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       9,
+       8,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 7.2,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]",
+       "hi_o[4]",
+       "hi_o[5]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 38,
+     "unknown": 0,
+     "seconds": 0.72
+    }
+   }
+  },
+  {
+   "design": "bnd_cascade",
+   "library": "sky130hd",
+   "config": "default",
+   "source_proof": "equivalent",
+   "v3": {
+    "words": [
+     [
+      "lo_o[0]",
+      "lo_o[1]",
+      "lo_o[2]",
+      "lo_o[3]",
+      "hi_o[0]",
+      "hi_o[1]",
+      "hi_o[2]",
+      "hi_o[3]",
+      "hi_o[4]",
+      "hi_o[5]"
+     ]
+    ],
+    "unsupported": null,
+    "seconds": 0.1
+   },
+   "chains": [
+    {
+     "registers": [
+      "lo",
+      "hi"
+     ],
+     "direction": "up",
+     "label": "both",
+     "bit_map": "complete"
+    }
+   ],
+   "v3_words": {
+    "results": [
+     {
+      "merge": {
+       "step": "holds",
+       "witness": "holds",
+       "admissible": "yes",
+       "boolean": false,
+       "witness_model": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1,
+         "clr[0]": 0
+        },
+        "state": {}
+       },
+       "failure": null,
+       "proof": {
+        "verdict": "equivalent",
+        "methods": {
+         "matched_state": "equivalent",
+         "pdr_zero": "equivalent",
+         "reset_based": "equivalent"
+        },
+        "seconds": 0.8
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "2": 0,
+           "4": 0,
+           "5": 1,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 1,
+           "4": 0,
+           "5": 1,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "4": 0,
+           "5": 1,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 1,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.8
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 1,
+           "6": 0,
+           "7": 0,
+           "8": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 1,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 1,
+           "6": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 8,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 1
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 9,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       9,
+       8,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 9.9,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]",
+       "hi_o[4]",
+       "hi_o[5]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 38,
+     "unknown": 0,
+     "seconds": 1.04
+    }
+   },
+   "manifest_chains": {
+    "results": [
+     {
+      "merge": {
+       "step": "holds",
+       "witness": "holds",
+       "admissible": "yes",
+       "boolean": false,
+       "witness_model": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1,
+         "clr[0]": 0
+        },
+        "state": {}
+       },
+       "failure": null,
+       "proof": {
+        "verdict": "equivalent",
+        "methods": {
+         "matched_state": "equivalent",
+         "pdr_zero": "equivalent",
+         "reset_based": "equivalent"
+        },
+        "seconds": 0.9
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "2": 0,
+           "4": 0,
+           "5": 1,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 1,
+           "4": 0,
+           "5": 1,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 1.0
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "4": 0,
+           "5": 1,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 1,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 1.0
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 1,
+           "6": 0,
+           "7": 0,
+           "8": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 1.0
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 1,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 1,
+           "6": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 8,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 1
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 9,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       9,
+       8,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 10.4,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]",
+       "hi_o[4]",
+       "hi_o[5]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 38,
+     "unknown": 0,
+     "seconds": 1.18
+    }
+   }
+  },
+  {
+   "design": "bnd_cascade",
+   "library": "sky130hd",
+   "config": "amap",
+   "source_proof": "equivalent",
+   "v3": {
+    "words": [
+     [
+      "lo_o[0]",
+      "lo_o[1]",
+      "lo_o[2]",
+      "lo_o[3]",
+      "hi_o[0]",
+      "hi_o[1]",
+      "hi_o[2]",
+      "hi_o[3]",
+      "hi_o[4]",
+      "hi_o[5]"
+     ]
+    ],
+    "unsupported": null,
+    "seconds": 0.1
+   },
+   "chains": [
+    {
+     "registers": [
+      "lo",
+      "hi"
+     ],
+     "direction": "up",
+     "label": "both",
+     "bit_map": "complete"
+    }
+   ],
+   "v3_words": {
+    "results": [
+     {
+      "merge": {
+       "step": "holds",
+       "witness": "holds",
+       "admissible": "yes",
+       "boolean": false,
+       "witness_model": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1,
+         "clr[0]": 0
+        },
+        "state": {}
+       },
+       "failure": null,
+       "proof": {
+        "verdict": "equivalent",
+        "methods": {
+         "matched_state": "equivalent",
+         "pdr_zero": "equivalent",
+         "reset_based": "equivalent"
+        },
+        "seconds": 0.9
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "2": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.8
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 1
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 8,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 1
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 9,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 1
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       9,
+       8,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 9.8,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]",
+       "hi_o[4]",
+       "hi_o[5]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 38,
+     "unknown": 0,
+     "seconds": 1.07
+    }
+   },
+   "manifest_chains": {
+    "results": [
+     {
+      "merge": {
+       "step": "holds",
+       "witness": "holds",
+       "admissible": "yes",
+       "boolean": false,
+       "witness_model": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1,
+         "clr[0]": 0
+        },
+        "state": {}
+       },
+       "failure": null,
+       "proof": {
+        "verdict": "equivalent",
+        "methods": {
+         "matched_state": "equivalent",
+         "pdr_zero": "equivalent",
+         "reset_based": "equivalent"
+        },
+        "seconds": 0.8
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "2": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0,
+           "9": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0,
+           "8": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 1
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.8
+        }
+       },
+       {
+        "k": 8,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 0,
+           "5": 1
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.8
+        }
+       },
+       {
+        "k": 9,
+        "verdict": "merge-and-split",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "4": 1
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1,
+           "clr[0]": 0
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1,
+           "8": 1,
+           "9": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.8
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       9,
+       8,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 9.5,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]",
+       "hi_o[4]",
+       "hi_o[5]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 38,
+     "unknown": 0,
+     "seconds": 0.9
+    }
+   }
+  },
+  {
+   "design": "bnd_kick",
+   "library": "nangate45",
+   "config": "default",
+   "source_proof": "equivalent",
+   "v3": {
+    "words": [
+     [
+      "lo_o[0]",
+      "lo_o[1]",
+      "lo_o[2]",
+      "lo_o[3]",
+      "hi_o[0]",
+      "hi_o[1]",
+      "hi_o[2]",
+      "hi_o[3]"
+     ]
+    ],
+    "unsupported": null,
+    "seconds": 0.5
+   },
+   "chains": [
+    {
+     "registers": [
+      "lo",
+      "hi"
+     ],
+     "direction": "up",
+     "label": "split",
+     "bit_map": "complete"
+    }
+   ],
+   "v3_words": {
+    "results": [
+     {
+      "merge": {
+       "step": "fails",
+       "witness": "skipped",
+       "admissible": "no",
+       "boolean": false,
+       "counterexample": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1
+        },
+        "state": {},
+        "q": 0,
+        "n": 17
+       },
+       "failure": "step violation",
+       "reset_trace": {
+        "result": "found",
+        "seconds": 0.19,
+        "inputs": [
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         }
+        ],
+        "init": "10000000",
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/qualification/nangate45_bnd_kick_default_a_w0_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 41 -prove-skip 1 -prove bad 0 -set-at 1 rst 1 -set-at 1 en 0 -show-inputs -show-regs -timeout 60 seq",
+        "replay": {
+         "solver": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=0": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=1": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         }
+        }
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "2": 1,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "3": 0
+          },
+          "q": 0,
+          "n": 8
+         }
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 4
+         }
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "1": 0,
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 2
+         }
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "split-only",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.7
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 1.5,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 23,
+     "unknown": 0,
+     "seconds": 0.6
+    }
+   },
+   "manifest_chains": {
+    "results": [
+     {
+      "merge": {
+       "step": "fails",
+       "witness": "skipped",
+       "admissible": "no",
+       "boolean": false,
+       "counterexample": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1
+        },
+        "state": {},
+        "q": 0,
+        "n": 17
+       },
+       "failure": "step violation",
+       "reset_trace": {
+        "result": "found",
+        "seconds": 0.17,
+        "inputs": [
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         }
+        ],
+        "init": "10000000",
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/qualification/nangate45_bnd_kick_default_b_w0_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 41 -prove-skip 1 -prove bad 0 -set-at 1 rst 1 -set-at 1 en 0 -show-inputs -show-regs -timeout 60 seq",
+        "replay": {
+         "solver": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=0": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=1": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         }
+        }
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "2": 1,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "3": 0
+          },
+          "q": 0,
+          "n": 8
+         }
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 4
+         }
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "1": 0,
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 2
+         }
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "split-only",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.7
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 1.4,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 23,
+     "unknown": 0,
+     "seconds": 0.54
+    }
+   }
+  },
+  {
+   "design": "bnd_kick",
+   "library": "nangate45",
+   "config": "amap",
+   "source_proof": "equivalent",
+   "v3": {
+    "words": [
+     [
+      "lo_o[0]",
+      "lo_o[1]",
+      "lo_o[2]",
+      "lo_o[3]",
+      "hi_o[0]",
+      "hi_o[1]",
+      "hi_o[2]",
+      "hi_o[3]"
+     ]
+    ],
+    "unsupported": null,
+    "seconds": 0.5
+   },
+   "chains": [
+    {
+     "registers": [
+      "lo",
+      "hi"
+     ],
+     "direction": "up",
+     "label": "split",
+     "bit_map": "complete"
+    }
+   ],
+   "v3_words": {
+    "results": [
+     {
+      "merge": {
+       "step": "fails",
+       "witness": "skipped",
+       "admissible": "no",
+       "boolean": false,
+       "counterexample": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1
+        },
+        "state": {},
+        "q": 0,
+        "n": 17
+       },
+       "failure": "step violation",
+       "reset_trace": {
+        "result": "found",
+        "seconds": 0.15,
+        "inputs": [
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         }
+        ],
+        "init": "01000011",
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/qualification/nangate45_bnd_kick_amap_a_w0_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 41 -prove-skip 1 -prove bad 0 -set-at 1 rst 1 -set-at 1 en 0 -show-inputs -show-regs -timeout 60 seq",
+        "replay": {
+         "solver": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=0": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=1": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         }
+        }
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 1,
+           "2": 0,
+           "4": 0,
+           "5": 0,
+           "6": 1,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "3": 0
+          },
+          "q": 0,
+          "n": 8
+         }
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 4
+         }
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "1": 0,
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 2
+         }
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "split-only",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 1.2,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 23,
+     "unknown": 0,
+     "seconds": 0.46
+    }
+   },
+   "manifest_chains": {
+    "results": [
+     {
+      "merge": {
+       "step": "fails",
+       "witness": "skipped",
+       "admissible": "no",
+       "boolean": false,
+       "counterexample": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1
+        },
+        "state": {},
+        "q": 0,
+        "n": 17
+       },
+       "failure": "step violation",
+       "reset_trace": {
+        "result": "found",
+        "seconds": 0.15,
+        "inputs": [
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         }
+        ],
+        "init": "01000011",
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/qualification/nangate45_bnd_kick_amap_b_w0_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 41 -prove-skip 1 -prove bad 0 -set-at 1 rst 1 -set-at 1 en 0 -show-inputs -show-regs -timeout 60 seq",
+        "replay": {
+         "solver": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=0": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=1": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         }
+        }
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 1,
+           "2": 0,
+           "4": 0,
+           "5": 0,
+           "6": 1,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "3": 0
+          },
+          "q": 0,
+          "n": 8
+         }
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 4
+         }
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "1": 0,
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 2
+         }
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "split-only",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.6
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 1.2,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 23,
+     "unknown": 0,
+     "seconds": 0.46
+    }
+   }
+  },
+  {
+   "design": "bnd_kick",
+   "library": "sky130hd",
+   "config": "default",
+   "source_proof": "equivalent",
+   "v3": {
+    "words": [
+     [
+      "lo_o[0]",
+      "lo_o[1]",
+      "lo_o[2]",
+      "lo_o[3]",
+      "hi_o[0]",
+      "hi_o[1]",
+      "hi_o[2]",
+      "hi_o[3]"
+     ]
+    ],
+    "unsupported": null,
+    "seconds": 0.5
+   },
+   "chains": [
+    {
+     "registers": [
+      "lo",
+      "hi"
+     ],
+     "direction": "up",
+     "label": "split",
+     "bit_map": "complete"
+    }
+   ],
+   "v3_words": {
+    "results": [
+     {
+      "merge": {
+       "step": "fails",
+       "witness": "skipped",
+       "admissible": "no",
+       "boolean": false,
+       "counterexample": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1
+        },
+        "state": {},
+        "q": 0,
+        "n": 17
+       },
+       "failure": "step violation",
+       "reset_trace": {
+        "result": "found",
+        "seconds": 0.2,
+        "inputs": [
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         }
+        ],
+        "init": "10000010",
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/qualification/sky130hd_bnd_kick_default_a_w0_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 41 -prove-skip 1 -prove bad 0 -set-at 1 rst 1 -set-at 1 en 0 -show-inputs -show-regs -timeout 60 seq",
+        "replay": {
+         "solver": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=0": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=1": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         }
+        }
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "2": 0,
+           "4": 1,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "3": 0
+          },
+          "q": 0,
+          "n": 8
+         }
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 1,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 4
+         }
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "1": 0,
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 2
+         }
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "split-only",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.8
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 1.7,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 23,
+     "unknown": 0,
+     "seconds": 0.67
+    }
+   },
+   "manifest_chains": {
+    "results": [
+     {
+      "merge": {
+       "step": "fails",
+       "witness": "skipped",
+       "admissible": "no",
+       "boolean": false,
+       "counterexample": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1
+        },
+        "state": {},
+        "q": 0,
+        "n": 17
+       },
+       "failure": "step violation",
+       "reset_trace": {
+        "result": "found",
+        "seconds": 0.2,
+        "inputs": [
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         }
+        ],
+        "init": "10000010",
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/qualification/sky130hd_bnd_kick_default_b_w0_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 41 -prove-skip 1 -prove bad 0 -set-at 1 rst 1 -set-at 1 en 0 -show-inputs -show-regs -timeout 60 seq",
+        "replay": {
+         "solver": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=0": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=1": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 17
+         }
+        }
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "2": 0,
+           "4": 1,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "3": 0
+          },
+          "q": 0,
+          "n": 8
+         }
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 1,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 4
+         }
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "1": 0,
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 2
+         }
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "split-only",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 1.6,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 23,
+     "unknown": 0,
+     "seconds": 0.48
+    }
+   }
+  },
+  {
+   "design": "bnd_kick",
+   "library": "sky130hd",
+   "config": "amap",
+   "source_proof": "equivalent",
+   "v3": {
+    "words": [
+     [
+      "lo_o[0]",
+      "lo_o[1]",
+      "lo_o[2]",
+      "lo_o[3]",
+      "hi_o[0]",
+      "hi_o[1]",
+      "hi_o[2]",
+      "hi_o[3]"
+     ]
+    ],
+    "unsupported": null,
+    "seconds": 0.6
+   },
+   "chains": [
+    {
+     "registers": [
+      "lo",
+      "hi"
+     ],
+     "direction": "up",
+     "label": "split",
+     "bit_map": "complete"
+    }
+   ],
+   "v3_words": {
+    "results": [
+     {
+      "merge": {
+       "step": "fails",
+       "witness": "skipped",
+       "admissible": "no",
+       "boolean": false,
+       "counterexample": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1
+        },
+        "state": {},
+        "q": 0,
+        "n": 17
+       },
+       "failure": "step violation",
+       "reset_trace": {
+        "result": "found",
+        "seconds": 0.22,
+        "inputs": [
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         }
+        ],
+        "init": "11111110",
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/qualification/sky130hd_bnd_kick_amap_a_w0_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 41 -prove-skip 1 -prove bad 0 -set-at 1 rst 1 -set-at 1 en 0 -show-inputs -show-regs -timeout 60 seq",
+        "replay": {
+         "solver": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=0": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=1": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 17
+         }
+        }
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 1,
+           "2": 1,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "3": 0
+          },
+          "q": 0,
+          "n": 8
+         }
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 4
+         }
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "4": 0,
+           "5": 1,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "1": 0,
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 2
+         }
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "split-only",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.8
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 1.7,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 23,
+     "unknown": 0,
+     "seconds": 0.54
+    }
+   },
+   "manifest_chains": {
+    "results": [
+     {
+      "merge": {
+       "step": "fails",
+       "witness": "skipped",
+       "admissible": "no",
+       "boolean": false,
+       "counterexample": {
+        "inputs": {
+         "rst[0]": 0,
+         "en[0]": 1
+        },
+        "state": {},
+        "q": 0,
+        "n": 17
+       },
+       "failure": "step violation",
+       "reset_trace": {
+        "result": "found",
+        "seconds": 0.24,
+        "inputs": [
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         },
+         {
+          "rst": "1",
+          "en": "1"
+         },
+         {
+          "rst": "0",
+          "en": "0"
+         }
+        ],
+        "init": "11111110",
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/qualification/sky130hd_bnd_kick_amap_b_w0_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 41 -prove-skip 1 -prove bad 0 -set-at 1 rst 1 -set-at 1 en 0 -show-inputs -show-regs -timeout 60 seq",
+        "replay": {
+         "solver": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=0": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 17
+         },
+         "unreset=1": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 17
+         }
+        }
+       }
+      },
+      "cuts": [
+       {
+        "k": 1,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 1,
+           "2": 1,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "3": 0
+          },
+          "q": 0,
+          "n": 8
+         }
+        }
+       },
+       {
+        "k": 2,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "1": 0,
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 4
+         }
+        }
+       },
+       {
+        "k": 3,
+        "verdict": "neither",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 0,
+           "4": 0,
+           "5": 1,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "1": 0,
+           "2": 0,
+           "3": 0
+          },
+          "q": 0,
+          "n": 2
+         }
+        }
+       },
+       {
+        "k": 4,
+        "verdict": "split-only",
+        "lower": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0,
+           "7": 0
+          }
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1
+          }
+         }
+        },
+        "proof": {
+         "verdict": "equivalent",
+         "methods": {
+          "matched_state": "equivalent",
+          "pdr_zero": "equivalent",
+          "reset_based": "equivalent"
+         },
+         "seconds": 0.9
+        }
+       },
+       {
+        "k": 5,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0,
+           "6": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 6,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0,
+           "5": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": false,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       },
+       {
+        "k": 7,
+        "verdict": "neither",
+        "lower": {
+         "step": "fails",
+         "witness": "skipped",
+         "admissible": "no",
+         "boolean": false,
+         "counterexample": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "4": 0
+          },
+          "q": 0,
+          "n": 17
+         }
+        },
+        "upper": {
+         "step": "holds",
+         "witness": "holds",
+         "admissible": "yes",
+         "boolean": true,
+         "witness_model": {
+          "inputs": {
+           "rst[0]": 0,
+           "en[0]": 1
+          },
+          "state": {
+           "0": 1,
+           "1": 1,
+           "2": 1,
+           "3": 1,
+           "5": 1,
+           "6": 1,
+           "7": 1
+          }
+         }
+        }
+       }
+      ],
+      "bits": [
+       3,
+       2,
+       1,
+       0,
+       7,
+       6,
+       5,
+       4
+      ],
+      "direction": "up",
+      "seconds": 1.8,
+      "names": [
+       "lo_o[0]",
+       "lo_o[1]",
+       "lo_o[2]",
+       "lo_o[3]",
+       "hi_o[0]",
+       "hi_o[1]",
+       "hi_o[2]",
+       "hi_o[3]"
+      ]
+     }
+    ],
+    "queries": {
+     "count": 23,
+     "unknown": 0,
+     "seconds": 0.54
+    }
+   }
+  }
+ ]
+}
