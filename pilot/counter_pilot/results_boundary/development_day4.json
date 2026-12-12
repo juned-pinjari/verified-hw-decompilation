@@ -1,0 +1,1727 @@
+{
+ "bound": 40,
+ "minutes": 1.8,
+ "cases": [
+  {
+   "case": "nangate45_dev_cascade_2_3_default",
+   "words": [
+    {
+     "bits": [
+      1,
+      0,
+      4,
+      3,
+      2
+     ],
+     "merge": "yes",
+     "merge_failure": null,
+     "merge_proof": "equivalent",
+     "trace": null,
+     "replay": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       2,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       3,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       4,
+       "merge-and-split",
+       "equivalent"
+      ]
+     ],
+     "negative_control": null,
+     "seconds": 3.2
+    }
+   ],
+   "queries": 18,
+   "unknown": 0
+  },
+  {
+   "case": "nangate45_dev_cascade_2_3_amap",
+   "words": [
+    {
+     "bits": [
+      1,
+      0,
+      4,
+      3,
+      2
+     ],
+     "merge": "yes",
+     "merge_failure": null,
+     "merge_proof": "equivalent",
+     "trace": null,
+     "replay": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       2,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       3,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       4,
+       "merge-and-split",
+       "equivalent"
+      ]
+     ],
+     "negative_control": null,
+     "seconds": 3.3
+    }
+   ],
+   "queries": 18,
+   "unknown": 0
+  },
+  {
+   "case": "sky130hd_dev_cascade_2_3_default",
+   "words": [
+    {
+     "bits": [
+      1,
+      0,
+      4,
+      3,
+      2
+     ],
+     "merge": "yes",
+     "merge_failure": null,
+     "merge_proof": "equivalent",
+     "trace": null,
+     "replay": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       2,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       3,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       4,
+       "merge-and-split",
+       "equivalent"
+      ]
+     ],
+     "negative_control": null,
+     "seconds": 4.6
+    }
+   ],
+   "queries": 18,
+   "unknown": 0
+  },
+  {
+   "case": "sky130hd_dev_cascade_2_3_amap",
+   "words": [
+    {
+     "bits": [
+      1,
+      0,
+      4,
+      3,
+      2
+     ],
+     "merge": "yes",
+     "merge_failure": null,
+     "merge_proof": "equivalent",
+     "trace": null,
+     "replay": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       2,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       3,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       4,
+       "merge-and-split",
+       "equivalent"
+      ]
+     ],
+     "negative_control": null,
+     "seconds": 4.3
+    }
+   ],
+   "queries": 18,
+   "unknown": 0
+  },
+  {
+   "case": "nangate45_dev_kick_3_3_default",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=0": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=1": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ],
+      [
+       4,
+       "neither",
+       null
+      ],
+      [
+       5,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 1.1
+    }
+   ],
+   "queries": 17,
+   "unknown": 0
+  },
+  {
+   "case": "nangate45_dev_kick_3_3_amap",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 4,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=0": {
+       "edge_after_reset": 4,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=1": {
+       "edge_after_reset": 4,
+       "q": 2,
+       "n": 11
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ],
+      [
+       4,
+       "neither",
+       null
+      ],
+      [
+       5,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 1.0
+    }
+   ],
+   "queries": 17,
+   "unknown": 0
+  },
+  {
+   "case": "sky130hd_dev_kick_3_3_default",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=0": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=1": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ],
+      [
+       4,
+       "neither",
+       null
+      ],
+      [
+       5,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 1.5
+    }
+   ],
+   "queries": 17,
+   "unknown": 0
+  },
+  {
+   "case": "sky130hd_dev_kick_3_3_amap",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=0": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=1": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ],
+      [
+       4,
+       "neither",
+       null
+      ],
+      [
+       5,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 1.3
+    }
+   ],
+   "queries": 17,
+   "unknown": 0
+  },
+  {
+   "case": "nangate45_dev_down_reload_default",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      4,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 4,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=0": {
+       "edge_after_reset": 4,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=1": {
+       "edge_after_reset": 4,
+       "q": 0,
+       "n": 29
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "neither",
+       null
+      ],
+      [
+       4,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 0.4
+    }
+   ],
+   "queries": 13,
+   "unknown": 0
+  },
+  {
+   "case": "nangate45_dev_down_reload_amap",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      4,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=0": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=1": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "neither",
+       null
+      ],
+      [
+       4,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 0.3
+    }
+   ],
+   "queries": 13,
+   "unknown": 0
+  },
+  {
+   "case": "sky130hd_dev_down_reload_default",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      4,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=0": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=1": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "neither",
+       null
+      ],
+      [
+       4,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 0.4
+    }
+   ],
+   "queries": 13,
+   "unknown": 0
+  },
+  {
+   "case": "sky130hd_dev_down_reload_amap",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      4,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=0": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=1": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "neither",
+       null
+      ],
+      [
+       4,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 0.4
+    }
+   ],
+   "queries": 13,
+   "unknown": 0
+  },
+  {
+   "case": "nangate45_dev_clear_flag_default",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 37,
+       "q": 10,
+       "n": 3
+      },
+      "unreset=0": {
+       "edge_after_reset": 37,
+       "q": 10,
+       "n": 3
+      },
+      "unreset=1": {
+       "edge_after_reset": 37,
+       "q": 10,
+       "n": 3
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 0.9
+    }
+   ],
+   "queries": 11,
+   "unknown": 0
+  },
+  {
+   "case": "nangate45_dev_clear_flag_amap",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 11,
+       "q": 10,
+       "n": 2
+      },
+      "unreset=0": {
+       "edge_after_reset": 11,
+       "q": 10,
+       "n": 2
+      },
+      "unreset=1": {
+       "edge_after_reset": 11,
+       "q": 10,
+       "n": 2
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 0.8
+    }
+   ],
+   "queries": 11,
+   "unknown": 0
+  },
+  {
+   "case": "sky130hd_dev_clear_flag_default",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 38,
+       "q": 14,
+       "n": 7
+      },
+      "unreset=0": {
+       "edge_after_reset": 38,
+       "q": 14,
+       "n": 7
+      },
+      "unreset=1": {
+       "edge_after_reset": 38,
+       "q": 14,
+       "n": 7
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 1.1
+    }
+   ],
+   "queries": 11,
+   "unknown": 0
+  },
+  {
+   "case": "sky130hd_dev_clear_flag_amap",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 10,
+       "q": 8,
+       "n": 1
+      },
+      "unreset=0": {
+       "edge_after_reset": 10,
+       "q": 8,
+       "n": 1
+      },
+      "unreset=1": {
+       "edge_after_reset": 10,
+       "q": 8,
+       "n": 1
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 1.1
+    }
+   ],
+   "queries": 11,
+   "unknown": 0
+  },
+  {
+   "case": "nangate45_dev_stuck_top_default",
+   "words": [
+    {
+     "bits": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "merge": "yes",
+     "merge_failure": null,
+     "merge_proof": "equivalent",
+     "trace": null,
+     "replay": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       2,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       3,
+       "merge-and-split",
+       "equivalent"
+      ]
+     ],
+     "negative_control": null,
+     "seconds": 2.6
+    }
+   ],
+   "queries": 14,
+   "unknown": 0
+  },
+  {
+   "case": "nangate45_dev_stuck_top_amap",
+   "words": [
+    {
+     "bits": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "merge": "yes",
+     "merge_failure": null,
+     "merge_proof": "equivalent",
+     "trace": null,
+     "replay": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       2,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       3,
+       "merge-and-split",
+       "equivalent"
+      ]
+     ],
+     "negative_control": null,
+     "seconds": 2.4
+    }
+   ],
+   "queries": 14,
+   "unknown": 0
+  },
+  {
+   "case": "sky130hd_dev_stuck_top_default",
+   "words": [
+    {
+     "bits": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "merge": "yes",
+     "merge_failure": null,
+     "merge_proof": "equivalent",
+     "trace": null,
+     "replay": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       2,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       3,
+       "merge-and-split",
+       "equivalent"
+      ]
+     ],
+     "negative_control": null,
+     "seconds": 3.4
+    }
+   ],
+   "queries": 14,
+   "unknown": 0
+  },
+  {
+   "case": "sky130hd_dev_stuck_top_amap",
+   "words": [
+    {
+     "bits": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "merge": "yes",
+     "merge_failure": null,
+     "merge_proof": "equivalent",
+     "trace": null,
+     "replay": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       2,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       3,
+       "merge-and-split",
+       "equivalent"
+      ]
+     ],
+     "negative_control": null,
+     "seconds": 3.4
+    }
+   ],
+   "queries": 14,
+   "unknown": 0
+  },
+  {
+   "case": "nangate45_dev_async_default",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "structural",
+     "merge_proof": null,
+     "trace": null,
+     "replay": null,
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ],
+      [
+       4,
+       "neither",
+       null
+      ],
+      [
+       5,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": null,
+     "seconds": 0.9
+    }
+   ],
+   "queries": 12,
+   "unknown": 0
+  },
+  {
+   "case": "nangate45_dev_async_amap",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "structural",
+     "merge_proof": null,
+     "trace": null,
+     "replay": null,
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ],
+      [
+       4,
+       "neither",
+       null
+      ],
+      [
+       5,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": null,
+     "seconds": 0.8
+    }
+   ],
+   "queries": 12,
+   "unknown": 0
+  },
+  {
+   "case": "sky130hd_dev_async_default",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "structural",
+     "merge_proof": null,
+     "trace": null,
+     "replay": null,
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ],
+      [
+       4,
+       "neither",
+       null
+      ],
+      [
+       5,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": null,
+     "seconds": 0.8
+    }
+   ],
+   "queries": 12,
+   "unknown": 0
+  },
+  {
+   "case": "sky130hd_dev_async_amap",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "structural",
+     "merge_proof": null,
+     "trace": null,
+     "replay": null,
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ],
+      [
+       4,
+       "neither",
+       null
+      ],
+      [
+       5,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": null,
+     "seconds": 0.8
+    }
+   ],
+   "queries": 12,
+   "unknown": 0
+  },
+  {
+   "case": "nangate45_neg_rare_shift_default",
+   "words": [
+    {
+     "bits": [
+      16,
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "none within bound",
+     "replay": null,
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "neither",
+       null
+      ],
+      [
+       4,
+       "neither",
+       null
+      ],
+      [
+       5,
+       "neither",
+       null
+      ],
+      [
+       6,
+       "neither",
+       null
+      ],
+      [
+       7,
+       "neither",
+       null
+      ],
+      [
+       8,
+       "neither",
+       null
+      ],
+      [
+       9,
+       "neither",
+       null
+      ],
+      [
+       10,
+       "neither",
+       null
+      ],
+      [
+       11,
+       "neither",
+       null
+      ],
+      [
+       12,
+       "split-only",
+       "equivalent"
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inconclusive"
+      }
+     },
+     "seconds": 2.6
+    }
+   ],
+   "queries": 38,
+   "unknown": 0
+  },
+  {
+   "case": "nangate45_adjacent_flag_default",
+   "words": [
+    {
+     "bits": [
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 2,
+       "q": 32768,
+       "n": 4111
+      },
+      "unreset=0": {
+       "edge_after_reset": 2,
+       "q": 32768,
+       "n": 4111
+      },
+      "unreset=1": {
+       "edge_after_reset": 2,
+       "q": 32768,
+       "n": 4111
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "neither",
+       null
+      ],
+      [
+       4,
+       "neither",
+       null
+      ],
+      [
+       5,
+       "neither",
+       null
+      ],
+      [
+       6,
+       "neither",
+       null
+      ],
+      [
+       7,
+       "neither",
+       null
+      ],
+      [
+       8,
+       "neither",
+       null
+      ],
+      [
+       9,
+       "neither",
+       null
+      ],
+      [
+       10,
+       "neither",
+       null
+      ],
+      [
+       11,
+       "neither",
+       null
+      ],
+      [
+       12,
+       "neither",
+       null
+      ],
+      [
+       13,
+       "neither",
+       null
+      ],
+      [
+       14,
+       "neither",
+       null
+      ],
+      [
+       15,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 1.8
+    }
+   ],
+   "queries": 35,
+   "unknown": 0
+  },
+  {
+   "case": "nangate45_rare_compare_default",
+   "words": [
+    {
+     "bits": [
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+     ],
+     "merge": "yes",
+     "merge_failure": null,
+     "merge_proof": "equivalent",
+     "trace": null,
+     "replay": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       2,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       3,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       4,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       5,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       6,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       7,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       8,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       9,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       10,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       11,
+       "merge-and-split",
+       "equivalent"
+      ]
+     ],
+     "negative_control": null,
+     "seconds": 10.6
+    },
+    {
+     "bits": [
+      17,
+      16,
+      15,
+      14,
+      13,
+      12
+     ],
+     "merge": "yes",
+     "merge_failure": null,
+     "merge_proof": "equivalent",
+     "trace": null,
+     "replay": null,
+     "cuts": [
+      [
+       1,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       2,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       3,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       4,
+       "merge-and-split",
+       "equivalent"
+      ],
+      [
+       5,
+       "merge-and-split",
+       "equivalent"
+      ]
+     ],
+     "negative_control": null,
+     "seconds": 5.0
+    }
+   ],
+   "queries": 68,
+   "unknown": 0
+  }
+ ]
+}

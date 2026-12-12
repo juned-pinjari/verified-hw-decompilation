@@ -36,3 +36,21 @@ Larger slices (most of `adjacent_flag`, the long timers) are checked by SAT only
 These match the expectations written before running (Codex's definition review and the development comments). In particular, no `merge-only` verdict appeared, consistent with the projection argument in BOUNDARY.md.
 
 **Not done yet (day 4):** reset-reachable trace search and replay; equivalence proofs of each admissible form against the mapped netlist; then freeze the checker.
+
+## Day 4 (12 December 2026): traces, replay, proofs; checker frozen
+
+**Code:** [boundary_trace.py](boundary_trace.py) and [run_boundary.py](run_boundary.py), frozen with boundary_check.py in `FREEZE_BOUNDARY_CHECKER.json`. The freeze also covers the definition, the manifest, counter-v3 and the shared proof code; the driver refuses to run if any of them changed.
+
+- **Reset-reachable trace:** Yosys `sat -seq` on a sequential model of the mapped netlist with a monitor for the word's step rule. Reset protocol from the manifest (reset active and other inputs 0 for one step), then free inputs for 40 edges. Steps with one of the word's async resets active are not counted. The solver returns *a* violating trace, not necessarily the shortest.
+- **Replay:** the trace is re-run with this project's own bit-level evaluator (not the SAT solver), three times: with the solver's initial values, and with flip-flops the reset does not set at all 0 and all 1. The first violating edge is reported for each.
+- **Proofs of forms:** each admissible form is emitted as class-C RTL (`if (count) q <= q +/- 1; else if (next == 0) q <= 0;` otherwise hold), not as v2's general count-or-load form, so the proof fails if the step rule is false. Accepted only with verdict `equivalent` from the three existing proofs.
+
+**Development run** ([boundary_dev4.py](boundary_dev4.py), `results_boundary/development_day4.json`; 6 development designs x 4 configurations + 3 exposed netlists, 1.8 minutes):
+- every admissible form (merges and splits) proven equivalent;
+- **negative control: all 13 non-admissible merges (excluding the structural rejections), emitted as class-C RTL, were proven inequivalent**, so the proofs do test the claim;
+- every step violation got a reset trace and a replay, except `neg_rare_shift`: its violation needs two wraps of a 12-bit timer (over 4,000 cycles), so it is "none within bound" and its reachability is unresolved, as the rules require;
+- all replays agree across the three initial-value variants (no dependence on unreset flip-flops).
+
+A driver smoke test on a development design also confirmed that a missing register gives "bit map incomplete" rather than a guess.
+
+**Next (day 5):** run `run_boundary.py --qualify` on the two qualification designs and apply the continue-or-stop criterion.
