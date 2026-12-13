@@ -14,6 +14,7 @@ emit_c(): the lifted module for a form (one or two class-C words), written as
           so the equivalence proof fails if the step rule does not hold.
 """
 import re
+from graphlib import CycleError, TopologicalSorter
 
 import flows
 import recognize_counters as v2
@@ -24,40 +25,48 @@ def seq_text(net, clock, word, s):
     """A sequential model of the netlist with a monitor output `bad` for the word."""
     data = [b for _, _, b in net.inputs if b != clock]
     qs = [q for _, q, _ in net.ffs]
-    dof = {q: d for _, q, d in net.ffs}
     w, n = len(word), len(qs)
-    arst_nets = sorted({net.arst[q][0] for q in word if q in net.arst}, key=str)
-    # next state of every flip-flop, plus the word's async reset nets, from one nsl instance
-    extra = [b for b in arst_nets]
-    lines = nsl_text(net, data, qs, qs)                      # outputs n0..n{n-1} = next state of every flop
-    lines = [ln.replace("module nsl(", "module nsl_all(") for ln in lines]
-    if extra:                                                 # expose async reset nets
-        port_line = lines[0]
-        lines[0] = port_line[:-2] + ", " + ", ".join(f"a{i}" for i in range(len(extra))) + ");"
+    _async_reset_order(net, data, qs)  # Reject reset feedback before wiring the combinational path.
+    arst_nets = list(dict.fromkeys(b for b, _, _ in net.arst.values()))
+    arst_index = {b: i for i, b in enumerate(arst_nets)}
+    lines = nsl_text(net, data, qs, qs)  # Outputs n0..n{n-1} are the D inputs.
+    lines[0] = lines[0].replace("module nsl(", "module nsl_all(")
+    if arst_nets:
+        lines[0] = lines[0][:-2] + ", " + ", ".join(f"a{i}" for i in range(len(arst_nets))) + ");"
         lines.insert(-2, "\n".join(f"  output wire a{i};\n  assign a{i} = {sig_of(net, data, qs, b)};"
-                                   for i, b in enumerate(extra)))
+                                   for i, b in enumerate(arst_nets)))
     in_ports = [(name, len(p["bits"])) for name, p in net.ports.items()
                 if p["direction"] == "input"]
     top = [f"module seq({', '.join([nm for nm, _ in in_ports] + ['bad'])});"]
     top += [f"  input wire [{wd - 1}:0] {nm};" for nm, wd in in_ports]
-    top += ["  output wire bad;", f"  reg [{n - 1}:0] st;", f"  wire [{n - 1}:0] nx;"]
+    top += ["  output wire bad;", f"  reg [{n - 1}:0] st;",
+            f"  wire [{n - 1}:0] lift_q, lift_d, lift_next;"]
     bit_name = {b: f"{nm}[{i}]" for nm, i, b in net.inputs}
     conns = [f".di{i}({bit_name[b]})" for i, b in enumerate(data)]
-    conns += [f".s{j}(st[{j}])" for j in range(n)] + [f".n{j}(nx[{j}])" for j in range(n)]
-    if extra:
-        top.append(f"  wire [{len(extra) - 1}:0] ar;")
-        conns += [f".a{i}(ar[{i}])" for i in range(len(extra))]
+    conns += [f".s{j}(lift_q[{j}])" for j in range(n)] + [f".n{j}(lift_d[{j}])" for j in range(n)]
+    if arst_nets:
+        top.append(f"  wire [{len(arst_nets) - 1}:0] ar;")
+        conns += [f".a{i}(ar[{i}])" for i in range(len(arst_nets))]
     top.append(f"  nsl_all u({', '.join(conns)});")
+    active = {q: f"(ar[{arst_index[b]}] == 1'b{pol})" for q, (b, pol, _) in net.arst.items()}
+    # Reset overrides the Q seen by the logic and the value stored at the next edge.
+    for j, q in enumerate(qs):
+        current, nxt = f"st[{j}]", f"lift_d[{j}]"
+        if q in active:
+            reset_value = f"1'b{net.arst[q][2]}"
+            current = f"{active[q]} ? {reset_value} : {current}"
+            nxt = f"{active[q]} ? {reset_value} : {nxt}"
+        top += [f"  assign lift_q[{j}] = {current};", f"  assign lift_next[{j}] = {nxt};"]
     clk_name = bit_name[clock]
-    top.append(f"  always @(posedge {clk_name}) st <= nx;")
+    top.append(f"  always @(posedge {clk_name}) st <= lift_next;")
     idx = {q: j for j, q in enumerate(qs)}
-    qw = "{" + ", ".join(f"st[{idx[b]}]" for b in reversed(word)) + "}"
-    nw = "{" + ", ".join(f"nx[{idx[b]}]" for b in reversed(word)) + "}"
+    qw = "{" + ", ".join(f"lift_q[{idx[b]}]" for b in reversed(word)) + "}"
+    nw = "{" + ", ".join(f"lift_next[{idx[b]}]" for b in reversed(word)) + "}"
     step = f"qw + {w}'d1" if s == 1 else f"qw - {w}'d1"
-    active = [f"(ar[{i}] == 1'b{net_pol(net, word, b)})" for i, b in enumerate(extra)]
+    word_resets = dict.fromkeys(active[q] for q in word if q in active)
     top += [f"  wire [{w - 1}:0] qw = {qw};", f"  wire [{w - 1}:0] nw = {nw};",
             f"  wire viol = !((nw == qw) || (nw == {step}) || (nw == {w}'d0));",
-            f"  assign bad = viol{''.join(' && !' + a for a in active)};", "endmodule", ""]
+            f"  assign bad = viol{''.join(' && !' + a for a in word_resets)};", "endmodule", ""]
     return "\n".join(lines + top), data, qs
 
 
@@ -71,8 +80,16 @@ def sig_of(net, data, qs, bit):
     return f"g{bit}"
 
 
-def net_pol(net, word, arst_net):
-    return next(net.arst[q][1] for q in word if q in net.arst and net.arst[q][0] == arst_net)
+def _async_reset_order(net, data, qs):
+    """Order async flops so reset cones see any upstream async Q already forced."""
+    leaves = set(data) | set(qs)
+    memo = {}
+    dependencies = {q: v2.support(net, b, leaves, memo) & net.arst.keys()
+                    for q, (b, _, _) in net.arst.items()}
+    try:
+        return tuple(TopologicalSorter(dependencies).static_order())
+    except CycleError as exc:
+        raise v2.Unsupported("combinational feedback through asynchronous reset") from exc
 
 
 ROW = re.compile(r"^\s+(\d+)\s+\\?(\S+)\s+(\S+)\s+(\S+)\s+([01x]+)\s*$")
@@ -128,13 +145,13 @@ def replay(net, clock, word, s, tr, reset):
     init_bits = tr["init"]                                   # MSB first string over st
     solver_init = {qs[j]: int(init_bits[n - 1 - j]) if init_bits and init_bits[n - 1 - j] in "01" else 0
                    for j in range(n)}
-    reset_flops = {q for q in qs if q in net.arst} | set()
+    reset_order = _async_reset_order(net, data, qs)
     out = {}
     for variant in ("solver", "unreset=0", "unreset=1"):
         state = dict(solver_init)
         if variant != "solver":
             v = 0 if variant == "unreset=0" else 1
-            state = {q: (solver_init[q] if q in reset_flops else v) for q in qs}
+            state = {q: (solver_init[q] if q in net.arst else v) for q in qs}
         first = None
         for t, step_inputs in enumerate(tr["inputs"]):
             values = {b: 0 for b in data}
@@ -145,17 +162,15 @@ def replay(net, clock, word, s, tr, reset):
                     if b is not None and b in values:
                         values[b] = int(binary[width - 1 - i]) if binary[width - 1 - i] in "01" else 0
             values.update(state)
+            forced = {}
+            for q in reset_order:
+                a_net, pol, val = net.arst[q]
+                if net.evaluate(values, [a_net], 1)[0] == pol:
+                    values[q] = forced[q] = val
             nxt = dict(zip(qs, net.evaluate(values, [dof[q] for q in qs], 1)))
-            arst_on = False
-            for q in qs:
-                if q in net.arst:
-                    a_net, pol, val = net.arst[q]
-                    a = values[a_net] if a_net in values else net.evaluate(values, [a_net], 1)[0]
-                    if (a & 1) == pol:
-                        nxt[q] = val
-                        if q in word:
-                            arst_on = True
-            qw = sum(state[b] << i for i, b in enumerate(word))
+            nxt.update(forced)
+            arst_on = any(q in forced for q in word)
+            qw = sum(values[b] << i for i, b in enumerate(word))
             nw = sum((nxt[b] & 1) << i for i, b in enumerate(word))
             w = len(word)
             ok = nw in (qw, (qw + s) % (1 << w), 0)

@@ -1,0 +1,541 @@
+{
+  "bound": 8,
+  "cases": [
+    {
+      "case": "nangate45_prescaler_default",
+      "search": {
+        "result": "none within bound",
+        "seconds": 0.03,
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/codex_trace_test/nangate45_prescaler_default_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 9 -prove-skip 1 -prove bad 0 -set-at 1 rst_n 0 -set-at 1 clear 1 -set-at 1 tick 0 -show-inputs -show-regs -timeout 60 seq"
+      },
+      "directed_replay": {
+        "solver": null,
+        "unreset=0": null,
+        "unreset=1": null
+      }
+    },
+    {
+      "case": "nangate45_cascaded_reset_default",
+      "search": {
+        "result": "found",
+        "seconds": 0.04,
+        "inputs": [
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "1",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "1",
+            "reset_gate": "1",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "1"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "1",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          }
+        ],
+        "init": "1000",
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/codex_trace_test/nangate45_cascaded_reset_default_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 9 -prove-skip 1 -prove bad 0 -set-at 1 set_arm 0 -set-at 1 reset_gate 0 -set-at 1 clear 1 -set-at 1 flag_d 0 -set-at 1 tick 0 -show-inputs -show-regs -timeout 60 seq"
+      },
+      "replay": {
+        "solver": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 2
+        },
+        "unreset=0": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 2
+        },
+        "unreset=1": {
+          "edge_after_reset": 1,
+          "q": 0,
+          "n": 2
+        }
+      },
+      "directed_replay": {
+        "solver": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 2
+        },
+        "unreset=0": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 2
+        },
+        "unreset=1": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 2
+        }
+      }
+    },
+    {
+      "case": "nangate45_mixed_word_default",
+      "search": {
+        "result": "none within bound",
+        "seconds": 0.02,
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/codex_trace_test/nangate45_mixed_word_default_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 9 -prove-skip 1 -prove bad 0 -set-at 1 rst 1 -set-at 1 clear 1 -set-at 1 en 0 -show-inputs -show-regs -timeout 60 seq"
+      },
+      "directed_replay": {
+        "solver": null,
+        "unreset=0": null,
+        "unreset=1": null
+      }
+    },
+    {
+      "case": "nangate45_prescaler_amap",
+      "search": {
+        "result": "none within bound",
+        "seconds": 0.04,
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/codex_trace_test/nangate45_prescaler_amap_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 9 -prove-skip 1 -prove bad 0 -set-at 1 rst_n 0 -set-at 1 clear 1 -set-at 1 tick 0 -show-inputs -show-regs -timeout 60 seq"
+      },
+      "directed_replay": {
+        "solver": null,
+        "unreset=0": null,
+        "unreset=1": null
+      }
+    },
+    {
+      "case": "nangate45_cascaded_reset_amap",
+      "search": {
+        "result": "found",
+        "seconds": 0.03,
+        "inputs": [
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "1",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "1"
+          },
+          {
+            "set_arm": "1",
+            "reset_gate": "1",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "1"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          }
+        ],
+        "init": "1110",
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/codex_trace_test/nangate45_cascaded_reset_amap_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 9 -prove-skip 1 -prove bad 0 -set-at 1 set_arm 0 -set-at 1 reset_gate 0 -set-at 1 clear 1 -set-at 1 flag_d 0 -set-at 1 tick 0 -show-inputs -show-regs -timeout 60 seq"
+      },
+      "replay": {
+        "solver": {
+          "edge_after_reset": 2,
+          "q": 1,
+          "n": 3
+        },
+        "unreset=0": {
+          "edge_after_reset": 2,
+          "q": 1,
+          "n": 3
+        },
+        "unreset=1": {
+          "edge_after_reset": 2,
+          "q": 1,
+          "n": 3
+        }
+      },
+      "directed_replay": {
+        "solver": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 2
+        },
+        "unreset=0": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 2
+        },
+        "unreset=1": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 2
+        }
+      }
+    },
+    {
+      "case": "nangate45_mixed_word_amap",
+      "search": {
+        "result": "none within bound",
+        "seconds": 0.03,
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/codex_trace_test/nangate45_mixed_word_amap_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 9 -prove-skip 1 -prove bad 0 -set-at 1 rst 1 -set-at 1 clear 1 -set-at 1 en 0 -show-inputs -show-regs -timeout 60 seq"
+      },
+      "directed_replay": {
+        "solver": null,
+        "unreset=0": null,
+        "unreset=1": null
+      }
+    },
+    {
+      "case": "sky130hd_prescaler_default",
+      "search": {
+        "result": "none within bound",
+        "seconds": 0.03,
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/codex_trace_test/sky130hd_prescaler_default_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 9 -prove-skip 1 -prove bad 0 -set-at 1 rst_n 0 -set-at 1 clear 1 -set-at 1 tick 0 -show-inputs -show-regs -timeout 60 seq"
+      },
+      "directed_replay": {
+        "solver": null,
+        "unreset=0": null,
+        "unreset=1": null
+      }
+    },
+    {
+      "case": "sky130hd_cascaded_reset_default",
+      "search": {
+        "result": "found",
+        "seconds": 0.03,
+        "inputs": [
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "1",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "1",
+            "flag_d": "0",
+            "tick": "1"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "1",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "1"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "1",
+            "flag_d": "0",
+            "tick": "1"
+          },
+          {
+            "set_arm": "1",
+            "reset_gate": "1",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "1"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "1"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          }
+        ],
+        "init": "0000",
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/codex_trace_test/sky130hd_cascaded_reset_default_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 9 -prove-skip 1 -prove bad 0 -set-at 1 set_arm 0 -set-at 1 reset_gate 0 -set-at 1 clear 1 -set-at 1 flag_d 0 -set-at 1 tick 0 -show-inputs -show-regs -timeout 60 seq"
+      },
+      "replay": {
+        "solver": {
+          "edge_after_reset": 5,
+          "q": 0,
+          "n": 2
+        },
+        "unreset=0": {
+          "edge_after_reset": 5,
+          "q": 0,
+          "n": 2
+        },
+        "unreset=1": {
+          "edge_after_reset": 5,
+          "q": 0,
+          "n": 2
+        }
+      },
+      "directed_replay": {
+        "solver": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 2
+        },
+        "unreset=0": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 2
+        },
+        "unreset=1": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 2
+        }
+      }
+    },
+    {
+      "case": "sky130hd_mixed_word_default",
+      "search": {
+        "result": "none within bound",
+        "seconds": 0.02,
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/codex_trace_test/sky130hd_mixed_word_default_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 9 -prove-skip 1 -prove bad 0 -set-at 1 rst 1 -set-at 1 clear 1 -set-at 1 en 0 -show-inputs -show-regs -timeout 60 seq"
+      },
+      "directed_replay": {
+        "solver": null,
+        "unreset=0": null,
+        "unreset=1": null
+      }
+    },
+    {
+      "case": "sky130hd_prescaler_amap",
+      "search": {
+        "result": "none within bound",
+        "seconds": 0.03,
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/codex_trace_test/sky130hd_prescaler_amap_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 9 -prove-skip 1 -prove bad 0 -set-at 1 rst_n 0 -set-at 1 clear 1 -set-at 1 tick 0 -show-inputs -show-regs -timeout 60 seq"
+      },
+      "directed_replay": {
+        "solver": null,
+        "unreset=0": null,
+        "unreset=1": null
+      }
+    },
+    {
+      "case": "sky130hd_cascaded_reset_amap",
+      "search": {
+        "result": "found",
+        "seconds": 0.03,
+        "inputs": [
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "1",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "1",
+            "reset_gate": "1",
+            "clear": "1",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "1",
+            "reset_gate": "1",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "1"
+          },
+          {
+            "set_arm": "1",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "0",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "1"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "1",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "1",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "1",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          },
+          {
+            "set_arm": "0",
+            "reset_gate": "1",
+            "clear": "0",
+            "flag_d": "0",
+            "tick": "0"
+          }
+        ],
+        "init": "0111",
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/codex_trace_test/sky130hd_cascaded_reset_amap_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 9 -prove-skip 1 -prove bad 0 -set-at 1 set_arm 0 -set-at 1 reset_gate 0 -set-at 1 clear 1 -set-at 1 flag_d 0 -set-at 1 tick 0 -show-inputs -show-regs -timeout 60 seq"
+      },
+      "replay": {
+        "solver": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 2
+        },
+        "unreset=0": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 2
+        },
+        "unreset=1": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 2
+        }
+      },
+      "directed_replay": {
+        "solver": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 2
+        },
+        "unreset=0": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 2
+        },
+        "unreset=1": {
+          "edge_after_reset": 2,
+          "q": 0,
+          "n": 2
+        }
+      }
+    },
+    {
+      "case": "sky130hd_mixed_word_amap",
+      "search": {
+        "result": "none within bound",
+        "seconds": 0.02,
+        "cmd": "read_verilog pilot/counter_pilot/results_boundary/codex_trace_test/sky130hd_mixed_word_amap_seq.v; hierarchy -top seq; flatten; proc; async2sync; opt_clean; sat -seq 9 -prove-skip 1 -prove bad 0 -set-at 1 rst 1 -set-at 1 clear 1 -set-at 1 en 0 -show-inputs -show-regs -timeout 60 seq"
+      },
+      "directed_replay": {
+        "solver": null,
+        "unreset=0": null,
+        "unreset=1": null
+      }
+    }
+  ]
+}
