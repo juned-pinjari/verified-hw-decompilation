@@ -13,6 +13,7 @@ emit_c(): the lifted module for a form (one or two class-C words), written as
           if (count) q <= q +/- 1; else if (next == 0) q <= 0;  (otherwise hold)
           so the equivalence proof fails if the step rule does not hold.
 """
+import random
 import re
 from graphlib import CycleError, TopologicalSorter
 
@@ -122,8 +123,24 @@ def trace(net, clock, word, s, reset, bound, work, label):
         table = parse_seq(out)
         steps = sorted(table)
         inputs = [{nm: table[t][nm] for nm in in_ports if nm in table[t]} for t in steps]
-        init = table[steps[0]].get("st")
-        return {"result": "found", "seconds": round(secs, 2), "inputs": inputs, "init": init, "cmd": cmd}
+        init = table[steps[0]].get("st") if steps else None
+        widths = {nm: len(p["bits"]) for nm, p in net.ports.items()}
+        problems = []                                 # a trace is usable only if it is complete and follows the reset protocol
+        if steps != list(range(1, bound + 2)):
+            problems.append("missing time steps")
+        if not init or len(init) != len(qs) or set(init) - set("01"):
+            problems.append("initial state incomplete")
+        for t, vec in enumerate(inputs):
+            if set(vec) != set(in_ports) or any(len(v) != widths[nm] or set(v) - set("01") for nm, v in vec.items()):
+                problems.append(f"inputs incomplete at step {t + 1}")
+                break
+        if inputs and not problems:
+            want = {nm: (format(int(reset[nm]), f"0{widths[nm]}b") if nm in reset else "0" * widths[nm])
+                    for nm in in_ports}
+            if inputs[0] != want:
+                problems.append("first step does not follow the reset protocol")
+        return {"result": "found" if not problems else "found but trace incomplete", "problems": problems,
+                "seconds": round(secs, 2), "inputs": inputs, "init": init, "cmd": cmd}
     if code == 0 and "SUCCESS!" in out:
         return {"result": "none within bound", "seconds": round(secs, 2), "cmd": cmd}
     return {"result": "unknown", "seconds": round(secs, 2), "timeout": "TIMEOUT" in out or code is None, "cmd": cmd}
@@ -147,11 +164,15 @@ def replay(net, clock, word, s, tr, reset):
                    for j in range(n)}
     reset_order = _async_reset_order(net, data, qs)
     out = {}
-    for variant in ("solver", "unreset=0", "unreset=1"):
+    rng = random.Random(7)
+    variants = ["solver", "unreset=0", "unreset=1"] + [f"unreset=random{i}" for i in range(8)]
+    for variant in variants:
         state = dict(solver_init)
-        if variant != "solver":
+        if variant in ("unreset=0", "unreset=1"):
             v = 0 if variant == "unreset=0" else 1
             state = {q: (solver_init[q] if q in net.arst else v) for q in qs}
+        elif variant != "solver":                            # mixed initial values for unreset flip-flops
+            state = {q: (solver_init[q] if q in net.arst else rng.getrandbits(1)) for q in qs}
         first = None
         for t, step_inputs in enumerate(tr["inputs"]):
             values = {b: 0 for b in data}

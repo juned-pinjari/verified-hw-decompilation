@@ -73,9 +73,19 @@ def evaluate(tag, lib, mapped, norm, words, reset, reset_na, bound, work):
         m = r["merge"]
         if m.get("step") == "fails":
             tr = T.trace(net, ch.clock, list(bits), s, reset, bound, work, f"{tag}_w{wi}")
-            if tr["result"] == "found":
+            if tr["result"] == "found":                # complete and follows the reset protocol (checked in trace)
                 tr["replay"] = T.replay(net, ch.clock, list(bits), s, tr, reset)
+                # a trace counts only if the independent replay reproduces it from the solver's initial values
+                tr["confirmed"] = tr["replay"].get("solver") is not None
+                tr["initial_value_dependence"] = len({json.dumps(v, sort_keys=True)
+                                                      for v in tr["replay"].values()}) > 1
+                if not tr["confirmed"]:
+                    tr["result"] = "found but not reproduced by replay"
             r["merge"]["reset_trace"] = tr
+            refined = ("replayed reset trace" if tr.get("confirmed") else "arbitrary state only")
+            for c in r["cuts"]:
+                if c["evidence"] == "step violation":
+                    c["evidence"] = f"step violation, {refined}"
         if m["admissible"] == "yes":
             m["proof"] = prove([(bits, s)], f"w{wi}_merge")
         for c in r["cuts"]:
@@ -89,12 +99,19 @@ def evaluate(tag, lib, mapped, norm, words, reset, reset_na, bound, work):
                                             "log": ch.log}}
 
 
-def bit_map(regs, names):
-    """Chain bits by register name; None if a register is missing or bits repeat (bit map incomplete)."""
-    if any(r not in regs for r in names):
+def bit_map(module, names):
+    """Chain bits by register name from the raw netnames; None (bit map incomplete) if a register is missing,
+    or any of its bits is a constant, not a flip-flop output, or repeated."""
+    flops = {q for _, q, _ in v2.NetlistV2(module).ffs}
+    bits = []
+    for r in names:
+        nn = module["netnames"].get(r)
+        if nn is None:
+            return None
+        bits += nn["bits"]
+    if not all(isinstance(b, int) and b in flops for b in bits) or len(bits) != len(set(bits)):
         return None
-    bits = [b for r in names for b in regs[r]]
-    return bits if len(bits) == len(set(bits)) and all(isinstance(b, int) for b in bits) else None
+    return bits
 
 
 def row(name, src, spec, lib, config, work):
@@ -118,7 +135,7 @@ def row(name, src, spec, lib, config, work):
     v3_words = [(g["q_bits"], g["step"]) for g in rec.get("registers", [])]
     chains, chain_words = [], []
     for names, direction, label in spec["chains"]:
-        bits = bit_map(regs, names)
+        bits = bit_map(module, names)
         chains.append({"registers": names, "direction": direction, "label": label,
                        "bit_map": "complete" if bits else "incomplete"})
         if bits:
@@ -158,6 +175,17 @@ def main():
         want = fz.get(key) if key else fz["files"]["boundary_manifest.py"]
         if want != flows.sha256(HERE / (key or "boundary_manifest.py")):
             raise SystemExit(f"{f} does not match; refused")
+    # inputs and tools pinned when the manifest was frozen: real sources, cell models, Liberty, Yosys, ABC
+    mf = json.loads((HERE / "FREEZE_BOUNDARY_MANIFEST.json").read_text())
+    for key, want in mf["files"].items():
+        path = run_real.SRC / key[5:] if key.startswith("orfs:") else HERE / key
+        if key.startswith(("orfs:", "models/")) and flows.sha256(path) != want:
+            raise SystemExit(f"{key} differs from FREEZE_BOUNDARY_MANIFEST.json; refused")
+    if [library.check_pins(lib) for lib in library.LIBRARIES] != mf["library_pins"]:
+        raise SystemExit("Yosys, Liberty or flip-flop model differs from FREEZE_BOUNDARY_MANIFEST.json; refused")
+    import pdr_proof
+    if pdr_proof.ABC_SHA256 != mf["abc_sha256"] or flows.sha256(pdr_proof.abc_binary()) != mf["abc_sha256"]:
+        raise SystemExit("ABC differs from FREEZE_BOUNDARY_MANIFEST.json; refused")
     v3f = json.loads(rc.FREEZE.read_text())
     if {k: v3f.get(k) for k in rc.FROZEN_FILES} != {f: flows.sha256(HERE / f) for f in rc.FROZEN_FILES}:
         raise SystemExit("counter-v3 differs from its freeze; refused")
@@ -187,7 +215,7 @@ def main():
                         print(f"{lib.name:9} {name:16} {config:7} {grp[:2]} {'+'.join(sorted({n.split('[')[0] for n in res['names']}))}"
                               f" w={len(res['bits'])} merge={m['admissible']}/{m.get('failure')}"
                               f" trace={m.get('reset_trace', {}).get('result')}"
-                              f" cuts={[(c['k'], c['verdict']) for c in res['cuts'] if c['verdict'] != 'neither']}"
+                              f" cuts={[(c['k'], c['verdict'] + (' [' + c['evidence'] + ']' if c.get('evidence') else '')) for c in res['cuts'] if c['verdict'] != 'neither']}"
                               f" src={r['source_proof']}", flush=True)
     (OUT / ("qualification.json" if args.qualify else "evaluation.json")).write_text(json.dumps(
         {"hashes": hashes, "settings": M.SETTINGS, "prediction": M.PREDICTION,

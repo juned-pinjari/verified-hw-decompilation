@@ -25,13 +25,14 @@ import flows
 import recognize_counters as v2
 from recognize_v3 import Unsupported, VERILOG
 
-RULES_VERSION = "boundary-c1"
+RULES_VERSION = "boundary-c2"
 QUERY_TIMEOUT = 60          # seconds per SAT instance (manifest setting)
 PROCESS_TIMEOUT = 180       # seconds per yosys process (manifest setting)
 
 
-def nsl_text(net, data, qs, word):
-    """Next-state logic of `word` as a module over every input (di*) and flip-flop output (s*)."""
+def nsl_text(net, data, qs, word, extra=()):
+    """Next-state logic of `word` as a module over every input (di*) and flip-flop output (s*).
+    `extra` nets are exposed as outputs x0, x1, ... (used for async reset nets)."""
     dof = {q: d for _, q, d in net.ffs}
     names = {b: f"di{i}" for i, b in enumerate(data)}
     names.update({q: f"s{j}" for j, q in enumerate(qs)})
@@ -44,12 +45,15 @@ def nsl_text(net, data, qs, word):
             return "1'b" + bit
         return names[bit]
     w = len(word)
-    ports = [f"di{i}" for i in range(len(data))] + [f"s{j}" for j in range(len(qs))] + [f"n{k}" for k in range(w)]
+    ports = ([f"di{i}" for i in range(len(data))] + [f"s{j}" for j in range(len(qs))] + [f"n{k}" for k in range(w)]
+             + [f"x{i}" for i in range(len(extra))])
     lines = [f"module nsl({', '.join(ports)});"]
     lines += [f"  input wire di{i};" for i in range(len(data))] + [f"  input wire s{j};" for j in range(len(qs))]
     lines += [f"  output wire n{k};" for k in range(w)] + [f"  wire {names[y]};" for y in net.gates]
     lines += [f"  assign {names[y]} = " + VERILOG[k].format(**{p: sig(b) for p, b in ins.items()}) + ";"
               for y, (k, ins) in net.gates.items()]
+    lines += [f"  output wire x{i};" for i in range(len(extra))]
+    lines += [f"  assign x{i} = {sig(b)};" for i, b in enumerate(extra)]
     lines += [f"  assign n{k} = {sig(dof[q])};" for k, q in enumerate(word)] + ["endmodule", ""]
     return lines
 
@@ -58,25 +62,30 @@ def query_text(net, data, qs, word, s, which):
     """which = 'step': module step(..., q, ok), prove ok = 1.  which = 'wit': module wit(..., wit), find wit = 1."""
     w = len(word)
     cidx = {q: k for k, q in enumerate(word)}
+    arst = net.arst.get(word[0])            # the structural check guarantees one shared async reset, or none
+    extra = [arst[0]] if arst else []
     head_ports = [f"di{i}" for i in range(len(data))] + [f"s{j}" for j in range(len(qs)) if qs[j] not in cidx]
     head = ([f"  input wire di{i};" for i in range(len(data))]
             + [f"  input wire s{j};" for j in range(len(qs)) if qs[j] not in cidx])
     conns = [f".di{i}(di{i})" for i in range(len(data))]
     conns += [f".s{j}(q[{cidx[q]}])" if q in cidx else f".s{j}(s{j})" for j, q in enumerate(qs)]
     conns += [f".n{k}(n[{k}])" for k in range(w)]
+    if arst:
+        conns.append(".x0(ar)")
+    reset_on = f"(ar == 1'b{arst[1]})" if arst else "1'b0"
     step = f"q + {w}'d1" if s == 1 else f"q - {w}'d1"
     if which == "step":
         body = ([f"module step({', '.join(head_ports + ['q', 'ok'])});"] + head
-                + [f"  input wire [{w - 1}:0] q;", "  output wire ok;", f"  wire [{w - 1}:0] n;",
+                + [f"  input wire [{w - 1}:0] q;", "  output wire ok;", f"  wire [{w - 1}:0] n;", "  wire ar;",
                    f"  nsl u({', '.join(conns)});",
-                   f"  assign ok = (n == q) || (n == {step}) || (n == {w}'d0);", "endmodule", ""])
+                   f"  assign ok = {reset_on} || (n == q) || (n == {step}) || (n == {w}'d0);", "endmodule", ""])
     else:
         pat = (f"{{1'b0, {{{w - 1}{{1'b1}}}}}}" if w > 1 else "1'b0") if s == 1 else \
               (f"{{1'b1, {w - 1}'d0}}" if w > 1 else "1'b1")
         body = ([f"module wit({', '.join(head_ports + ['wit'])});"] + head
-                + ["  output wire wit;", f"  wire [{w - 1}:0] q = {pat};", f"  wire [{w - 1}:0] n;",
-                   f"  nsl u({', '.join(conns)});", f"  assign wit = n == {step};", "endmodule", ""])
-    return "\n".join(nsl_text(net, data, qs, word) + body)
+                + ["  output wire wit;", f"  wire [{w - 1}:0] q = {pat};", f"  wire [{w - 1}:0] n;", "  wire ar;",
+                   f"  nsl u({', '.join(conns)});", f"  assign wit = !{reset_on} && (n == {step});", "endmodule", ""])
+    return "\n".join(nsl_text(net, data, qs, word, extra) + body)
 
 
 SHOW = re.compile(r"^\s+\\?(\S+)\s+(\d+|-+)\s+(\S+)\s+([01x]+)\s*$")
@@ -135,16 +144,21 @@ class Checker:
         else:
             result = "unknown"
         if (which == "step" and result == "fails") or (which == "wit" and result == "holds"):
-            model = self.decode(parse_model(out), word)
+            model = self.decode(parse_model(out), word, s, which)
+            if not model.get("validated"):            # evidence that does not re-check is not evidence
+                result = "unknown"
         self.log.append({"check": which, "flops": [self.qs.index(q) for q in word],
                          "direction": "up" if s == 1 else "down", "result": result, "seconds": round(secs, 2),
-                         "timeout": result == "unknown" and ("TIMEOUT" in out or code is None)})
+                         "timeout": result == "unknown" and ("TIMEOUT" in out or code is None),
+                         "unvalidated_model": bool(model) and not model.get("validated")})
         path.unlink()
         self.cache[key] = (result, model)
         return result, model
 
-    def decode(self, vals, word):
-        """Model -> {'q': word value, 'inputs': {port[bit]: v}, 'state': {flop index: v}, 'n': next word value}."""
+    def decode(self, vals, word, s, which):
+        """Model -> {'q', 'inputs', 'state', 'n', 'validated'}. Re-evaluates the netlist on the decoded values
+        (missing assignments set to 0) and marks the model validated only if it really shows a step-rule
+        violation (step) or a carry (wit) with the word's async reset inactive."""
         names = {f"di{i}": b for i, b in enumerate(self.data)}
         port_of = {b: f"{p}[{i}]" for p, i, b in self.net.inputs}
         inputs, state = {}, {}
@@ -153,17 +167,27 @@ class Checker:
                 inputs[port_of[names[k]]] = int(v)
             elif k.startswith("s") and k[1:].isdigit() and v in "01":
                 state[int(k[1:])] = int(v)
-        q = int(vals["q"], 2) if "q" in vals and set(vals["q"]) <= set("01") else None
-        model = {"inputs": inputs, "state": state}
-        if q is not None:
-            model["q"] = q
-            values = {b: 0 for b in self.data + self.qs}
-            values.update({self.data[int(k[2:])]: int(v) for k, v in vals.items()
-                           if k.startswith("di") and v in "01"})
-            values.update({self.qs[i]: v for i, v in state.items()})
-            values.update({b: (q >> i) & 1 for i, b in enumerate(word)})
-            nxt = self.net.evaluate(values, [self.dof[b] for b in word], 1)
-            model["n"] = sum((v & 1) << i for i, v in enumerate(nxt))
+        w = len(word)
+        if which == "step":
+            q = int(vals["q"], 2) if "q" in vals and set(vals["q"]) <= set("01") else None
+        else:
+            q = ((1 << (w - 1)) - 1) if s == 1 else (1 << (w - 1))
+        model = {"inputs": inputs, "state": state, "validated": False}
+        if q is None:
+            return model
+        model["q"] = q
+        values = {b: 0 for b in self.data + self.qs}
+        values.update({self.data[int(k[2:])]: int(v) for k, v in vals.items()
+                       if k.startswith("di") and k[2:].isdigit() and v in "01"})
+        values.update({self.qs[i]: v for i, v in state.items()})
+        values.update({b: (q >> i) & 1 for i, b in enumerate(word)})
+        nxt = self.net.evaluate(values, [self.dof[b] for b in word], 1)
+        n = sum((v & 1) << i for i, v in enumerate(nxt))
+        model["n"] = n
+        arst = self.net.arst.get(word[0])
+        reset_on = bool(arst) and (self.net.evaluate(values, [arst[0]], 1)[0] & 1) == arst[1]
+        stepped = (q + s) % (1 << w)
+        model["validated"] = (not reset_on) and ((n not in (q, stepped, 0)) if which == "step" else n == stepped)
         return model
 
     def structural(self, word):
@@ -177,12 +201,13 @@ class Checker:
             return {"structural": st, "admissible": "no"}
         step, cex = self.query(word, s, "step")
         wit, wmodel = self.query(word, s, "wit") if step != "fails" else ("skipped", None)
-        if step == "holds" and wit == "holds":
-            adm = "yes"
-        elif step == "fails" or wit == "fails":
-            adm = "no"
-        else:
+        # strict timeout rule (manifest): any unknown query makes the word's membership unknown
+        if step == "unknown" or wit == "unknown":
             adm = "unknown"
+        elif step == "holds" and wit == "holds":
+            adm = "yes"
+        else:
+            adm = "no"
         out = {"step": step, "witness": wit, "admissible": adm, "boolean": len(word) == 1}
         if cex:
             out["counterexample"] = cex
@@ -199,7 +224,7 @@ class Checker:
             adm = {merge["admissible"], lo["admissible"], up["admissible"]}
             split_adm = ("yes" if lo["admissible"] == up["admissible"] == "yes" else
                          "no" if "no" in (lo["admissible"], up["admissible"]) else "unknown")
-            if "unknown" in adm and not (merge["admissible"] == "no" and split_adm == "no"):
+            if "unknown" in adm:                  # strict: any unknown part leaves the cut unresolved
                 verdict = "unresolved"
             elif merge["admissible"] == "yes" and split_adm == "yes":
                 verdict = "merge-and-split"
@@ -209,9 +234,16 @@ class Checker:
                 verdict = "merge-only"
             else:
                 verdict = "neither"
-            cuts.append({"k": k, "verdict": verdict, "lower": lo, "upper": up})
+            unknown_parts = [part for part, r in (("merge", merge), ("lower", lo), ("upper", up))
+                             if r["admissible"] == "unknown"]
+            cuts.append({"k": k, "verdict": verdict, "lower": lo, "upper": up, "unknown_parts": unknown_parts})
         merge["failure"] = ("structural" if "structural" in merge else "step violation" if merge.get("step") == "fails"
                             else "no carry witness" if merge.get("witness") == "fails" else None)
+        for c in cuts:
+            # evidence for the verdict; 'split-only' always says why the merge fails (run_boundary refines a
+            # step violation into 'replayed reset trace' or 'arbitrary state only')
+            c["evidence"] = merge["failure"] if c["verdict"] in ("split-only", "neither") else (
+                "a slice has no carry witness" if c["verdict"] == "merge-only" else None)
         return {"merge": merge, "cuts": cuts}
 
 

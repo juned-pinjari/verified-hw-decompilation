@@ -47,7 +47,7 @@ These match the expectations written before running (Codex's definition review a
 
 **Development run** ([boundary_dev4.py](boundary_dev4.py), `results_boundary/development_day4.json`; 6 development designs x 4 configurations + 3 exposed netlists, 1.8 minutes):
 - every admissible form (merges and splits) proven equivalent;
-- **negative control: all 13 non-admissible merges (excluding the structural rejections), emitted as class-C RTL, were proven inequivalent**, so the proofs do test the claim;
+- **negative control: all 14 non-admissible merges (excluding the structural rejections), emitted as class-C RTL, were proven inequivalent**, so the proofs do test the claim (corrected from 13 after Codex's review; the JSON always had 14);
 - every step violation got a reset trace and a replay, except `neg_rare_shift`: its violation needs two wraps of a 12-bit timer (over 4,000 cycles), so it is "none within bound" and its reachability is unresolved, as the rules require;
 - all replays agree across the three initial-value variants (no dependence on unreset flip-flops).
 
@@ -69,3 +69,29 @@ Pre-registered rule: continue only if, within budget, a fresh cascade proves bot
 All parts of the rule hold on all four configurations, so the experiment **continues**. Both outcomes match the recorded prediction (kick: "split-only with a reset trace of at most 2 cycles"). These two designs are excluded from the final scores, as pre-registered.
 
 Caveat: both qualification designs were written by us and are small; passing here shows the pipeline works as designed, not that it generalizes. The held-out designs and the two untouched real modules test that.
+
+## 13 December 2026: review findings fixed, checker re-frozen
+
+Before the held-out run, Codex reviewed the frozen checker ([review](../../docs/direction-2026-12/codex-checker-review.md)) and found two blocking bugs and several gaps. **The held-out cases had not been run**, so fixing and re-freezing does not touch any held-out result. The first freeze is kept as `FREEZE_BOUNDARY_CHECKER_v1.json` and the first qualification run as `results_boundary/qualification_v1.json`.
+
+| Finding | Fix | By |
+|---|---|---|
+| 1 (blocking): async resets were not applied in the trace model, so the search could start from a stale state after reset and report impossible traces | Async reset forces the flip-flop value in both the SAT trace model and the replay; reset feedback loops rejected | Codex (reviewed by Claude) |
+| 2 (blocking): a trace was reported as found even if the replay did not reproduce it | A trace counts only if it is complete, its first step follows the reset protocol, and the replay reproduces it from the solver's initial values; replay also runs from 8 random mixed initial states | Claude |
+| 3: reset duration ambiguous | No protocol change. Reset is applied on the first step only; from the second step on, the reset input is free like every other input and may stay asserted or be re-asserted (steps with the word's own async reset active are never counted) | documented |
+| 4: arbitrary-state queries did not exclude async-reset steps | Step-rule and witness queries ignore steps with the word's async reset active (brute-force reference updated to match) | Claude |
+| 5: timeouts could end in a rejection; evidence kind not reported | Strict rule: any unknown query makes the word's membership unknown and the cut `unresolved`. Every cut records its evidence kind and unknown parts | Claude |
+| 6: counterexamples were not re-checked; bit maps could silently drop bits | Every counterexample and witness is re-evaluated; anything that does not re-check becomes unknown. Bit maps read raw register bits and reject constants, non-flip-flop and repeated bits | Claude |
+| 7: freeze did not cover real sources and tools | The driver refuses to run unless the ORFS sources, cell models, Liberty files, Yosys, flip-flop models and ABC match the manifest freeze | Claude |
+| 8: log said 13 negative controls | Corrected to 14 | Claude |
+
+**Evidence the old code was wrong:** on Codex's async-reset prescaler design the pre-fix trace search reported a violation in all four configurations where none is reachable; in two of them the pre-fix replay (with the same flaw) "confirmed" it.
+
+**Codex re-reviewed the fixes** twice; its last check found no remaining blocker.
+
+**Re-run on the final code** (code hashes checked before and after):
+- SAT vs brute force: 251/251 agree, 0 unknown.
+- Full pipeline on development cases: 67/67 admissible forms proven equivalent; 14/14 negative controls proven inequivalent; 13 traces complete and replayed, 1 none within bound; no initial-value dependence (including 8 random mixed starts).
+- Codex's async-reset tests: 12/12.
+
+**Checker re-frozen** (`FREEZE_BOUNDARY_CHECKER.json`, rules `boundary-c2`). **Qualification re-run** on the re-frozen checker (1.4 minutes): same outcome as before. `bnd_cascade` is admissible in both forms at every cut, all proven. The `bnd_kick` merge made by frozen v3 is refuted by a complete, replayed reset trace (0x00 -> 0x11 on edge 1, edge 2 on Sky130 amap) with no initial-value dependence. Its split is proven, and there are 0 unknown queries. The continue decision stands.

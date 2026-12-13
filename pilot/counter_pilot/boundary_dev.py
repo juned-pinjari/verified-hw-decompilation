@@ -88,6 +88,9 @@ def brute(net, data, qs, dof, word, s):
     for b in word:
         cone |= v2.support(net, dof[b], leaves, memo)
     cone |= set(word)
+    arst = net.arst.get(word[0])                     # step rule is evaluated with the async reset inactive
+    if arst:
+        cone |= v2.support(net, arst[0], leaves, memo) if not isinstance(arst[0], str) else set()
     cone = sorted(cone, key=str)
     if len(cone) > MAX_ENUM:
         return None
@@ -102,18 +105,22 @@ def brute(net, data, qs, dof, word, s):
             pattern |= ((1 << period) - 1) << start
         values[b] = pattern & mask
     nxt = net.evaluate(values, [dof[b] for b in word], mask)
+    active = 0
+    if arst:
+        a = net.evaluate(values, [arst[0]], mask)[0]
+        active = a if arst[1] else ~a & mask
     q = [values[b] for b in word]
     ok = v2.modes(q, nxt, s, mask)
     count, hold, load = ok
     zero = mask
     for v in nxt:
         zero &= ~v & mask
-    step = "holds" if (load & ~zero & mask) == 0 else "fails"
+    step = "holds" if (load & ~zero & ~active & mask) == 0 else "fails"
     pat = [(1 if i < w - 1 else 0) for i in range(w)] if s == 1 else [(1 if i == w - 1 else 0) for i in range(w)]
     sel = mask
     for b, p in zip(word, pat):
         sel &= values[b] if p else ~values[b] & mask
-    wit = "holds" if (count & sel) else "fails"
+    wit = "holds" if (count & sel & ~active) else "fails"
     return step, wit
 
 

@@ -41,7 +41,7 @@
       ]
      ],
      "negative_control": null,
-     "seconds": 3.2
+     "seconds": 3.3
     }
    ],
    "queries": 18,
@@ -86,7 +86,7 @@
       ]
      ],
      "negative_control": null,
-     "seconds": 3.3
+     "seconds": 3.1
     }
    ],
    "queries": 18,
@@ -176,7 +176,7 @@
       ]
      ],
      "negative_control": null,
-     "seconds": 4.3
+     "seconds": 5.1
     }
    ],
    "queries": 18,
@@ -213,225 +213,43 @@
        "edge_after_reset": 3,
        "q": 2,
        "n": 11
-      }
-     },
-     "cuts": [
-      [
-       1,
-       "neither",
-       null
-      ],
-      [
-       2,
-       "neither",
-       null
-      ],
-      [
-       3,
-       "split-only",
-       "equivalent"
-      ],
-      [
-       4,
-       "neither",
-       null
-      ],
-      [
-       5,
-       "neither",
-       null
-      ]
-     ],
-     "negative_control": {
-      "verdict": "inequivalent",
-      "methods": {
-       "matched_state": "inconclusive",
-       "pdr_zero": "inequivalent",
-       "reset_based": "inequivalent"
-      }
-     },
-     "seconds": 1.1
-    }
-   ],
-   "queries": 17,
-   "unknown": 0
-  },
-  {
-   "case": "nangate45_dev_kick_3_3_amap",
-   "words": [
-    {
-     "bits": [
-      2,
-      1,
-      0,
-      5,
-      4,
-      3
-     ],
-     "merge": "no",
-     "merge_failure": "step violation",
-     "merge_proof": null,
-     "trace": "found",
-     "replay": {
-      "solver": {
-       "edge_after_reset": 4,
-       "q": 2,
-       "n": 11
       },
-      "unreset=0": {
-       "edge_after_reset": 4,
-       "q": 2,
-       "n": 11
-      },
-      "unreset=1": {
-       "edge_after_reset": 4,
-       "q": 2,
-       "n": 11
-      }
-     },
-     "cuts": [
-      [
-       1,
-       "neither",
-       null
-      ],
-      [
-       2,
-       "neither",
-       null
-      ],
-      [
-       3,
-       "split-only",
-       "equivalent"
-      ],
-      [
-       4,
-       "neither",
-       null
-      ],
-      [
-       5,
-       "neither",
-       null
-      ]
-     ],
-     "negative_control": {
-      "verdict": "inequivalent",
-      "methods": {
-       "matched_state": "inconclusive",
-       "pdr_zero": "inequivalent",
-       "reset_based": "inequivalent"
-      }
-     },
-     "seconds": 1.0
-    }
-   ],
-   "queries": 17,
-   "unknown": 0
-  },
-  {
-   "case": "sky130hd_dev_kick_3_3_default",
-   "words": [
-    {
-     "bits": [
-      2,
-      1,
-      0,
-      5,
-      4,
-      3
-     ],
-     "merge": "no",
-     "merge_failure": "step violation",
-     "merge_proof": null,
-     "trace": "found",
-     "replay": {
-      "solver": {
+      "unreset=random0": {
        "edge_after_reset": 3,
        "q": 2,
        "n": 11
       },
-      "unreset=0": {
+      "unreset=random1": {
        "edge_after_reset": 3,
        "q": 2,
        "n": 11
       },
-      "unreset=1": {
-       "edge_after_reset": 3,
-       "q": 2,
-       "n": 11
-      }
-     },
-     "cuts": [
-      [
-       1,
-       "neither",
-       null
-      ],
-      [
-       2,
-       "neither",
-       null
-      ],
-      [
-       3,
-       "split-only",
-       "equivalent"
-      ],
-      [
-       4,
-       "neither",
-       null
-      ],
-      [
-       5,
-       "neither",
-       null
-      ]
-     ],
-     "negative_control": {
-      "verdict": "inequivalent",
-      "methods": {
-       "matched_state": "inconclusive",
-       "pdr_zero": "inequivalent",
-       "reset_based": "inequivalent"
-      }
-     },
-     "seconds": 1.5
-    }
-   ],
-   "queries": 17,
-   "unknown": 0
-  },
-  {
-   "case": "sky130hd_dev_kick_3_3_amap",
-   "words": [
-    {
-     "bits": [
-      2,
-      1,
-      0,
-      5,
-      4,
-      3
-     ],
-     "merge": "no",
-     "merge_failure": "step violation",
-     "merge_proof": null,
-     "trace": "found",
-     "replay": {
-      "solver": {
+      "unreset=random2": {
        "edge_after_reset": 3,
        "q": 2,
        "n": 11
       },
-      "unreset=0": {
+      "unreset=random3": {
        "edge_after_reset": 3,
        "q": 2,
        "n": 11
       },
-      "unreset=1": {
+      "unreset=random4": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random5": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random6": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random7": {
        "edge_after_reset": 3,
        "q": 2,
        "n": 11
@@ -479,6 +297,348 @@
    "unknown": 0
   },
   {
+   "case": "nangate45_dev_kick_3_3_amap",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 4,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=0": {
+       "edge_after_reset": 4,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=1": {
+       "edge_after_reset": 4,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random0": {
+       "edge_after_reset": 4,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random1": {
+       "edge_after_reset": 4,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random2": {
+       "edge_after_reset": 4,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random3": {
+       "edge_after_reset": 4,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random4": {
+       "edge_after_reset": 4,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random5": {
+       "edge_after_reset": 4,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random6": {
+       "edge_after_reset": 4,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random7": {
+       "edge_after_reset": 4,
+       "q": 2,
+       "n": 11
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ],
+      [
+       4,
+       "neither",
+       null
+      ],
+      [
+       5,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 1.2
+    }
+   ],
+   "queries": 17,
+   "unknown": 0
+  },
+  {
+   "case": "sky130hd_dev_kick_3_3_default",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=0": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=1": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random0": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random1": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random2": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random3": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random4": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random5": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random6": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random7": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ],
+      [
+       4,
+       "neither",
+       null
+      ],
+      [
+       5,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 1.4
+    }
+   ],
+   "queries": 17,
+   "unknown": 0
+  },
+  {
+   "case": "sky130hd_dev_kick_3_3_amap",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=0": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=1": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random0": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random1": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random2": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random3": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random4": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random5": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random6": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      },
+      "unreset=random7": {
+       "edge_after_reset": 3,
+       "q": 2,
+       "n": 11
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ],
+      [
+       4,
+       "neither",
+       null
+      ],
+      [
+       5,
+       "neither",
+       null
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 1.4
+    }
+   ],
+   "queries": 17,
+   "unknown": 0
+  },
+  {
    "case": "nangate45_dev_down_reload_default",
    "words": [
     {
@@ -505,6 +665,46 @@
        "n": 29
       },
       "unreset=1": {
+       "edge_after_reset": 4,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random0": {
+       "edge_after_reset": 4,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random1": {
+       "edge_after_reset": 4,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random2": {
+       "edge_after_reset": 4,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random3": {
+       "edge_after_reset": 4,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random4": {
+       "edge_after_reset": 4,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random5": {
+       "edge_after_reset": 4,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random6": {
+       "edge_after_reset": 4,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random7": {
        "edge_after_reset": 4,
        "q": 0,
        "n": 29
@@ -576,6 +776,46 @@
        "edge_after_reset": 1,
        "q": 0,
        "n": 29
+      },
+      "unreset=random0": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random1": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random2": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random3": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random4": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random5": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random6": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random7": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
       }
      },
      "cuts": [
@@ -608,7 +848,7 @@
        "reset_based": "inequivalent"
       }
      },
-     "seconds": 0.3
+     "seconds": 0.4
     }
    ],
    "queries": 13,
@@ -641,6 +881,46 @@
        "n": 29
       },
       "unreset=1": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random0": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random1": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random2": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random3": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random4": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random5": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random6": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random7": {
        "edge_after_reset": 1,
        "q": 0,
        "n": 29
@@ -712,6 +992,46 @@
        "edge_after_reset": 1,
        "q": 0,
        "n": 29
+      },
+      "unreset=random0": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random1": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random2": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random3": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random4": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random5": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random6": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
+      },
+      "unreset=random7": {
+       "edge_after_reset": 1,
+       "q": 0,
+       "n": 29
       }
      },
      "cuts": [
@@ -779,68 +1099,46 @@
        "edge_after_reset": 37,
        "q": 10,
        "n": 3
-      }
-     },
-     "cuts": [
-      [
-       1,
-       "neither",
-       null
-      ],
-      [
-       2,
-       "neither",
-       null
-      ],
-      [
-       3,
-       "split-only",
-       "equivalent"
-      ]
-     ],
-     "negative_control": {
-      "verdict": "inequivalent",
-      "methods": {
-       "matched_state": "inconclusive",
-       "pdr_zero": "inequivalent",
-       "reset_based": "inequivalent"
-      }
-     },
-     "seconds": 0.9
-    }
-   ],
-   "queries": 11,
-   "unknown": 0
-  },
-  {
-   "case": "nangate45_dev_clear_flag_amap",
-   "words": [
-    {
-     "bits": [
-      2,
-      1,
-      0,
-      3
-     ],
-     "merge": "no",
-     "merge_failure": "step violation",
-     "merge_proof": null,
-     "trace": "found",
-     "replay": {
-      "solver": {
-       "edge_after_reset": 11,
-       "q": 10,
-       "n": 2
       },
-      "unreset=0": {
-       "edge_after_reset": 11,
+      "unreset=random0": {
+       "edge_after_reset": 37,
        "q": 10,
-       "n": 2
+       "n": 3
       },
-      "unreset=1": {
-       "edge_after_reset": 11,
+      "unreset=random1": {
+       "edge_after_reset": 37,
        "q": 10,
-       "n": 2
+       "n": 3
+      },
+      "unreset=random2": {
+       "edge_after_reset": 37,
+       "q": 10,
+       "n": 3
+      },
+      "unreset=random3": {
+       "edge_after_reset": 37,
+       "q": 10,
+       "n": 3
+      },
+      "unreset=random4": {
+       "edge_after_reset": 37,
+       "q": 10,
+       "n": 3
+      },
+      "unreset=random5": {
+       "edge_after_reset": 37,
+       "q": 10,
+       "n": 3
+      },
+      "unreset=random6": {
+       "edge_after_reset": 37,
+       "q": 10,
+       "n": 3
+      },
+      "unreset=random7": {
+       "edge_after_reset": 37,
+       "q": 10,
+       "n": 3
       }
      },
      "cuts": [
@@ -875,6 +1173,108 @@
    "unknown": 0
   },
   {
+   "case": "nangate45_dev_clear_flag_amap",
+   "words": [
+    {
+     "bits": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "merge": "no",
+     "merge_failure": "step violation",
+     "merge_proof": null,
+     "trace": "found",
+     "replay": {
+      "solver": {
+       "edge_after_reset": 11,
+       "q": 10,
+       "n": 2
+      },
+      "unreset=0": {
+       "edge_after_reset": 11,
+       "q": 10,
+       "n": 2
+      },
+      "unreset=1": {
+       "edge_after_reset": 11,
+       "q": 10,
+       "n": 2
+      },
+      "unreset=random0": {
+       "edge_after_reset": 11,
+       "q": 10,
+       "n": 2
+      },
+      "unreset=random1": {
+       "edge_after_reset": 11,
+       "q": 10,
+       "n": 2
+      },
+      "unreset=random2": {
+       "edge_after_reset": 11,
+       "q": 10,
+       "n": 2
+      },
+      "unreset=random3": {
+       "edge_after_reset": 11,
+       "q": 10,
+       "n": 2
+      },
+      "unreset=random4": {
+       "edge_after_reset": 11,
+       "q": 10,
+       "n": 2
+      },
+      "unreset=random5": {
+       "edge_after_reset": 11,
+       "q": 10,
+       "n": 2
+      },
+      "unreset=random6": {
+       "edge_after_reset": 11,
+       "q": 10,
+       "n": 2
+      },
+      "unreset=random7": {
+       "edge_after_reset": 11,
+       "q": 10,
+       "n": 2
+      }
+     },
+     "cuts": [
+      [
+       1,
+       "neither",
+       null
+      ],
+      [
+       2,
+       "neither",
+       null
+      ],
+      [
+       3,
+       "split-only",
+       "equivalent"
+      ]
+     ],
+     "negative_control": {
+      "verdict": "inequivalent",
+      "methods": {
+       "matched_state": "inconclusive",
+       "pdr_zero": "inequivalent",
+       "reset_based": "inequivalent"
+      }
+     },
+     "seconds": 0.7
+    }
+   ],
+   "queries": 11,
+   "unknown": 0
+  },
+  {
    "case": "sky130hd_dev_clear_flag_default",
    "words": [
     {
@@ -900,6 +1300,46 @@
        "n": 7
       },
       "unreset=1": {
+       "edge_after_reset": 38,
+       "q": 14,
+       "n": 7
+      },
+      "unreset=random0": {
+       "edge_after_reset": 38,
+       "q": 14,
+       "n": 7
+      },
+      "unreset=random1": {
+       "edge_after_reset": 38,
+       "q": 14,
+       "n": 7
+      },
+      "unreset=random2": {
+       "edge_after_reset": 38,
+       "q": 14,
+       "n": 7
+      },
+      "unreset=random3": {
+       "edge_after_reset": 38,
+       "q": 14,
+       "n": 7
+      },
+      "unreset=random4": {
+       "edge_after_reset": 38,
+       "q": 14,
+       "n": 7
+      },
+      "unreset=random5": {
+       "edge_after_reset": 38,
+       "q": 14,
+       "n": 7
+      },
+      "unreset=random6": {
+       "edge_after_reset": 38,
+       "q": 14,
+       "n": 7
+      },
+      "unreset=random7": {
        "edge_after_reset": 38,
        "q": 14,
        "n": 7
@@ -930,7 +1370,7 @@
        "reset_based": "inequivalent"
       }
      },
-     "seconds": 1.1
+     "seconds": 1.0
     }
    ],
    "queries": 11,
@@ -965,6 +1405,46 @@
        "edge_after_reset": 10,
        "q": 8,
        "n": 1
+      },
+      "unreset=random0": {
+       "edge_after_reset": 10,
+       "q": 8,
+       "n": 1
+      },
+      "unreset=random1": {
+       "edge_after_reset": 10,
+       "q": 8,
+       "n": 1
+      },
+      "unreset=random2": {
+       "edge_after_reset": 10,
+       "q": 8,
+       "n": 1
+      },
+      "unreset=random3": {
+       "edge_after_reset": 10,
+       "q": 8,
+       "n": 1
+      },
+      "unreset=random4": {
+       "edge_after_reset": 10,
+       "q": 8,
+       "n": 1
+      },
+      "unreset=random5": {
+       "edge_after_reset": 10,
+       "q": 8,
+       "n": 1
+      },
+      "unreset=random6": {
+       "edge_after_reset": 10,
+       "q": 8,
+       "n": 1
+      },
+      "unreset=random7": {
+       "edge_after_reset": 10,
+       "q": 8,
+       "n": 1
       }
      },
      "cuts": [
@@ -992,7 +1472,7 @@
        "reset_based": "inequivalent"
       }
      },
-     "seconds": 1.1
+     "seconds": 1.0
     }
    ],
    "queries": 11,
@@ -1031,7 +1511,7 @@
       ]
      ],
      "negative_control": null,
-     "seconds": 2.6
+     "seconds": 2.3
     }
    ],
    "queries": 14,
@@ -1070,7 +1550,7 @@
       ]
      ],
      "negative_control": null,
-     "seconds": 2.4
+     "seconds": 2.3
     }
    ],
    "queries": 14,
@@ -1109,7 +1589,7 @@
       ]
      ],
      "negative_control": null,
-     "seconds": 3.4
+     "seconds": 3.2
     }
    ],
    "queries": 14,
@@ -1148,7 +1628,7 @@
       ]
      ],
      "negative_control": null,
-     "seconds": 3.4
+     "seconds": 3.2
     }
    ],
    "queries": 14,
@@ -1199,7 +1679,7 @@
       ]
      ],
      "negative_control": null,
-     "seconds": 0.9
+     "seconds": 0.6
     }
    ],
    "queries": 12,
@@ -1250,7 +1730,7 @@
       ]
      ],
      "negative_control": null,
-     "seconds": 0.8
+     "seconds": 0.5
     }
    ],
    "queries": 12,
@@ -1301,7 +1781,7 @@
       ]
      ],
      "negative_control": null,
-     "seconds": 0.8
+     "seconds": 0.7
     }
    ],
    "queries": 12,
@@ -1352,7 +1832,7 @@
       ]
      ],
      "negative_control": null,
-     "seconds": 0.8
+     "seconds": 0.7
     }
    ],
    "queries": 12,
@@ -1452,7 +1932,7 @@
        "reset_based": "inconclusive"
       }
      },
-     "seconds": 2.6
+     "seconds": 2.3
     }
    ],
    "queries": 38,
@@ -1496,6 +1976,46 @@
        "n": 4111
       },
       "unreset=1": {
+       "edge_after_reset": 2,
+       "q": 32768,
+       "n": 4111
+      },
+      "unreset=random0": {
+       "edge_after_reset": 2,
+       "q": 32768,
+       "n": 4111
+      },
+      "unreset=random1": {
+       "edge_after_reset": 2,
+       "q": 32768,
+       "n": 4111
+      },
+      "unreset=random2": {
+       "edge_after_reset": 2,
+       "q": 32768,
+       "n": 4111
+      },
+      "unreset=random3": {
+       "edge_after_reset": 2,
+       "q": 32768,
+       "n": 4111
+      },
+      "unreset=random4": {
+       "edge_after_reset": 2,
+       "q": 32768,
+       "n": 4111
+      },
+      "unreset=random5": {
+       "edge_after_reset": 2,
+       "q": 32768,
+       "n": 4111
+      },
+      "unreset=random6": {
+       "edge_after_reset": 2,
+       "q": 32768,
+       "n": 4111
+      },
+      "unreset=random7": {
        "edge_after_reset": 2,
        "q": 32768,
        "n": 4111
@@ -1673,7 +2193,7 @@
       ]
      ],
      "negative_control": null,
-     "seconds": 10.6
+     "seconds": 11.1
     },
     {
      "bits": [
