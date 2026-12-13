@@ -95,3 +95,32 @@ Before the held-out run, Codex reviewed the frozen checker ([review](../../docs/
 - Codex's async-reset tests: 12/12.
 
 **Checker re-frozen** (`FREEZE_BOUNDARY_CHECKER.json`, rules `boundary-c2`). **Qualification re-run** on the re-frozen checker (1.4 minutes): same outcome as before. `bnd_cascade` is admissible in both forms at every cut, all proven. The `bnd_kick` merge made by frozen v3 is refuted by a complete, replayed reset trace (0x00 -> 0x11 on edge 1, edge 2 on Sky130 amap) with no initial-value dependence. Its split is proven, and there are 0 unknown queries. The continue decision stands.
+
+## 13–14 December 2026: held-out evaluation (frozen, run once)
+
+Run with the re-frozen checker (`boundary-c2`), no flags, once. It took **17.4 hours** (started 13 Dec, finished 03:01 on 14 Dec). The outer 2-hour wall-clock limit Claude had put on the shell command was removed while the run was in progress so that it would not be cut short. The run itself was not touched: same process, code, settings and freeze. Results: `results_boundary/evaluation.json`. 5 held-out generated designs and 2 untouched real modules, each on 4 configurations (28 rows).
+
+**Totals:** 544 lifted forms proven, all equivalent, none inequivalent. 3,517 boundary queries, 1 unresolved. Every source proof equivalent. Every reset trace found was complete, reproduced by the replay, and independent of initial values (8 random mixed starts).
+
+| Design | Frozen v3 words | Checker verdict | Predicted |
+|---|---|---|---|
+| `bnd_wide` (9-bit) | one 9-bit word | merge-and-split at all 8 cuts, all proven | both forms ✓ |
+| `bnd_down_cascade` (4+4, down) | **merged** into one 8-bit word | merge-and-split at all 7 cuts, all proven | both forms ✓ |
+| `bnd_toggle_flag` (5-bit + flag that toggles on wrap) | **merged** into one 6-bit word | merge-and-split at all 5 cuts, all proven (the toggle flag really is the counter's next bit) | both forms ✓ |
+| `bnd_sticky` (4-bit + sticky overflow flag) | **merged** into one 5-bit word | **merge refuted** by a replayed reset trace (edge 35–40 after reset, inside the 40-edge bound); split at the counter/flag boundary proven; other cuts neither | split-only, trace ≤ 40 ✓ (whether v3 merges was not predicted: it does) |
+| `bnd_indep` (two unrelated 4-bit counters) | kept separate | both words admissible; the manifest's merged chain refuted by a replayed trace (edge 1–6); split proven | split-only, not merged by v3 ✓ |
+| TIMER32 (real) | `TMR` 32-bit and `clkdiv` 32-bit, kept separate | each word merge-and-split at all 31 cuts, proven; `clkdiv`+`TMR` and `TMR`+`TMROV` chains split-only at bit 32 with replayed traces | ✓ |
+| spi_master (real) | `clk_count` 8-bit and `shift_count` 5-bit, kept separate | each word merge-and-split at all cuts, proven; `clk_count`+`shift_count` merge refuted by a replayed trace, no admissible split | neither ✓ |
+
+**Against the pre-registered prediction:** every design-level verdict matched. Two sub-claims missed:
+- "No unresolved queries": **1 unresolved** (TIMER32, Nangate45 default, `TMR`+`TMROV` chain, cut 1, upper slice). The solver returned a step-rule counterexample that did not re-check when the netlist was re-evaluated, so under the strict rule it was recorded as unknown, not as evidence. Not yet investigated (left as recorded; the code is frozen).
+- "Verdicts identical on all four configurations": that one cut is unresolved on one configuration and `neither` on the other three. All other verdicts repeat exactly. Trace lengths differ across configurations, which the prediction allowed.
+
+**Against the substantive criterion** ([DECISION](../../docs/direction-2026-12/DECISION.md)):
+1. Both forms proven on a held-out cascade: **met** (`bnd_down_cascade`, also `bnd_wide` and `bnd_toggle_flag`).
+2. A replayed trace rejecting a merge that frozen v3 actually makes on a held-out design: **met** (`bnd_sticky`, all 4 configurations).
+3. At least one of these on an untouched real module: **not met, as predicted.** On TIMER32 and spi_master frozen v3 made no wrong merge, and the internal cuts of their counters are proven both ways but are not cascades. The real-module chains were refuted with replayed traces, but those merges come from the manifest, not from v3, so they do not count.
+
+So by the rule we wrote in advance, this is a **pilot result**, not the full substantive result. It is reported as such.
+
+**Cost of the frozen v3 recognizer:** on TIMER32 it issued 124,611 solver queries per configuration (about 4 hours each, one query at a time), against about 5 per design in the earlier v3 evaluation. Its random-sample screen almost never settles a candidate on this design, so nearly every candidate goes to the solver. The boundary checker itself is cheap (3,517 queries in total). This is a scalability limit of the current recognizer, not of the checker.
