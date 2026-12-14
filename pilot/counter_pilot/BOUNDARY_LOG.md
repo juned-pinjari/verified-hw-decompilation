@@ -124,3 +124,17 @@ Run with the re-frozen checker (`boundary-c2`), no flags, once. It took **17.4 h
 So by the rule we wrote in advance, this is a **pilot result**, not the full substantive result. It is reported as such.
 
 **Cost of the frozen v3 recognizer:** on TIMER32 it issued 124,611 solver queries per configuration (about 4 hours each, one query at a time), against about 5 per design in the earlier v3 evaluation. Its random-sample screen almost never settles a candidate on this design, so nearly every candidate goes to the solver. The boundary checker itself is cheap (3,517 queries in total). This is a scalability limit of the current recognizer, not of the checker.
+
+## 14 December 2026: the one unresolved cut, diagnosed
+
+**Cause: a parsing bug in `boundary_check.parse_model`.** Yosys prints each signal of a solver model with a decimal column. For a 32-bit value whose top bit is 1, that column is negative (`-1073741825` for `0xbfffffff`). The pattern `SHOW` only accepts digits or dashes there. So the line for `q` did not match, parsing stopped, and `q` and every flip-flop value after it were lost. With `q` missing, `decode` could not re-check the model, and the strict rule correctly recorded the query as unknown. The model in the log was a real counterexample all along.
+
+**Re-check (scratch copy with the pattern fixed, frozen code not changed):** the saved model decodes to q = `0xbfffffff`, n = `0x40000000`. That is neither q, q+1 nor 0, so it re-checks as a valid step-rule violation. With it, the cut would be `neither`, the same as on the other three configurations.
+
+**Effect on the reported results:**
+- The bug can only **lose** a model, never create one. Parsing stops at the first line that does not match. Only multi-bit values can be negative, and they come before the flip-flop values, so a model is either read in full or ends up without `q` and becomes unknown. Every model that was counted as evidence had already passed an independent re-check against the netlist.
+- Across all saved boundary queries (development, qualification and held-out), this is the **only** solver model with a negative decimal column. No accepted verdict, proof or trace is affected.
+- The reset-trace parser (`boundary_trace.ROW`) accepts negative values, so traces are not affected.
+- `analyze_counters.py`, an older diagnostic script that is not used by this pipeline, has the same narrow pattern. There it would skip such a line instead of stopping.
+
+The frozen held-out result stays as recorded (1 unresolved cut). The fix, accepting an optional minus sign, goes into the next frozen version, before any second round.
