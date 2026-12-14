@@ -4,18 +4,18 @@
 
 ## Summary
 
-A *gate netlist* is a circuit after synthesis: logic gates and flip-flops, with the original register names and structure mostly gone. Reverse-engineering tools try to recover higher-level descriptions (RTL, the register-transfer level that designers write) from it. One common target is the **counter**, a group of flip-flops whose value goes up or down by one. To recover counters, a tool has to decide where one counter ends and the next begins.
+A *gate netlist* is a circuit after synthesis: logic gates and flip-flops, with the original register names and structure mostly gone. Reverse-engineering tools try to recover higher-level descriptions (RTL, the register-transfer level that designers write) from it. One common target is the **counter**, a group of flip-flops whose value goes up or down by one. A counter *wraps* when it passes its last value: from all ones back to zero when counting up, or from zero to all ones when counting down. To recover counters, a tool has to decide where one counter ends and the next begins.
 
 Our own counter recognizer (v3) failed on held-out designs mostly at this point. All 20 targets it missed involved word boundaries:
 - two counters merged into one;
 - a counter merged with a flag;
-- a chain rejected as a whole.
+- a chain rejected as a whole (4 of the 20).
 
-Scoring against source register names cannot settle whether a merge is wrong. A carry cascade, where one counter's wrap (its step from all ones back to zero) drives the next one, really can be described either way.
+Scoring against source register names cannot settle whether a merge is wrong. A carry cascade, where one counter's wrap drives the next one, really can be described either way.
 
 We built a checker that answers a narrower question. Take a word of flip-flops and a proposed cut inside it. Does the netlist's behaviour admit **one counter**, **two counters**, **both**, or **neither**? Every answer comes with evidence:
 - each accepted form is proven equivalent to the mapped netlist;
-- each rejected form comes with a counterexample, and where possible an input sequence from reset that reaches it, replayed independently.
+- each rejected form comes with its reason: a counterexample (and where possible an input sequence from reset that reaches it, replayed independently), a proof that the needed carry cannot happen, or a structural mismatch.
 
 We fixed the definition, the test cases, the predictions and the checker in advance, then ran the held-out set once. The results:
 - On held-out generated designs, the checker proved both forms on carry cascades.
@@ -48,10 +48,10 @@ A one-bit word passes the step rule trivially. Its result is labelled *Boolean c
 - *merge* is admissible if B is in class C;
 - *split* is admissible if L and U each are.
 
-That gives four verdicts: `merge-and-split`, `split-only`, `merge-only` and `neither`. If any query needed for a verdict is unknown, the verdict is `unresolved`, and an unresolved verdict never counts as a rejection. A load of a non-zero value can rule out one form while leaving the other admissible.
+That gives four verdicts: `merge-and-split`, `split-only`, `merge-only` and `neither`. If any query needed for a verdict is unknown, the verdict is `unresolved`, and an unresolved verdict never counts as a rejection. A load of a non-zero value can rule out one form while leaving the other admissible, so it does not by itself mean `neither`.
 
 **Kinds of evidence**, reported separately:
-1. *Structural rejection:* the bits do not share one reset.
+1. *Structural rejection:* the bits do not share one clock edge or one asynchronous reset.
 2. *No carry witness:* proven absent by the solver.
 3. *Step violation from an arbitrary state:* the state found may be unreachable.
 4. *Replayed reset trace:* a reachable violation.
@@ -71,7 +71,7 @@ That gives four verdicts: `merge-and-split`, `split-only`, `merge-only` and `nei
 
 ## 3. How we kept ourselves honest
 
-The steps ran in this order, each one fixed by file hashes, and the driver refuses to run if anything changed:
+The steps ran in this order, with the definition, manifest and checker fixed by file hashes; the driver refuses to run if any of them changed:
 1. the definition;
 2. the manifest: test designs, cuts, settings and written predictions;
 3. the checker;
@@ -113,7 +113,7 @@ The held-out set had 5 generated designs and 2 real modules from the OpenROAD-fl
 | spi_master | `clk_count` (8 bits) and the low 5 bits of the 6-bit `shift_count`, kept separate | each recovered word proven both ways; the manifest chain (`clk_count` + all 6 bits of `shift_count`) refuted, no admissible split, because the full `shift_count` stops at 31 and has no top-bit carry | 3–28 | yes |
 
 Totals:
-- 544 accepted forms. All passed the all-zero-initialization proof (PDR). 228 also passed the other two methods; for the other 316, one was inconclusive and the other did not apply. None was found inequivalent.
+- 544 accepted forms. All passed the all-zero-initialization proof (PDR). 228 also passed the other two methods. For the other 316, the matched-state proof was inconclusive and the reset-based proof did not apply. None was found inequivalent.
 - 28 of 28 source-to-netlist proofs were equivalent.
 - 3,517 checker queries for class membership, 1 unresolved. Trace searches and equivalence proofs are counted separately.
 - 24 reset traces: all complete, all reproduced by the replay, and in agreement across all 11 tested starts.
@@ -143,7 +143,7 @@ On TIMER32, the frozen v3 recognizer needed 124,611 solver queries per configura
 
 ## 6. Limits
 
-- **Narrow class.** Counting is by ±1, with hold and clear-to-zero only. Words that load other values get `neither`, which is not evidence against them.
+- **Narrow class.** Counting is by ±1, with hold and clear-to-zero only. Words that load other values fail class C, which is not evidence against them in a wider counter definition.
 - **Arbitrary-state queries are stronger than reachable behaviour.** That is why reset traces are reported separately. The trace search is bounded at 40 steps. A merge refuted only from an arbitrary state would be labelled as such; this did not happen in the held-out set.
 - **Small held-out set.** 5 generated designs, written by us, and 2 real modules from one corpus, chosen after reading their source. The real modules gave no wrong v3 merge, so the main finding rests on a generated design.
 - **Proof strength varies.** For 316 of the 544 accepted forms, the equivalence rests on one method (PDR from all-zero initialization). The 28 source proofs use RTL prepared with initialization attributes removed.
@@ -166,9 +166,9 @@ One more real-module round, pre-registered:
 - run once.
 
 The round is dropped if any of these holds:
-- the evidence is in doubt;
+- the evidence is still in doubt after the diagnosis of the unresolved cut;
 - no eligible module could meet the real-module criterion;
-- the full set cannot fit 24 machine-hours.
+- the full eligible set cannot fit 24 machine-hours.
 
 The parser fix goes into the next frozen version.
 
@@ -189,7 +189,7 @@ Commands, run from `pilot/counter_pilot/`:
 - `python3 run_boundary.py --qualify`: checkpoint;
 - `python3 run_boundary.py`: held-out run.
 
-The run needs the pinned Yosys (0.68+, commit a5af9d690) and its ABC, the Nangate45 and Sky130 HD Liberty files, and the OpenROAD-flow-scripts design sources at commit 3a964e13. The freeze files hold their hashes. Raw logs, netlists and real-module sources are not in Git, and the scripts regenerate them.
+The run needs the pinned Yosys (0.68+, commit a5af9d690) and its ABC, the Nangate45 and Sky130 HD Liberty files (paths in `library.py`), and a local OpenROAD-flow-scripts checkout at commit 3a964e13 for the real-module sources (path in `run_real.py`). The freeze files hold their hashes. The real-module sources are not copied into the repository. Everything under `results_boundary/` except the top-level JSON summaries is Git-ignored: raw logs, netlists, queries and traces. The scripts regenerate them, given the inputs above.
 
 The reviews and the decision record are in `docs/direction-2026-12/`.
 
