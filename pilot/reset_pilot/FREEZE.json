@@ -1,0 +1,10 @@
+{
+ "files": {
+  "rr.py": "f5e09d150cbf6c898af289b4f9d8fb03a49b226db3fed969766a1788c0a11f12",
+  "baselines.py": "b62cfc3bb3846b3ba44556e2ef4162aa44cb35d42934553e130fde0ba846cce2",
+  "run.py": "1417f937baaf1e5c3ae225fb9bd65b974096d71c1475ed90461a9fff8ac41008",
+  "faults.py": "21990b51c0c5a1fd7ae6beaeec1d32661d642de6ca5bca7bf55efb361fc6fda5",
+  "PROTOCOL.md": "4ef1d67a619d4d895a2f020bdce98fa0f490b0640beee4ede778d01042fd639d"
+ },
+ "frozen": "2026-12-14 21:54"
+}

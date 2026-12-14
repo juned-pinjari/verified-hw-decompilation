@@ -1,0 +1,3535 @@
+[
+ {
+  "id": "F1",
+  "config": "default",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.1,
+   "matched": 25,
+   "flops": 25
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.1,
+   "detected": true,
+   "fail_frame": 2,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "done",
+     "dout"
+    ],
+    "diff_frames": [
+     2
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "done",
+     "dout"
+    ],
+    "diff_frames": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "bit_ct_q"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "bit_ct_q"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_ct_q": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "bit_ct_q"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 2,
+     "outputs": [
+      "done",
+      "dout"
+     ],
+     "blamed": [
+      "bit_ct_q"
+     ]
+    },
+    {
+     "seed": 1,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": [
+      "bit_ct_q"
+     ]
+    },
+    {
+     "seed": 2,
+     "first_divergence": 2,
+     "outputs": [
+      "done",
+      "dout"
+     ],
+     "blamed": [
+      "bit_ct_q"
+     ]
+    },
+    {
+     "seed": 3,
+     "first_divergence": 4,
+     "outputs": [
+      "done",
+      "dout"
+     ],
+     "blamed": [
+      "bit_ct_q"
+     ]
+    },
+    {
+     "seed": 4,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": [
+      "bit_ct_q"
+     ]
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 4,
+    "last_frame": 4,
+    "checked_frame": 4,
+    "outputs": [
+     "done",
+     "dout"
+    ],
+    "diff_frames": [
+     4
+    ],
+    "start": "fill1",
+    "seed": 3
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_ct_q": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "bit_ct_q"
+   ],
+   "fail_frame": 2,
+   "fail_outputs": [
+    "done",
+    "dout"
+   ],
+   "evidence": {
+    "confirmed": false,
+    "tried": [
+     "fill0",
+     "fill1",
+     "rand0",
+     "rand1",
+     "rand2",
+     "rand3",
+     "rand4",
+     "rand5",
+     "rand6",
+     "rand7"
+    ]
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_ct_q": true
+    }
+   }
+  },
+  "seconds": 8.0
+ },
+ {
+  "id": "F1",
+  "config": "amap",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.1,
+   "matched": 25,
+   "flops": 25
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.1,
+   "detected": true,
+   "fail_frame": 2,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "done",
+     "dout"
+    ],
+    "diff_frames": [
+     2
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "done",
+     "dout"
+    ],
+    "diff_frames": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "bit_ct_q"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "bit_ct_q"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_ct_q": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "bit_ct_q"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 2,
+     "outputs": [
+      "done",
+      "dout"
+     ],
+     "blamed": [
+      "bit_ct_q"
+     ]
+    },
+    {
+     "seed": 1,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": [
+      "bit_ct_q"
+     ]
+    },
+    {
+     "seed": 2,
+     "first_divergence": 2,
+     "outputs": [
+      "done",
+      "dout"
+     ],
+     "blamed": [
+      "bit_ct_q"
+     ]
+    },
+    {
+     "seed": 3,
+     "first_divergence": 4,
+     "outputs": [
+      "done",
+      "dout"
+     ],
+     "blamed": [
+      "bit_ct_q"
+     ]
+    },
+    {
+     "seed": 4,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": [
+      "bit_ct_q"
+     ]
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 4,
+    "last_frame": 4,
+    "checked_frame": 4,
+    "outputs": [
+     "done",
+     "dout"
+    ],
+    "diff_frames": [
+     4
+    ],
+    "start": "fill1",
+    "seed": 3
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_ct_q": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "bit_ct_q"
+   ],
+   "fail_frame": 4,
+   "fail_outputs": [
+    "miso"
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 4,
+    "last_frame": 4,
+    "checked_frame": 4,
+    "outputs": [
+     "miso"
+    ],
+    "diff_frames": [
+     4
+    ],
+    "start": "fill1"
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_ct_q": true
+    }
+   }
+  },
+  "seconds": 7.9
+ },
+ {
+  "id": "F2",
+  "config": "default",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.1,
+   "matched": 25,
+   "flops": 25
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.1,
+   "detected": true,
+   "fail_frame": 1,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "miso"
+    ],
+    "diff_frames": [
+     1
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "miso"
+    ],
+    "diff_frames": [
+     1
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "miso_q"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "miso_q"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "miso_q": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "miso_q"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 1,
+     "outputs": [
+      "miso"
+     ],
+     "blamed": [
+      "miso_q"
+     ]
+    },
+    {
+     "seed": 1,
+     "first_divergence": 1,
+     "outputs": [
+      "miso"
+     ],
+     "blamed": [
+      "miso_q"
+     ]
+    },
+    {
+     "seed": 2,
+     "first_divergence": 1,
+     "outputs": [
+      "miso"
+     ],
+     "blamed": [
+      "miso_q"
+     ]
+    },
+    {
+     "seed": 3,
+     "first_divergence": 1,
+     "outputs": [
+      "miso"
+     ],
+     "blamed": [
+      "miso_q"
+     ]
+    },
+    {
+     "seed": 4,
+     "first_divergence": 1,
+     "outputs": [
+      "miso"
+     ],
+     "blamed": [
+      "miso_q"
+     ]
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "miso"
+    ],
+    "diff_frames": [
+     1
+    ],
+    "start": "fill0",
+    "seed": 0
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "miso_q": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "miso_q"
+   ],
+   "fail_frame": 1,
+   "fail_outputs": [
+    "miso"
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "miso"
+    ],
+    "diff_frames": [
+     1
+    ],
+    "start": "fill0"
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "miso_q": true
+    }
+   }
+  },
+  "seconds": 7.5
+ },
+ {
+  "id": "F2",
+  "config": "amap",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.1,
+   "matched": 25,
+   "flops": 25
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.09,
+   "detected": true,
+   "fail_frame": 1,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "miso"
+    ],
+    "diff_frames": [
+     1
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "miso"
+    ],
+    "diff_frames": [
+     1
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "miso_q"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "miso_q"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "miso_q": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "miso_q"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 1,
+     "outputs": [
+      "miso"
+     ],
+     "blamed": [
+      "miso_q"
+     ]
+    },
+    {
+     "seed": 1,
+     "first_divergence": 1,
+     "outputs": [
+      "miso"
+     ],
+     "blamed": [
+      "miso_q"
+     ]
+    },
+    {
+     "seed": 2,
+     "first_divergence": 1,
+     "outputs": [
+      "miso"
+     ],
+     "blamed": [
+      "miso_q"
+     ]
+    },
+    {
+     "seed": 3,
+     "first_divergence": 1,
+     "outputs": [
+      "miso"
+     ],
+     "blamed": [
+      "miso_q"
+     ]
+    },
+    {
+     "seed": 4,
+     "first_divergence": 1,
+     "outputs": [
+      "miso"
+     ],
+     "blamed": [
+      "miso_q"
+     ]
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "miso"
+    ],
+    "diff_frames": [
+     1
+    ],
+    "start": "fill0",
+    "seed": 0
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "miso_q": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "miso_q"
+   ],
+   "fail_frame": 1,
+   "fail_outputs": [
+    "miso"
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "miso"
+    ],
+    "diff_frames": [
+     1
+    ],
+    "start": "fill0"
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "miso_q": true
+    }
+   }
+  },
+  "seconds": 7.5
+ },
+ {
+  "id": "F3",
+  "config": "default",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.1,
+   "matched": 25,
+   "flops": 25
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.09,
+   "detected": true,
+   "fail_frame": 1,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "dout"
+    ],
+    "diff_frames": [
+     1
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "dout"
+    ],
+    "diff_frames": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "dout_q"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "dout_q"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "dout_q": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "dout_q"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 1,
+     "outputs": [
+      "dout"
+     ],
+     "blamed": [
+      "dout_q"
+     ]
+    },
+    {
+     "seed": 1,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 2,
+     "first_divergence": 1,
+     "outputs": [
+      "dout"
+     ],
+     "blamed": [
+      "dout_q"
+     ]
+    },
+    {
+     "seed": 3,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 4,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "dout"
+    ],
+    "diff_frames": [
+     1
+    ],
+    "start": "fill1",
+    "seed": 0
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "dout_q": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "dout_q"
+   ],
+   "fail_frame": 1,
+   "fail_outputs": [
+    "dout"
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "dout"
+    ],
+    "diff_frames": [
+     1
+    ],
+    "start": "fill1"
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "dout_q": true
+    }
+   }
+  },
+  "seconds": 6.8
+ },
+ {
+  "id": "F3",
+  "config": "amap",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.1,
+   "matched": 25,
+   "flops": 25
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.09,
+   "detected": true,
+   "fail_frame": 1,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "dout"
+    ],
+    "diff_frames": [
+     1
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "dout"
+    ],
+    "diff_frames": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "dout_q"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "dout_q"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "dout_q": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "dout_q"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 1,
+     "outputs": [
+      "dout"
+     ],
+     "blamed": [
+      "dout_q"
+     ]
+    },
+    {
+     "seed": 1,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 2,
+     "first_divergence": 1,
+     "outputs": [
+      "dout"
+     ],
+     "blamed": [
+      "dout_q"
+     ]
+    },
+    {
+     "seed": 3,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 4,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "dout"
+    ],
+    "diff_frames": [
+     1
+    ],
+    "start": "fill1",
+    "seed": 0
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "dout_q": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "dout_q"
+   ],
+   "fail_frame": 1,
+   "fail_outputs": [
+    "dout"
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "dout"
+    ],
+    "diff_frames": [
+     1
+    ],
+    "start": "fill1"
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "dout_q": true
+    }
+   }
+  },
+  "seconds": 6.9
+ },
+ {
+  "id": "F4",
+  "config": "default",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.22,
+   "matched": 35,
+   "flops": 35
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.22,
+   "detected": true,
+   "fail_frame": 2,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "busy",
+     "s_axis_tready",
+     "txd"
+    ],
+    "diff_frames": [
+     2
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "busy",
+     "s_axis_tready",
+     "txd"
+    ],
+    "diff_frames": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "prescale_reg"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "prescale_reg"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "prescale_reg": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "prescale_reg"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "s_axis_tready"
+     ],
+     "blamed": [
+      "prescale_reg"
+     ]
+    },
+    {
+     "seed": 1,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "s_axis_tready",
+      "txd"
+     ],
+     "blamed": [
+      "prescale_reg"
+     ]
+    },
+    {
+     "seed": 2,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "s_axis_tready"
+     ],
+     "blamed": [
+      "prescale_reg"
+     ]
+    },
+    {
+     "seed": 3,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "s_axis_tready",
+      "txd"
+     ],
+     "blamed": [
+      "prescale_reg"
+     ]
+    },
+    {
+     "seed": 4,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "s_axis_tready",
+      "txd"
+     ],
+     "blamed": [
+      "prescale_reg"
+     ]
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "s_axis_tready"
+    ],
+    "diff_frames": [
+     2
+    ],
+    "start": "fill1",
+    "seed": 0
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "prescale_reg": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "prescale_reg"
+   ],
+   "fail_frame": 2,
+   "fail_outputs": [
+    "busy",
+    "s_axis_tready"
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "s_axis_tready"
+    ],
+    "diff_frames": [
+     2
+    ],
+    "start": "fill1"
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "prescale_reg": true
+    }
+   }
+  },
+  "seconds": 14.1
+ },
+ {
+  "id": "F4",
+  "config": "amap",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.2,
+   "matched": 35,
+   "flops": 35
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.19,
+   "detected": true,
+   "fail_frame": 2,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "busy",
+     "s_axis_tready",
+     "txd"
+    ],
+    "diff_frames": [
+     2
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "busy",
+     "s_axis_tready",
+     "txd"
+    ],
+    "diff_frames": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "prescale_reg"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "prescale_reg"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "prescale_reg": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "prescale_reg"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "s_axis_tready"
+     ],
+     "blamed": [
+      "prescale_reg"
+     ]
+    },
+    {
+     "seed": 1,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "s_axis_tready",
+      "txd"
+     ],
+     "blamed": [
+      "prescale_reg"
+     ]
+    },
+    {
+     "seed": 2,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "s_axis_tready"
+     ],
+     "blamed": [
+      "prescale_reg"
+     ]
+    },
+    {
+     "seed": 3,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "s_axis_tready",
+      "txd"
+     ],
+     "blamed": [
+      "prescale_reg"
+     ]
+    },
+    {
+     "seed": 4,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "s_axis_tready",
+      "txd"
+     ],
+     "blamed": [
+      "prescale_reg"
+     ]
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "s_axis_tready"
+    ],
+    "diff_frames": [
+     2
+    ],
+    "start": "fill1",
+    "seed": 0
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "prescale_reg": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "prescale_reg"
+   ],
+   "fail_frame": 2,
+   "fail_outputs": [
+    "busy",
+    "s_axis_tready"
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "s_axis_tready"
+    ],
+    "diff_frames": [
+     2
+    ],
+    "start": "fill1"
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "prescale_reg": true
+    }
+   }
+  },
+  "seconds": 12.9
+ },
+ {
+  "id": "F5",
+  "config": "default",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.19,
+   "matched": 35,
+   "flops": 35
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.17,
+   "detected": true,
+   "fail_frame": 1,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     1
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     1
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "busy_reg"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "busy_reg"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "busy_reg": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "busy_reg"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 1,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "busy_reg"
+     ]
+    },
+    {
+     "seed": 1,
+     "first_divergence": 1,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "busy_reg"
+     ]
+    },
+    {
+     "seed": 2,
+     "first_divergence": 1,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "busy_reg"
+     ]
+    },
+    {
+     "seed": 3,
+     "first_divergence": 1,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "busy_reg"
+     ]
+    },
+    {
+     "seed": 4,
+     "first_divergence": 1,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "busy_reg"
+     ]
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     1
+    ],
+    "start": "fill0",
+    "seed": 0
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "busy_reg": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "busy_reg"
+   ],
+   "fail_frame": 1,
+   "fail_outputs": [
+    "busy"
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     1
+    ],
+    "start": "fill0"
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "busy_reg": true
+    }
+   }
+  },
+  "seconds": 18.5
+ },
+ {
+  "id": "F5",
+  "config": "amap",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.18,
+   "matched": 35,
+   "flops": 35
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.18,
+   "detected": true,
+   "fail_frame": 1,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     1
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     1
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "busy_reg"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "busy_reg"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "busy_reg": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "busy_reg"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 1,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "busy_reg"
+     ]
+    },
+    {
+     "seed": 1,
+     "first_divergence": 1,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "busy_reg"
+     ]
+    },
+    {
+     "seed": 2,
+     "first_divergence": 1,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "busy_reg"
+     ]
+    },
+    {
+     "seed": 3,
+     "first_divergence": 1,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "busy_reg"
+     ]
+    },
+    {
+     "seed": 4,
+     "first_divergence": 1,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "busy_reg"
+     ]
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     1
+    ],
+    "start": "fill0",
+    "seed": 0
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "busy_reg": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "busy_reg"
+   ],
+   "fail_frame": 1,
+   "fail_outputs": [
+    "busy"
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 1,
+    "last_frame": 1,
+    "checked_frame": 1,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     1
+    ],
+    "start": "fill0"
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "busy_reg": true
+    }
+   }
+  },
+  "seconds": 17.9
+ },
+ {
+  "id": "F6",
+  "config": "default",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.19,
+   "matched": 35,
+   "flops": 35
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.2,
+   "detected": true,
+   "fail_frame": 2,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "busy",
+     "s_axis_tready"
+    ],
+    "diff_frames": [
+     2
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "busy",
+     "s_axis_tready"
+    ],
+    "diff_frames": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "bit_cnt"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "bit_cnt"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_cnt": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "bit_cnt"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 9,
+     "outputs": [
+      "busy",
+      "s_axis_tready",
+      "txd"
+     ],
+     "blamed": []
+    },
+    {
+     "seed": 1,
+     "first_divergence": 15,
+     "outputs": [
+      "s_axis_tready",
+      "txd"
+     ],
+     "blamed": []
+    },
+    {
+     "seed": 2,
+     "first_divergence": 20,
+     "outputs": [
+      "s_axis_tready"
+     ],
+     "blamed": []
+    },
+    {
+     "seed": 3,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "s_axis_tready",
+      "txd"
+     ],
+     "blamed": [
+      "bit_cnt"
+     ]
+    },
+    {
+     "seed": 4,
+     "first_divergence": 92,
+     "outputs": [
+      "s_axis_tready",
+      "txd"
+     ],
+     "blamed": []
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 9,
+    "last_frame": 9,
+    "checked_frame": 9,
+    "outputs": [
+     "busy",
+     "s_axis_tready",
+     "txd"
+    ],
+    "diff_frames": [
+     9
+    ],
+    "start": "fill0",
+    "seed": 0
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_cnt": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "bit_cnt"
+   ],
+   "fail_frame": 15,
+   "fail_outputs": [
+    "busy",
+    "s_axis_tready"
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 15,
+    "last_frame": 15,
+    "checked_frame": 15,
+    "outputs": [
+     "busy",
+     "s_axis_tready"
+    ],
+    "diff_frames": [
+     15
+    ],
+    "start": "fill0"
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_cnt": true
+    }
+   }
+  },
+  "seconds": 17.8
+ },
+ {
+  "id": "F6",
+  "config": "amap",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.19,
+   "matched": 35,
+   "flops": 35
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.19,
+   "detected": true,
+   "fail_frame": 2,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "busy",
+     "s_axis_tready"
+    ],
+    "diff_frames": [
+     2
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "busy",
+     "s_axis_tready"
+    ],
+    "diff_frames": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "bit_cnt"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "bit_cnt"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_cnt": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "bit_cnt"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 9,
+     "outputs": [
+      "busy",
+      "s_axis_tready",
+      "txd"
+     ],
+     "blamed": []
+    },
+    {
+     "seed": 1,
+     "first_divergence": 15,
+     "outputs": [
+      "s_axis_tready",
+      "txd"
+     ],
+     "blamed": []
+    },
+    {
+     "seed": 2,
+     "first_divergence": 20,
+     "outputs": [
+      "s_axis_tready"
+     ],
+     "blamed": []
+    },
+    {
+     "seed": 3,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "s_axis_tready",
+      "txd"
+     ],
+     "blamed": [
+      "bit_cnt"
+     ]
+    },
+    {
+     "seed": 4,
+     "first_divergence": 92,
+     "outputs": [
+      "s_axis_tready",
+      "txd"
+     ],
+     "blamed": []
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 9,
+    "last_frame": 9,
+    "checked_frame": 9,
+    "outputs": [
+     "busy",
+     "s_axis_tready",
+     "txd"
+    ],
+    "diff_frames": [
+     9
+    ],
+    "start": "fill0",
+    "seed": 0
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_cnt": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "bit_cnt"
+   ],
+   "fail_frame": 2,
+   "fail_outputs": [
+    "busy",
+    "s_axis_tready",
+    "txd"
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "s_axis_tready"
+    ],
+    "diff_frames": [
+     2
+    ],
+    "start": "fill1"
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_cnt": true
+    }
+   }
+  },
+  "seconds": 17.7
+ },
+ {
+  "id": "F7",
+  "config": "default",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.23,
+   "matched": 44,
+   "flops": 44
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.25,
+   "detected": true,
+   "fail_frame": 4,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 4,
+    "last_frame": 4,
+    "checked_frame": 4,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     4
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 4,
+    "last_frame": 4,
+    "checked_frame": 4,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "bit_cnt"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "bit_cnt"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_cnt": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "bit_cnt"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "m_axis_tdata",
+      "m_axis_tvalid"
+     ],
+     "blamed": [
+      "bit_cnt"
+     ]
+    },
+    {
+     "seed": 1,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "m_axis_tdata",
+      "m_axis_tvalid"
+     ],
+     "blamed": [
+      "bit_cnt"
+     ]
+    },
+    {
+     "seed": 2,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "m_axis_tdata",
+      "m_axis_tvalid"
+     ],
+     "blamed": [
+      "bit_cnt"
+     ]
+    },
+    {
+     "seed": 3,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "m_axis_tdata",
+      "m_axis_tvalid"
+     ],
+     "blamed": [
+      "bit_cnt"
+     ]
+    },
+    {
+     "seed": 4,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "m_axis_tdata",
+      "m_axis_tvalid"
+     ],
+     "blamed": [
+      "bit_cnt"
+     ]
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "m_axis_tdata",
+     "m_axis_tvalid"
+    ],
+    "diff_frames": [
+     2
+    ],
+    "start": "rand3",
+    "seed": 0
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_cnt": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "bit_cnt"
+   ],
+   "fail_frame": 3,
+   "fail_outputs": [
+    "busy",
+    "m_axis_tdata",
+    "m_axis_tvalid"
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 3,
+    "last_frame": 3,
+    "checked_frame": 3,
+    "outputs": [
+     "m_axis_tdata",
+     "m_axis_tvalid"
+    ],
+    "diff_frames": [
+     3
+    ],
+    "start": "rand3"
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_cnt": true
+    }
+   }
+  },
+  "seconds": 26.6
+ },
+ {
+  "id": "F7",
+  "config": "amap",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.22,
+   "matched": 44,
+   "flops": 44
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.23,
+   "detected": true,
+   "fail_frame": 4,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 4,
+    "last_frame": 4,
+    "checked_frame": 4,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     4
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 4,
+    "last_frame": 4,
+    "checked_frame": 4,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "bit_cnt"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "bit_cnt"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_cnt": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "bit_cnt"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "m_axis_tdata",
+      "m_axis_tvalid"
+     ],
+     "blamed": [
+      "bit_cnt"
+     ]
+    },
+    {
+     "seed": 1,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "m_axis_tdata",
+      "m_axis_tvalid"
+     ],
+     "blamed": [
+      "bit_cnt"
+     ]
+    },
+    {
+     "seed": 2,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "m_axis_tdata",
+      "m_axis_tvalid"
+     ],
+     "blamed": [
+      "bit_cnt"
+     ]
+    },
+    {
+     "seed": 3,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "m_axis_tdata",
+      "m_axis_tvalid"
+     ],
+     "blamed": [
+      "bit_cnt"
+     ]
+    },
+    {
+     "seed": 4,
+     "first_divergence": 2,
+     "outputs": [
+      "busy",
+      "m_axis_tdata",
+      "m_axis_tvalid"
+     ],
+     "blamed": [
+      "bit_cnt"
+     ]
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "m_axis_tdata",
+     "m_axis_tvalid"
+    ],
+    "diff_frames": [
+     2
+    ],
+    "start": "rand3",
+    "seed": 0
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_cnt": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "bit_cnt"
+   ],
+   "fail_frame": 23,
+   "fail_outputs": [
+    "busy",
+    "m_axis_tdata",
+    "m_axis_tvalid"
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 23,
+    "last_frame": 23,
+    "checked_frame": 23,
+    "outputs": [
+     "m_axis_tdata",
+     "m_axis_tvalid"
+    ],
+    "diff_frames": [
+     23
+    ],
+    "start": "rand3"
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "bit_cnt": true
+    }
+   }
+  },
+  "seconds": 25.8
+ },
+ {
+  "id": "F8",
+  "config": "default",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.23,
+   "matched": 44,
+   "flops": 44
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.24,
+   "detected": true,
+   "fail_frame": 2,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     2
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     2
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "rxd_reg"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "rxd_reg"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "rxd_reg": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "rxd_reg"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 2,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "rxd_reg"
+     ]
+    },
+    {
+     "seed": 1,
+     "first_divergence": 2,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "rxd_reg"
+     ]
+    },
+    {
+     "seed": 2,
+     "first_divergence": 2,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "rxd_reg"
+     ]
+    },
+    {
+     "seed": 3,
+     "first_divergence": 2,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "rxd_reg"
+     ]
+    },
+    {
+     "seed": 4,
+     "first_divergence": 2,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "rxd_reg"
+     ]
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     2
+    ],
+    "start": "fill0",
+    "seed": 0
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "rxd_reg": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "rxd_reg"
+   ],
+   "fail_frame": 2,
+   "fail_outputs": [
+    "busy"
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     2
+    ],
+    "start": "fill0"
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "rxd_reg": true
+    }
+   }
+  },
+  "seconds": 27.8
+ },
+ {
+  "id": "F8",
+  "config": "amap",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.24,
+   "matched": 44,
+   "flops": 44
+  },
+  "ours": {
+   "status": "fail",
+   "seconds": 0.25,
+   "detected": true,
+   "fail_frame": 2,
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     2
+    ]
+   },
+   "evidence_extended": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     2
+    ]
+   },
+   "localize": {
+    "status": "ok",
+    "blamed": [
+     "rxd_reg"
+    ],
+    "irredundant": true
+   },
+   "blamed": [
+    "rxd_reg"
+   ],
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "rxd_reg": true
+    }
+   }
+  },
+  "b1": {
+   "detected": true,
+   "blamed": [
+    "rxd_reg"
+   ],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": 2,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "rxd_reg"
+     ]
+    },
+    {
+     "seed": 1,
+     "first_divergence": 2,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "rxd_reg"
+     ]
+    },
+    {
+     "seed": 2,
+     "first_divergence": 2,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "rxd_reg"
+     ]
+    },
+    {
+     "seed": 3,
+     "first_divergence": 2,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "rxd_reg"
+     ]
+    },
+    {
+     "seed": 4,
+     "first_divergence": 2,
+     "outputs": [
+      "busy"
+     ],
+     "blamed": [
+      "rxd_reg"
+     ]
+    }
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 2,
+    "last_frame": 2,
+    "checked_frame": 2,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     2
+    ],
+    "start": "fill0",
+    "seed": 0
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "rxd_reg": true
+    }
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [
+    "rxd_reg"
+   ],
+   "fail_frame": 5,
+   "fail_outputs": [
+    "busy"
+   ],
+   "evidence": {
+    "confirmed": true,
+    "first_divergence": 5,
+    "last_frame": 5,
+    "checked_frame": 5,
+    "outputs": [
+     "busy"
+    ],
+    "diff_frames": [
+     5
+    ],
+    "start": "fill0"
+   },
+   "repair": {
+    "confirmed": true,
+    "repair_result": "pass",
+    "needed": {
+     "rxd_reg": true
+    }
+   }
+  },
+  "seconds": 27.0
+ },
+ {
+  "id": "C1",
+  "config": "default",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.1,
+   "matched": 25,
+   "flops": 25
+  },
+  "ours": {
+   "status": "pass",
+   "seconds": 0.1,
+   "detected": false,
+   "cosim": {
+    "starts": 20,
+    "cycles": 1000,
+    "mismatching_starts": 0
+   },
+   "blamed": [],
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b1": {
+   "detected": false,
+   "blamed": [],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 1,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 2,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 3,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 4,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    }
+   ],
+   "evidence": {
+    "confirmed": false,
+    "seeds_tried": []
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [],
+   "fail_frame": 9,
+   "fail_outputs": [
+    "dout"
+   ],
+   "evidence": {
+    "confirmed": false,
+    "tried": [
+     "fill0",
+     "fill1",
+     "rand0",
+     "rand1",
+     "rand2",
+     "rand3",
+     "rand4",
+     "rand5",
+     "rand6",
+     "rand7"
+    ]
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "seconds": 6.1
+ },
+ {
+  "id": "C1",
+  "config": "amap",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.1,
+   "matched": 25,
+   "flops": 25
+  },
+  "ours": {
+   "status": "pass",
+   "seconds": 0.1,
+   "detected": false,
+   "cosim": {
+    "starts": 20,
+    "cycles": 1000,
+    "mismatching_starts": 0
+   },
+   "blamed": [],
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b1": {
+   "detected": false,
+   "blamed": [],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 1,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 2,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 3,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 4,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    }
+   ],
+   "evidence": {
+    "confirmed": false,
+    "seeds_tried": []
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b2": {
+   "detected": true,
+   "status": "fail",
+   "blamed": [],
+   "fail_frame": 9,
+   "fail_outputs": [
+    "dout"
+   ],
+   "evidence": {
+    "confirmed": false,
+    "tried": [
+     "fill0",
+     "fill1",
+     "rand0",
+     "rand1",
+     "rand2",
+     "rand3",
+     "rand4",
+     "rand5",
+     "rand6",
+     "rand7"
+    ]
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "seconds": 5.9
+ },
+ {
+  "id": "C2",
+  "config": "default",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.19,
+   "matched": 35,
+   "flops": 35
+  },
+  "ours": {
+   "status": "pass",
+   "seconds": 0.19,
+   "detected": false,
+   "cosim": {
+    "starts": 20,
+    "cycles": 1000,
+    "mismatching_starts": 0
+   },
+   "blamed": [],
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b1": {
+   "detected": false,
+   "blamed": [],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 1,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 2,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 3,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 4,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    }
+   ],
+   "evidence": {
+    "confirmed": false,
+    "seeds_tried": []
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b2": {
+   "detected": false,
+   "status": "pass",
+   "blamed": [],
+   "fail_frame": null,
+   "fail_outputs": [],
+   "evidence": {
+    "confirmed": false
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "seconds": 29.7
+ },
+ {
+  "id": "C2",
+  "config": "amap",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.36,
+   "matched": 35,
+   "flops": 35
+  },
+  "ours": {
+   "status": "pass",
+   "seconds": 0.37,
+   "detected": false,
+   "cosim": {
+    "starts": 20,
+    "cycles": 1000,
+    "mismatching_starts": 0
+   },
+   "blamed": [],
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b1": {
+   "detected": false,
+   "blamed": [],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 1,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 2,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 3,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 4,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    }
+   ],
+   "evidence": {
+    "confirmed": false,
+    "seeds_tried": []
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b2": {
+   "detected": false,
+   "status": "pass",
+   "blamed": [],
+   "fail_frame": null,
+   "fail_outputs": [],
+   "evidence": {
+    "confirmed": false
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "seconds": 35.2
+ },
+ {
+  "id": "C3",
+  "config": "default",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.43,
+   "matched": 44,
+   "flops": 44
+  },
+  "ours": {
+   "status": "pass",
+   "seconds": 0.46,
+   "detected": false,
+   "cosim": {
+    "starts": 20,
+    "cycles": 1000,
+    "mismatching_starts": 0
+   },
+   "blamed": [],
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b1": {
+   "detected": false,
+   "blamed": [],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 1,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 2,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 3,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 4,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    }
+   ],
+   "evidence": {
+    "confirmed": false,
+    "seeds_tried": []
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b2": {
+   "detected": false,
+   "status": "pass",
+   "blamed": [],
+   "fail_frame": null,
+   "fail_outputs": [],
+   "evidence": {
+    "confirmed": false
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "seconds": 56.3
+ },
+ {
+  "id": "C3",
+  "config": "amap",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.44,
+   "matched": 44,
+   "flops": 44
+  },
+  "ours": {
+   "status": "pass",
+   "seconds": 0.43,
+   "detected": false,
+   "cosim": {
+    "starts": 20,
+    "cycles": 1000,
+    "mismatching_starts": 0
+   },
+   "blamed": [],
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b1": {
+   "detected": false,
+   "blamed": [],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 1,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 2,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 3,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 4,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    }
+   ],
+   "evidence": {
+    "confirmed": false,
+    "seeds_tried": []
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b2": {
+   "detected": false,
+   "status": "pass",
+   "blamed": [],
+   "fail_frame": null,
+   "fail_outputs": [],
+   "evidence": {
+    "confirmed": false
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "seconds": 57.4
+ },
+ {
+  "id": "C4",
+  "config": "default",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.37,
+   "matched": 35,
+   "flops": 35
+  },
+  "ours": {
+   "status": "pass",
+   "seconds": 0.46,
+   "detected": false,
+   "cosim": {
+    "starts": 20,
+    "cycles": 1000,
+    "mismatching_starts": 0
+   },
+   "blamed": [],
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b1": {
+   "detected": false,
+   "blamed": [],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 1,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 2,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 3,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 4,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    }
+   ],
+   "evidence": {
+    "confirmed": false,
+    "seeds_tried": []
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b2": {
+   "detected": false,
+   "status": "pass",
+   "blamed": [],
+   "fail_frame": null,
+   "fail_outputs": [],
+   "evidence": {
+    "confirmed": false
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "seconds": 39.0
+ },
+ {
+  "id": "C4",
+  "config": "amap",
+  "provenance": {
+   "status": "pass",
+   "engine": "pdr",
+   "seconds": 0.41,
+   "matched": 35,
+   "flops": 35
+  },
+  "ours": {
+   "status": "pass",
+   "seconds": 0.37,
+   "detected": false,
+   "cosim": {
+    "starts": 20,
+    "cycles": 1000,
+    "mismatching_starts": 0
+   },
+   "blamed": [],
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b1": {
+   "detected": false,
+   "blamed": [],
+   "runs": [
+    {
+     "seed": 0,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 1,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 2,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 3,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    },
+    {
+     "seed": 4,
+     "first_divergence": null,
+     "outputs": [],
+     "blamed": []
+    }
+   ],
+   "evidence": {
+    "confirmed": false,
+    "seeds_tried": []
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "b2": {
+   "detected": false,
+   "status": "pass",
+   "blamed": [],
+   "fail_frame": null,
+   "fail_outputs": [],
+   "evidence": {
+    "confirmed": false
+   },
+   "repair": {
+    "confirmed": false
+   }
+  },
+  "seconds": 33.9
+ }
+]

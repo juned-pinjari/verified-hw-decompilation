@@ -1,0 +1,409 @@
+{
+ "observable_faults": [
+  "F1",
+  "F2",
+  "F3",
+  "F4",
+  "F5",
+  "F6",
+  "F7",
+  "F8"
+ ],
+ "dropped": [],
+ "threshold": 6,
+ "tools": {
+  "ours": {
+   "per_fault": {
+    "F1": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F2": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F3": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F4": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F5": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F6": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F7": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F8": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    }
+   },
+   "successes": 8,
+   "detected": 8,
+   "localized": 8,
+   "evidence": 8,
+   "false_alarm_controls": []
+  },
+  "b1": {
+   "per_fault": {
+    "F1": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F2": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F3": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F4": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F5": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F6": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F7": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F8": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    }
+   },
+   "successes": 8,
+   "detected": 8,
+   "localized": 8,
+   "evidence": 8,
+   "false_alarm_controls": []
+  },
+  "b2": {
+   "per_fault": {
+    "F1": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": false
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": false
+    },
+    "F2": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F3": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F4": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F5": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F6": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F7": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    },
+    "F8": {
+     "configs": {
+      "default": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      },
+      "amap": {
+       "detected": true,
+       "localized": true,
+       "evidence": true
+      }
+     },
+     "success": true
+    }
+   },
+   "successes": 7,
+   "detected": 8,
+   "localized": 8,
+   "evidence": 7,
+   "false_alarm_controls": [
+    "C1"
+   ]
+  }
+ },
+ "kill_condition_1": false,
+ "kill_condition_2": true,
+ "decision": "STOP",
+ "note": "Jacquard (B3) not installed; comparison covers B1 and B2 only."
+}
