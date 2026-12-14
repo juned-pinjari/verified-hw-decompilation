@@ -159,18 +159,17 @@ On TIMER32, the frozen v3 recognizer needed 124,611 solver queries per configura
 
 We do not claim a new recognizer. The pilot tests competing boundaries on the same bits, with evidence for each verdict.
 
-## 8. Next
+## 8. A second real-module round was considered and stopped
 
-One more real-module round, pre-registered:
-- modules chosen from one pinned public corpus by a source-level rule fixed in advance, without looking at v3's output;
-- run once.
+We tried to meet the real-module criterion with one more pre-registered round ([gate](direction-2026-12/GATE.md)). The steps:
+- We fixed the corpus in advance: the Verilog-only bundles of the same ORFS checkout not used before, which are `aes`, `dynamic_node` and `riscv32i`.
+- We fixed a source-level eligibility rule in advance and applied it with a script, without running v3.
 
-The round is dropped if any of these holds:
-- the evidence is still in doubt after the diagnosis of the unresolved cut;
-- no eligible module could meet the real-module criterion;
-- the full eligible set cannot fit 24 machine-hours.
+One amendment was made and disclosed. Yosys turned case tables into ROMs, which the memory rule would have skipped, so we elaborated with `proc -norom` instead. The change was made before any module was read for counters.
 
-The parser fix goes into the next frozen version.
+The screen found one eligible module, a saturating up/down credit counter with a synchronous reset to 4. It is outside both class C and v3's class, so v3 cannot merge it, and its flags are not a cascade. By the gate rule we stopped the round without running v3. The real-module criterion therefore remains unmet. The screen has known gaps, listed in the gate record, so "one eligible module" is a property of this implementation, not a proven count.
+
+The parser fix described in section 4 would go into any future frozen version.
 
 ## Reproducing
 

@@ -1,0 +1,464 @@
+{
+ "corpus": "ORFS 3a964e13: aes, dynamic_node, riscv32i",
+ "bundles": [
+  {
+   "bundle": "aes",
+   "error": null,
+   "modules": [
+    {
+     "flops": 554,
+     "registers": 42,
+     "counters": [
+      "u0.r0.rcnt",
+      "dcnt"
+     ],
+     "candidates": [],
+     "module": "aes_cipher_top",
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "memory, latch or FSM cell after proc",
+     "module": "aes_inv_cipher_top",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "aes_inv_sbox",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "flops": 164,
+     "registers": 6,
+     "counters": [
+      "r0.rcnt"
+     ],
+     "candidates": [],
+     "module": "aes_key_expand_128",
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "flops": 36,
+     "registers": 2,
+     "counters": [
+      "rcnt"
+     ],
+     "candidates": [],
+     "module": "aes_rcon",
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "aes_sbox",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    }
+   ]
+  },
+  {
+   "bundle": "dynamic_node",
+   "error": null,
+   "modules": [
+    {
+     "skip": "no flip-flops",
+     "module": "bus_compare_equal",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "flops": 13,
+     "registers": 6,
+     "counters": [
+      "count_f"
+     ],
+     "candidates": [],
+     "module": "dynamic_input_control",
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "dynamic_input_route_request_calc",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "memory, latch or FSM cell after proc",
+     "module": "dynamic_input_top_16",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "memory, latch or FSM cell after proc",
+     "module": "dynamic_input_top_4",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "memory, latch or FSM cell after proc",
+     "module": "dynamic_node_top",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "module": "dynamic_node_top_para",
+     "skip": "parse or elaboration failed"
+    },
+    {
+     "skip": "memory, latch or FSM cell after proc",
+     "module": "dynamic_node_top_wrap",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "module": "dynamic_node_top_wrap_para",
+     "skip": "parse or elaboration failed"
+    },
+    {
+     "flops": 5,
+     "registers": 3,
+     "counters": [],
+     "candidates": [],
+     "module": "dynamic_output_control",
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "dynamic_output_datapath",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "flops": 12,
+     "registers": 8,
+     "counters": [
+      "space.count_f"
+     ],
+     "candidates": [],
+     "module": "dynamic_output_top",
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "flip_bus",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "flops": 8,
+     "registers": 1,
+     "counters": [],
+     "candidates": [],
+     "module": "net_dff",
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "memory, latch or FSM cell after proc",
+     "module": "network_input_blk_multi_out",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "one_of_eight",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "one_of_five",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "flops": 7,
+     "registers": 5,
+     "counters": [
+      "count_f"
+     ],
+     "candidates": [
+      {
+       "L": "count_f",
+       "L_width": 3,
+       "direction": "up",
+       "U": "is_one_f",
+       "U_width": 1,
+       "predicate": "$procmux$41_CMP0",
+       "cascade": false,
+       "witness": "found"
+      },
+      {
+       "L": "count_f",
+       "L_width": 3,
+       "direction": "up",
+       "U": "is_one_f",
+       "U_width": 1,
+       "predicate": "$procmux$45_CMP0",
+       "cascade": false,
+       "witness": "found"
+      },
+      {
+       "L": "count_f",
+       "L_width": 3,
+       "direction": "up",
+       "U": "is_two_or_more_f",
+       "U_width": 1,
+       "predicate": "$procmux$41_CMP0",
+       "cascade": false,
+       "witness": "found"
+      },
+      {
+       "L": "count_f",
+       "L_width": 3,
+       "direction": "up",
+       "U": "is_two_or_more_f",
+       "U_width": 1,
+       "predicate": "$procmux$45_CMP0",
+       "cascade": false,
+       "witness": "found"
+      }
+     ],
+     "module": "space_avail_top",
+     "pairs": [
+      {
+       "L": "count_f",
+       "L_width": 3,
+       "direction": "up",
+       "U": "is_one_f",
+       "U_width": 1,
+       "predicate": "$procmux$41_CMP0",
+       "cascade": false,
+       "witness": "found"
+      },
+      {
+       "L": "count_f",
+       "L_width": 3,
+       "direction": "up",
+       "U": "is_one_f",
+       "U_width": 1,
+       "predicate": "$procmux$45_CMP0",
+       "cascade": false,
+       "witness": "found"
+      },
+      {
+       "L": "count_f",
+       "L_width": 3,
+       "direction": "up",
+       "U": "is_two_or_more_f",
+       "U_width": 1,
+       "predicate": "$procmux$41_CMP0",
+       "cascade": false,
+       "witness": "found"
+      },
+      {
+       "L": "count_f",
+       "L_width": 3,
+       "direction": "up",
+       "U": "is_two_or_more_f",
+       "U_width": 1,
+       "predicate": "$procmux$45_CMP0",
+       "cascade": false,
+       "witness": "found"
+      }
+     ],
+     "eligible": true
+    }
+   ]
+  },
+  {
+   "bundle": "riscv32i",
+   "error": null,
+   "modules": [
+    {
+     "skip": "no flip-flops",
+     "module": "ROM",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "adder",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "alu",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "aludec",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "controller",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "memory, latch or FSM cell after proc",
+     "module": "datapath",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "module": "dmem",
+     "skip": "parse or elaboration failed"
+    },
+    {
+     "flops": 8,
+     "registers": 1,
+     "counters": [],
+     "candidates": [],
+     "module": "flopenr",
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "flops": 8,
+     "registers": 1,
+     "counters": [],
+     "candidates": [],
+     "module": "flopens",
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "flops": 8,
+     "registers": 1,
+     "counters": [],
+     "candidates": [],
+     "module": "flopr",
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "magcompare2b",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "magcompare2c",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "magcompare32",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "maindec",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "mux2",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "mux3",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "mux4",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "mux5",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "mux8",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "memory, latch or FSM cell after proc",
+     "module": "regfile",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "memory, latch or FSM cell after proc",
+     "module": "riscv",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "module": "riscv_top",
+     "skip": "parse or elaboration failed"
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "shifter",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    },
+    {
+     "skip": "no flip-flops",
+     "module": "signext",
+     "candidates": [],
+     "pairs": [],
+     "eligible": false
+    }
+   ]
+  }
+ ]
+}
